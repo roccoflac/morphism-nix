@@ -9,16 +9,27 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-flatpak.url = "github:gmodena/nix-flatpak";
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-    sonora.url = "github:sonorahq/sonora";
-
-    serein = {
-      url = "github:ViceVerse-cz/Serein";
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
 
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    sonora.url = "github:sonorahq/sonora";
+
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    reaper-flake = {
+      url = "github:9Prestidigitator/reaper-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -26,26 +37,24 @@
   outputs = {
     nixpkgs,
     home-manager,
+    caelestia-shell,
     nix-flatpak,
-    nix-cachyos-kernel,
-    sonora,
-    serein,
     helium,
+    sonora,
+    spicetify-nix,
+    reaper-flake,
     ...
-  }:
+  }@inputs:
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
 
         modules = [
           {
-            nixpkgs.overlays = [
-              nix-cachyos-kernel.overlays.pinned
-            ];
-
             home-manager.extraSpecialArgs = {
-              inherit sonora serein;
+              inherit inputs sonora caelestia-shell spicetify-nix;
             };
+            home-manager.backupFileExtension = "backup";
           }
 
           ./nixos/configuration.nix

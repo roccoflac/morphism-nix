@@ -9,19 +9,16 @@
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.kernelPackages =
-    pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;
     substituters = [
       "https://cache.nixos.org"
-      "https://attic.xuyh0120.win/lantian"
     ];
     trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
     ];
   };
 
@@ -35,6 +32,7 @@
 
   services.fstrim.enable = true;
   services.upower.enable = true;
+  services.gvfs.enable = true;
 
   boot.kernel.sysctl = {
     "vm.max_map_count" = 1048576;

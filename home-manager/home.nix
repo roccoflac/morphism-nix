@@ -1,4 +1,4 @@
-{ sonora, ... }:
+{ sonora, inputs, ... }:
 
 {
   home.username = "rocco";
@@ -7,6 +7,7 @@
 
   imports = [
     ./packages.nix
+    ./reaper.nix
     ./theme.nix
     sonora.homeManagerModules.default
   ];

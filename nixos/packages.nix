@@ -25,7 +25,7 @@
         }
         {
           name = "Home Manager Options";
-          url = "https://home-manager-options.extranix.com/?query=&release=release-26.05":
+          url = "https://home-manager-options.extranix.com/?query=&release=release-26.05";
         }
       ];
     };
@@ -37,6 +37,13 @@
     terminal = "foot";
   };
 
+  programs.seahorse.enable = true;
+
+  programs.gpu-screen-recorder = {
+    enable = true;
+    ui.enable = false; # Disables the ShadowPlay overlay & background UI
+  };
+
   fonts = {
     fontDir.enable = true;
 
@@ -45,6 +52,9 @@
       figtree
       nerd-fonts.jetbrains-mono
       nerd-fonts.symbols-only
+      material-symbols
+      material-design-icons
+      papirus-icon-theme
     ];
   };
 

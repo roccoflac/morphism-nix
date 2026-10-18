@@ -1,11 +1,20 @@
-{ pkgs, serein, ... }:
+{ pkgs, config, caelestia-shell, spicetify-nix, ... }:
+let
+  spicePkgs = spicetify-nix.legacyPackages.${pkgs.system};
+in {
+  imports = [
+    caelestia-shell.homeManagerModules.default
+    spicetify-nix.homeManagerModules.default
+  ];
 
-{
   # // Terminal and Shell \\ #
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
       set fish_greeting
+
+      cat ~/.local/state/caelestia/sequences.txt 2> /dev/null
+
     '';
     shellAliases = {
       nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
@@ -34,19 +43,20 @@
     };
   };
 
+
   programs.foot = {
     enable = true;
 
     settings = {
       main = {
-        include = "/home/rocco/.config/foot/foot-colors-dark.ini";
         shell = "fish";
         font = "monospace:size=14";
         pad = "10x10";
       };
 
-      url = {
-        launch = "xdg-open \${url}";
+      colors-dark = {
+        blur = "yes";
+        alpha = "0.999";
       };
 
       cursor = {
@@ -54,12 +64,19 @@
         blink = "no";
         "beam-thickness" = 2;
       };
+
+      url = {
+        launch = "xdg-open \${url}";
+      };
     };
   };
 
   programs.micro = {
     enable = true;
-    settings.colorscheme = "simple";
+    settings = {
+      "colorscheme" = "simple";
+      "truecolor" = "on";
+    };
   };
 
   # // --- Development --- \\ #
@@ -90,8 +107,8 @@
     userSettings = {
       theme = {
         mode = "dark";
-        light = "One Light";
-        dark = "Ayu Dark";
+        light = "Caelestia";
+        dark = "Caelestia";
       };
       icon_theme = "Zed (Default)";
       base_keymap = "VSCode";
@@ -120,12 +137,28 @@
         show = "never";
       };
 
+      tab_bar = {
+        show = false;
+      };
+
+      gutter = {
+        line_numbers = true;
+        code_actions = false;
+      };
+
       status_bar = {
         "experimental.show" = false;
       };
 
+      titlebar = {
+        appearance = "system";
+      };
+
       terminal = {
         font_family = "monospace";
+        font_size = 16.0;
+        line_height = "comfortable";
+        blinking = "on";
       };
 
       cursor_shape = "bar";
@@ -174,45 +207,148 @@
     };
   };
 
-  # // --- Desktop --- \\ #
-  programs.quickshell = {
+  programs.opencode = {
     enable = true;
-    systemd.enable = true;
+  };
+
+  # // --- Desktop --- \\ #
+  programs.caelestia = {
+    enable = true;
+    cli.enable = true;
+
+    settings = {
+      appearance = {
+        transparency = {
+          enabled = false;
+        };
+      };
+
+      background = {
+        wallpaperEnabled = true;
+      };
+
+      bar = {
+        activeWindow = {
+          compact = true;
+          inverted = false;
+          showOnHover = false;
+        };
+        clock = {
+          background = false;
+          showDate = true;
+          showIcon = true;
+          showSeconds = false;
+        };
+        persistent = true;
+        popouts = {
+          activeWindow = false;
+          tray = true;
+        };
+        showOnHover = false;
+        statusIcons = [
+          { enabled = true; id = "lockStatus"; }
+          { enabled = true; id = "audio"; }
+          { enabled = false; id = "microphone"; }
+          { enabled = false; id = "kbLayout"; }
+          { enabled = true; id = "network"; }
+          { enabled = false; id = "bluetooth"; }
+          { enabled = true; id = "battery"; }
+        ];
+        tray = {
+          background = false;
+          compact = false;
+          recolour = false;
+        };
+        workspaces = {
+          activeTrail = true;
+          showWindows = false;
+          showWindowsOnSpecialWorkspaces = false;
+        };
+      };
+
+      services = {
+        maxVolume = 1;
+        weatherUnits = "Celsius";
+      };
+
+      sidebar = {
+        enabled = true;
+      };
+
+      utilities = {
+        toasts = {
+          nowPlaying = false;
+        };
+      };
+    };
   };
 
   programs.sonora.enable = true;
-  programs.swayimg.enable = true;
+
+  programs.spicetify = {
+    enable = true;
+
+    enabledCustomApps = with spicePkgs.apps; [
+      marketplace
+    ];
+
+    # theme = {
+    #   name = "caelestia";
+    #   # Path to the folder containing your user.css and colors.ini
+    #   src = /. + "/home/rocco/.config/spicetify/themes/caelestia";
+
+    #   injectCss = true;
+    #   replaceColors = true;
+    #   overwriteAssets = true;
+    # };
+
+    enabledExtensions = with spicePkgs.extensions; [
+      adblockify
+      hidePodcasts
+    ];
+  };
+
+  programs.swayimg = {
+      enable = true;
+      initLua = ''
+        -- General Window Rules
+        swayimg.mode = "viewer"
+        swayimg.decoration = false
+        swayimg.overlay = false
+
+        -- Typography
+        swayimg.text.visible = true
+        swayimg.text.font = "JetBrainsMono Nerd Font"
+        swayimg.text.size = 18
+        swayimg.text.background = 0x881a1a24
+        swayimg.text.color = 0xffe3e1e9
+
+        -- Viewer & Gallery Settings
+        swayimg.viewer.default_scale = "optimal"
+        swayimg.viewer.set_window_background(0xaa141218)
+        swayimg.gallery.thumb_size = 180
+        swayimg.gallery.aspect = "fill"
+        swayimg.gallery.window_color = 0xff141218
+        swayimg.gallery.border_color = 0xffa8c7fa
+      '';
+    };
 
   home.packages = with pkgs; [
 
-	# CLI
     tree
     psmisc
     fastfetch
 
-    # Desktop
     libnotify
-    # serein.packages.${pkgs.system}.serein
-    awww
-	matugen
-	wofi
-	vesktop
+    equibop
 
-	(pkgs.python3.withPackages (ps: with ps; [
-	  materialyoucolor
-	  pillow
-	]))
-
-	# Media
     mpv
     ffmpeg
     yt-dlp
+    wf-recorder
 
     # Audio
     pavucontrol
     chow-tape-model
-    reaper
-    # reaper-sws-extension
-    # reaper-reapack-extension
   ];
 }
