@@ -218,7 +218,22 @@ in {
 
   programs.caelestia = {
     enable = true;
-    cli.enable = true;
+
+    cli = {
+      enable = true;
+
+      settings = {
+        theme = {
+          enableBtop = false;
+          enableNvtop = false;
+          enableHtop = false;
+          enableCava = false;
+          enableWarp = false;
+
+          postHook = "~/.config/caelestia/scripts/template-move.sh && ~/.config/caelestia/scripts/config-cleanup.sh";
+        };
+      };
+    };
 
     settings = {
       appearance = {
@@ -344,6 +359,11 @@ in {
       # Add configuration options here
     };
   };
+
+  # programs.java = {
+  #   enable = true;
+  #   package = pkgs.temurin-bin-27;
+  # };
 
   home.packages = with pkgs; [
 
