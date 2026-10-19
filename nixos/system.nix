@@ -11,6 +11,18 @@
 
   boot.kernelPackages = pkgs.linuxPackages_zen;
 
+  services.displayManager.sddm.enable = false;
+
+  services.greetd = {
+    enable = true;
+    settings = {
+      default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd start-hyprland";
+        user = "greeter";
+      };
+    };
+  };
+
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;

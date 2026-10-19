@@ -41,7 +41,7 @@
 
   programs.gpu-screen-recorder = {
     enable = true;
-    ui.enable = false; # Disables the ShadowPlay overlay & background UI
+    ui.enable = false;
   };
 
   fonts = {
@@ -66,6 +66,7 @@
 
     # Security
     proton-vpn-cli
+    libsecret
 
     # Audio
     pipewire.jack

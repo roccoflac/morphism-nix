@@ -212,6 +212,10 @@ in {
   };
 
   # // --- Desktop --- \\ #
+  programs.quickshell = {
+    enable = true;
+  };
+
   programs.caelestia = {
     enable = true;
     cli.enable = true;
@@ -333,22 +337,39 @@ in {
       '';
     };
 
+  services.hyprsunset = {
+    enable = true;
+    # Optional: configure temperature or gamma settings
+    settings = {
+      # Add configuration options here
+    };
+  };
+
   home.packages = with pkgs; [
 
     tree
     psmisc
     fastfetch
 
+    yq
     libnotify
     equibop
 
     mpv
+    seanime
     ffmpeg
     yt-dlp
     wf-recorder
+    fuzzel
 
     # Audio
     pavucontrol
     chow-tape-model
+    calf
+    vital
+    lsp-plugins
+
+    bottles
+    pandora-launcher
   ];
 }
