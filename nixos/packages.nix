@@ -26,6 +26,7 @@
 
   users.groups.qbittorrent = {};
 
+  programs.steam.enable = true;
 
   programs.helium = {
     enable = true;

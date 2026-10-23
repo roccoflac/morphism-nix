@@ -1,13 +1,12 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 
 let
-  microThemed = pkgs.writeShellScriptBin "micro-themed" ''
-    exec ${pkgs.foot}/bin/foot \
-      -e ${pkgs.fish}/bin/fish -ic \
-      '${pkgs.micro}/bin/micro $argv' "$@"
-  '';
+  iconTheme = "Papirus-Dark";
+  microThemed = pkgs.writeShellScriptBin "micro-themed" ''...'';
 in
 {
+  programs.caelestia.cli.settings.theme.iconTheme = "Papirus-Dark";
+
   dconf.settings = {
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
@@ -56,39 +55,32 @@ in
   gtk = {
     enable = true;
 
-    # theme = {
-    #   name = "Everforest-Dark";
-    #   package = pkgs.everforest-gtk-theme;
-    # };
+    gtk3.bookmarks = [
+      "file://${config.home.homeDirectory}/.config .config"
+      "file://${config.home.homeDirectory}/Projects Projects"
+      "file:///etc/nixos nixos"
+      "file:/// /"
+    ];
+
+    theme = {
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
+    };
 
     iconTheme = {
-      name = "Papirus";
+      name = iconTheme;
       package = pkgs.papirus-icon-theme;
     };
 
-    cursorTheme = {
-      name = "Bibata-Modern-Ice";
-      package = pkgs.bibata-cursors;
-    };
 
-    gtk3.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
-    };
+    # gtk3.extraConfig = {
+    #   gtk-application-prefer-dark-theme = 1;
+    # };
 
-    gtk4.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
-    };
+    # gtk4.extraConfig = {
+    #   gtk-application-prefer-dark-theme = 1;
+    # };
   };
-
-
-  # xdg.configFile = {
-  #   "gtk-4.0/gtk.css".source =
-  #     "${pkgs.everforest-gtk-theme}/share/themes/Everforest-Dark/gtk-4.0/gtk.css";
-  #   "gtk-4.0/gtk-dark.css".source =
-  #     "${pkgs.everforest-gtk-theme}/share/themes/Everforest-Dark/gtk-4.0/gtk-dark.css";
-  #   "gtk-4.0/assets".source =
-  #     "${pkgs.everforest-gtk-theme}/share/themes/Everforest-Dark/gtk-4.0/assets";
-  # };
 
   home.pointerCursor = {
     enable = true;
