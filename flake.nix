@@ -10,6 +10,7 @@
     };
 
     caelestia-shell = {
+      # url = "git+https://github.com/caelestia-dots/shell";
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };

@@ -1,6 +1,13 @@
 { pkgs, config, caelestia-shell, spicetify-nix, ... }:
 let
   spicePkgs = spicetify-nix.legacyPackages.${pkgs.system};
+
+  caelestiaCli = pkgs.caelestia-cli;
+  caelestiaShell =
+    caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.caelestia-shell.override {
+      withCli = true;
+      caelestia-cli = caelestiaCli;
+    };
 in {
   imports = [
     caelestia-shell.homeManagerModules.default
@@ -218,9 +225,11 @@ in {
 
   programs.caelestia = {
     enable = true;
+    package = caelestiaShell;
 
     cli = {
       enable = true;
+      package = caelestiaCli;
 
       settings = {
         theme = {
@@ -302,7 +311,15 @@ in {
     };
   };
 
-  programs.sonora.enable = true;
+  programs.sonora = {
+    enable = true;
+    # settings = {
+    #   gapless = true;
+    #   appearance = {
+    #     adaptive_theme = false;
+    #   };
+    # };
+  };
 
   programs.spicetify = {
     enable = true;
@@ -360,13 +377,7 @@ in {
     };
   };
 
-  # programs.java = {
-  #   enable = true;
-  #   package = pkgs.temurin-bin-27;
-  # };
-
   home.packages = with pkgs; [
-
     tree
     psmisc
     fastfetch

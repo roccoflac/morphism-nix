@@ -42,9 +42,11 @@
 
   systemd.services.NetworkManager-wait-online.enable = false;
 
+  powerManagement.enable = true;
   services.fstrim.enable = true;
   services.upower.enable = true;
   services.gvfs.enable = true;
+  services.power-profiles-daemon.enable = true;
 
   boot.kernel.sysctl = {
     "vm.max_map_count" = 1048576;
