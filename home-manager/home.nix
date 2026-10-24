@@ -1,4 +1,4 @@
-{ sonora, inputs, ... }:
+{ inputs, ... }:
 
 {
   home.username = "rocco";
@@ -9,7 +9,7 @@
     ./packages.nix
     ./reaper.nix
     ./theme.nix
-    sonora.homeManagerModules.default
+    inputs.sonora.homeManagerModules.default
   ];
 
   programs.home-manager.enable = true;

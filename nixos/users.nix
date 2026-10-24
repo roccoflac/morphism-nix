@@ -11,6 +11,7 @@
       "audio"
       "video"
       "render"
+      "i2c"
     ];
   };
 }

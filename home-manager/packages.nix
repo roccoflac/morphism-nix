@@ -1,17 +1,17 @@
-{ pkgs, config, caelestia-shell, spicetify-nix, ... }:
+{ pkgs, config, inputs, ... }:
 let
-  spicePkgs = spicetify-nix.legacyPackages.${pkgs.system};
+  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 
   caelestiaCli = pkgs.caelestia-cli;
   caelestiaShell =
-    caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.caelestia-shell.override {
+    inputs.caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.caelestia-shell.override {
       withCli = true;
       caelestia-cli = caelestiaCli;
     };
 in {
   imports = [
-    caelestia-shell.homeManagerModules.default
-    spicetify-nix.homeManagerModules.default
+    inputs.caelestia-shell.homeManagerModules.default
+    inputs.spicetify-nix.homeManagerModules.default
   ];
 
   # // Terminal and Shell \\ #
@@ -232,6 +232,9 @@ in {
       package = caelestiaCli;
 
       settings = {
+        wallpaper = {
+          postHook = "sudo -n astra-airlock --sync";
+        };
         theme = {
           enableBtop = false;
           enableNvtop = false;
@@ -239,8 +242,9 @@ in {
           enableCava = false;
           enableWarp = false;
 
-          postHook = "~/.config/caelestia/scripts/template-move.sh && ~/.config/caelestia/scripts/config-cleanup.sh";
+          postHook = "$HOME/.config/caelestia/scripts/template-move.sh && $HOME/.config/caelestia/scripts/config-cleanup.sh && sudo -n astra-airlock --sync";
         };
+
       };
     };
 

@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   imports = [
@@ -9,12 +9,14 @@
     ./users.nix
   ];
 
+  nixpkgs.hostPlatform = "x86_64-linux";
   nixpkgs.config.allowUnfree = true;
 
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    # backupFileExtension = "backup";
+    extraSpecialArgs = { inherit inputs; };
+    backupFileExtension = "backup";
 
     users.rocco = {
       imports = [

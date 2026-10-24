@@ -10,8 +10,12 @@
     };
 
     caelestia-shell = {
-      # url = "git+https://github.com/caelestia-dots/shell";
       url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    astra-airlock = {
+      url = "github:AstraSuite/Airlock";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -22,7 +26,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    sonora.url = "github:sonorahq/sonora";
+    sonora = {
+      url = "github:sonorahq/sonora";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
@@ -35,34 +42,18 @@
     };
   };
 
-  outputs = {
-    nixpkgs,
-    home-manager,
-    caelestia-shell,
-    nix-flatpak,
-    helium,
-    sonora,
-    spicetify-nix,
-    reaper-flake,
-    ...
-  }@inputs:
+  outputs =
+    inputs @ { nixpkgs, ... }:
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
 
         modules = [
-          {
-            nixpkgs.hostPlatform = "x86_64-linux";
-
-            home-manager.extraSpecialArgs = {
-              inherit inputs sonora caelestia-shell spicetify-nix;
-            };
-            home-manager.backupFileExtension = "backup";
-          }
-
           ./nixos/configuration.nix
-          nix-flatpak.nixosModules.nix-flatpak
-          home-manager.nixosModules.default
-          helium.nixosModules.default
+          inputs.astra-airlock.nixosModules.default
+          inputs.nix-flatpak.nixosModules.nix-flatpak
+          inputs.home-manager.nixosModules.default
+          inputs.helium.nixosModules.default
         ];
       };
     };
