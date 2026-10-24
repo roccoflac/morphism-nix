@@ -92,6 +92,8 @@ in
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
+    max-jobs = 2;
+    cores = 2;
     auto-optimise-store = true;
     substituters = [
       "https://cache.nixos.org"
