@@ -1,14 +1,14 @@
 { pkgs, inputs, ... }:
 
 {
-  imports = [
-    inputs.reaper-flake.homeModules.reaper
-  ];
+  # imports = [
+  #   inputs.reaper-flake.homeModules.reaper
+  # ];
 
   # Unsupported boolean bitfield value 2: [reaper] tcpalign
   # ReaPack package snapshot is missing; start REAPER once before importing packages.
 
-  programs.reaper = {
+  # programs.reaper = {
     enable = true;
     preferences = {
       appearance = {

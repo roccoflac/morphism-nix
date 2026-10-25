@@ -7,7 +7,7 @@
 
   imports = [
     ./packages.nix
-    ./reaper.nix
+    # ./reaper.nix
     ./theme.nix
     inputs.sonora.homeManagerModules.default
   ];

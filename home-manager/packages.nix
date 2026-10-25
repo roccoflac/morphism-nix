@@ -476,8 +476,9 @@ in {
 
     # theme = {
     #   name = "caelestia";
-    #   # Path to the folder containing your user.css and colors.ini
-    #   src = /. + "/home/rocco/.config/spicetify/themes/caelestia";
+
+    #   # Force Nix to create a live out-of-store symlink rather than copying data to /nix/store
+    #   src = config.lib.file.mkOutOfStoreSymlink "/home/rocco/.config/spicetify/Themes";
 
     #   injectCss = true;
     #   replaceColors = true;
@@ -584,13 +585,13 @@ in {
   };
 
   # Services
-  services.hyprsunset = {
-    enable = true;
-    # Optional: configure temperature or gamma settings
-    settings = {
-      # Add configuration options here
-    };
-  };
+  # services.hyprsunset = {
+  #   enable = true;
+  #   # Optional: configure temperature or gamma settings
+  #   settings = {
+  #     # Add configuration options here
+  #   };
+  # };
 
   services.cliphist.enable = true;
 
@@ -609,13 +610,21 @@ in {
     ffmpeg
     yt-dlp
     wf-recorder
+    hyprsunset
 
     # Audio
     pavucontrol
+
+    reaper
+    reaper-sws-extension
+    reaper-reapack-extension
+
+    lsp-plugins
     chow-tape-model
     calf
     vital
-    lsp-plugins
+    airwindows
+    neural-amp-modeler-lv2
 
     bottles
     pandora-launcher

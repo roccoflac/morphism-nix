@@ -1,8 +1,9 @@
 {
-  description = "sick ass nixos config";
+  description = "NixOS config";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-24.05";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -36,10 +37,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    reaper-flake = {
-      url = "github:9Prestidigitator/reaper-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # reaper-flake = {
+    #   url = "github:9Prestidigitator/reaper-flake";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
 
   outputs =
@@ -49,6 +50,10 @@
         specialArgs = { inherit inputs; };
 
         modules = [
+          # {
+          #   nixpkgs.hostPlatform = "x86_64-linux";
+          # }
+
           ./nixos/configuration.nix
           inputs.astra-airlock.nixosModules.default
           inputs.nix-flatpak.nixosModules.nix-flatpak

@@ -9,7 +9,7 @@
     ./users.nix
   ];
 
-  nixpkgs.hostPlatform = "x86_64-linux";
+  # nixpkgs.hostPlatform = "x86_64-linux";
   nixpkgs.config.allowUnfree = true;
 
   home-manager = {
