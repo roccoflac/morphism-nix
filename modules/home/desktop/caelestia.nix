@@ -27,9 +27,6 @@ in {
     enable = true;
   };
 
-  # The icon theme for caelestia (was in theme.nix; it belongs to caelestia).
-  programs.caelestia.cli.settings.theme.iconTheme = "Papirus-Dark";
-
   programs.caelestia = {
     enable = true;
     systemd = {
@@ -48,6 +45,7 @@ in {
           postHook = "sudo -n astra-airlock --sync";
         };
         theme = {
+          iconTheme = "Papirus-Dark";
           enableBtop = false;
           enableNvtop = false;
           enableHtop = false;
