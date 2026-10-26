@@ -2,13 +2,17 @@
 
 # Micro editor + its desktop entry.
 #
-# NOTE: the `micro-themed` wrapper below is a placeholder — its script body
-# is literally `...` (lost content in the original AI-assisted config). The
-# desktop entry therefore does nothing useful when launched. Kept verbatim;
-# replace the script body if desktop-launched micro is ever needed.
+# The `micro-themed` wrapper launches micro inside foot via interactive fish
+# (so files passed through the desktop entry arrive as $argv, and you drop
+# onto a fish prompt when micro exits). Body restored verbatim from git
+# history (8ce6796) after commit 8edcaac had clobbered it to a placeholder.
 
 let
-  microThemed = pkgs.writeShellScriptBin "micro-themed" ''...'';
+  microThemed = pkgs.writeShellScriptBin "micro-themed" ''
+    exec ${pkgs.foot}/bin/foot \
+      -e ${pkgs.fish}/bin/fish -ic \
+      '${pkgs.micro}/bin/micro $argv' "$@"
+  '';
 in
 {
   programs.micro = {

@@ -72,9 +72,10 @@ These are intentional — investigate before "fixing":
   REAPER once to generate it) and on the `[reaper] tcpalign` bitfield that
   the home-manager option can't express. Header in the file has full
   re-enable steps. Nothing imports it.
-* **micro desktop entry**: the `micro-themed` wrapper script body is a
-  placeholder (`...`) lost in the original config; the entry currently does
-  nothing useful. Preserved as-is.
+* **micro desktop entry**: launched via the `micro-themed` wrapper (foot +
+  `fish -ic 'micro $argv'`) so selected files become `$argv`. The body was
+  accidentally clobbered to a placeholder in an old commit and has been
+  restored verbatim from git history.
 * **`LC_MESSAGES` is en_US** among en_GB locales in locale.nix.
 * **Helium browser**: carries managed-bookmark policies incl. a deliberate
   "playstream" JS bookmarklet. The commented `ladybird`, `airwindows`,
