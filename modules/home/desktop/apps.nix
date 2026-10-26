@@ -11,6 +11,7 @@
     yt-dlp
 
     bottles
+
     pandora-launcher
   ];
 }

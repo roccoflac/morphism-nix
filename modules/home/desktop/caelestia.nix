@@ -23,9 +23,9 @@ in {
     inputs.caelestia-shell.homeManagerModules.default
   ];
 
-  programs.quickshell = {
-    enable = true;
-  };
+  # programs.quickshell = {
+  #   enable = true;
+  # };
 
   programs.caelestia = {
     enable = true;

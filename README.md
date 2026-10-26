@@ -81,15 +81,12 @@ These are intentional — investigate before "fixing":
   "playstream" JS bookmarklet. The commented `ladybird`, `airwindows`,
   `hyprsunset`, Proton-Pass extension force-list, `reaper-flake` input and
   `spicetify theme` blocks are parked experiments — don't delete.
-* **REAPER segfault workaround** (`modules/nixos/overlays/reaper-patchelf.nix`):
-  patchelf 0.19.x corrupts REAPER's prebuilt binary (instant segfault;
-  even `reaper --version` dumps core). The overlay pins the patchelf on
-  reaper's own build PATH to the last known-good 0.15.5 and sets
-  `dontPatchELF`. Undo (once NixOS/patchelf + nixpkgs are fixed): remove the
-  `nixpkgs.overlays` line in `hosts/nixos/default.nix`, delete the overlay
-  dir, rebuild.
 * **Commented-out blocks everywhere are preserved intentionally** (moved
   verbatim during refactorings).
 
 Disclaimer: AI was used in this configuration.
 I created an original config, but it got very messy. So I handed it to an AI to refactor it in a clean way.
+
+TODO:
+- move micro from development to desktop, i dont use it as a code editor, i use it to just read text files
+- fix cursor size different in reaper (env variables probably)

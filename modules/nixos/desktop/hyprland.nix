@@ -16,7 +16,7 @@
 
   xdg.portal = {
     enable = true;
-    config.common.default = [ "gtk" ];
+    config.common.default = [ "hyprland" "gtk" ];
 
     extraPortals = with pkgs; [
       xdg-desktop-portal-hyprland
