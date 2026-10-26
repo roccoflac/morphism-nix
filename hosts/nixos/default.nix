@@ -2,11 +2,11 @@
 
 {
   imports = [
-    ./hardware-configuration.nix
-    ./system.nix
-    ./desktop.nix
-    ./packages.nix
-    ./users.nix
+    ./hardware.nix
+    ../../modules/nixos/system.nix
+    ../../modules/nixos/desktop.nix
+    ../../modules/nixos/packages.nix
+    ../../modules/nixos/users.nix
   ];
 
   # nixpkgs.hostPlatform = "x86_64-linux";
@@ -20,7 +20,7 @@
 
     users.rocco = {
       imports = [
-        ../home-manager/home.nix
+        ../../modules/home/default.nix
       ];
     };
   };

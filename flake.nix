@@ -54,7 +54,7 @@
           #   nixpkgs.hostPlatform = "x86_64-linux";
           # }
 
-          ./nixos/configuration.nix
+          ./hosts/nixos/default.nix
           inputs.astra-airlock.nixosModules.default
           inputs.nix-flatpak.nixosModules.nix-flatpak
           inputs.home-manager.nixosModules.default

@@ -10,8 +10,8 @@ let
     name = "astra-airlock-src";
     src = inputs.astra-airlock.outPath;
     patches = [
-      ./patches/astra-airlock-version.patch
-      ./patches/astra-airlock-sessions.patch
+      ./greeter/patches/astra-airlock-version.patch
+      ./greeter/patches/astra-airlock-sessions.patch
     ];
   };
 
