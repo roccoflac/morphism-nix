@@ -1,6 +1,7 @@
 {
   imports = [
     ./boot.nix
+    ./zram.nix
     ./nix.nix
     ./locale.nix
     ./networking.nix
