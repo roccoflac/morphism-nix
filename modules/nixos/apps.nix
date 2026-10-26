@@ -1,31 +1,8 @@
 { pkgs, ... }:
 
+# System-scope applications and app integrations.
+
 {
-  services.flatpak.enable = true;
-
-  services.qbittorrent = {
-    enable = true;
-    openFirewall = true;
-    webuiPort = 8080;
-    user = "qbittorrent";
-    group = "qbittorrent";
-
-    serverConfig = {
-      LegalNotice = {
-        Accepted = true;
-      };
-    };
-  };
-
-  users.users.qbittorrent = {
-    isSystemUser = true;
-    group = "qbittorrent";
-    home = "/var/lib/qbittorrent";
-    createHome = true;
-  };
-
-  users.groups.qbittorrent = {};
-
   # programs.ladybird.enable = true;
 
   programs.helium = {
@@ -72,13 +49,10 @@
     };
   };
 
-  programs.fish.enable = true;
   programs.nautilus-open-any-terminal = {
     enable = true;
     terminal = "foot";
   };
-
-  programs.seahorse.enable = true;
 
   programs.appimage = {
     enable = true;
@@ -90,20 +64,6 @@
     ui.enable = false;
   };
 
-  fonts = {
-    fontDir.enable = true;
-
-    packages = with pkgs; [
-      lexend
-      figtree
-      nerd-fonts.jetbrains-mono
-      nerd-fonts.symbols-only
-      material-symbols
-      material-design-icons
-      papirus-icon-theme
-    ];
-  };
-
   environment.systemPackages = with pkgs; [
     nautilus
     cliphist
@@ -111,13 +71,7 @@
     ripgrep
     jq
 
-    # ladybird
-
     # Security
     proton-vpn-cli
-    libsecret
-
-    # Audio
-    pipewire.jack
   ];
 }

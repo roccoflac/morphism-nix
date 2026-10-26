@@ -3,10 +3,7 @@
 {
   imports = [
     ./hardware.nix
-    ../../modules/nixos/system.nix
-    ../../modules/nixos/desktop.nix
-    ../../modules/nixos/packages.nix
-    ../../modules/nixos/users.nix
+    ../../modules/nixos
   ];
 
   # nixpkgs.hostPlatform = "x86_64-linux";

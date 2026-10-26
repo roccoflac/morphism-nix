@@ -1,5 +1,29 @@
 { pkgs, inputs, ... }:
 
+# =============================================================================
+#  REAPER — DISABLED MODULE.
+#  This file is intentionally NOT imported (see ./default.nix in this dir).
+#  Full REAPER configuration (preferences, mouse modifiers, docks, window
+#  layout — 2,600+ lines) is preserved here verbatim for when it comes back:
+#
+#  Why it was disabled:
+#    * ReaPack package snapshot is missing; start REAPER once before
+#      importing packages (the programs.reaper module expects a generated
+#      snapshot file that doesn't exist yet).
+#    * "Unsupported boolean bitfield value 2: [reaper] tcpalign" — the
+#      programs.reaper HM module can't express some bitfield prefs yet.
+#
+#  How to re-enable:
+#    1. Launch REAPER once and let it generate its state (incl. the
+#       ReaPack package snapshot).
+#    2. Re-apply the tcpalign tweak manually (or drop it) — see the error
+#       above; the HM option rejects boolean bitfield value 2.
+#    3. Add ./reaper.nix to the imports in ./default.nix and rebuild.
+#
+#  The commented-out reaper-flake input in ../../..//flake.nix
+#  (`# reaper-flake = ...`) is the corresponding disabled flake input.
+# =============================================================================
+
 {
   # imports = [
   #   inputs.reaper-flake.homeModules.reaper
@@ -8,7 +32,11 @@
   # Unsupported boolean bitfield value 2: [reaper] tcpalign
   # ReaPack package snapshot is missing; start REAPER once before importing packages.
 
-  # programs.reaper = {
+  # NOTE: the original file had `# programs.reaper = {` commented out while
+  # its body remained uncommented, leaving this block syntactically orphaned
+  # (a bare top-level `enable = true`). Re-attached the block so the file is
+  # valid, self-correct Nix again. It stays unimported/disabled.
+  programs.reaper = {
     enable = true;
     preferences = {
       appearance = {
