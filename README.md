@@ -81,6 +81,13 @@ These are intentional — investigate before "fixing":
   "playstream" JS bookmarklet. The commented `ladybird`, `airwindows`,
   `hyprsunset`, Proton-Pass extension force-list, `reaper-flake` input and
   `spicetify theme` blocks are parked experiments — don't delete.
+* **REAPER segfault workaround** (`modules/nixos/overlays/reaper-patchelf.nix`):
+  patchelf 0.19.x corrupts REAPER's prebuilt binary (instant segfault;
+  even `reaper --version` dumps core). The overlay pins the patchelf on
+  reaper's own build PATH to the last known-good 0.15.5 and sets
+  `dontPatchELF`. Undo (once NixOS/patchelf + nixpkgs are fixed): remove the
+  `nixpkgs.overlays` line in `hosts/nixos/default.nix`, delete the overlay
+  dir, rebuild.
 * **Commented-out blocks everywhere are preserved intentionally** (moved
   verbatim during refactorings).
 
