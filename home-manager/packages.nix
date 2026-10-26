@@ -623,7 +623,7 @@ in {
     chow-tape-model
     calf
     vital
-    airwindows
+    # airwindows
     neural-amp-modeler-lv2
 
     bottles
