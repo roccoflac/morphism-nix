@@ -155,7 +155,7 @@
         equicordHelper.enable = true;
         favoriteAnything.enable = true;
         friendshipRanks.enable = true;
-        ghosted = { enable = true; showIndicator = true; };
+        # ghosted = { enable = true; showIndicator = true; };
         ignoreCalls.enable = true;
         iLoveSpam.enable = true;
         crashHandler.enable = true;

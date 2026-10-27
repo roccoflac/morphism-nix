@@ -4,8 +4,6 @@
 
 {
   home.packages = with pkgs; [
-    # equibop
-
     seanime
     ffmpeg
     yt-dlp

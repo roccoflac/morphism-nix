@@ -1,71 +1,102 @@
-{ pkgs, ... }:
+
+{ pkgs, lib, ... }:
 
 {
   programs.mpv = {
     enable = true;
 
-    # Add Lua/JS scripts from nixpkgs
     scripts = with pkgs.mpvScripts; [
       modernz
-      mpris
       thumbfast
-      # mpv-dynamic-crop
+      mpris
+      # autoload
     ];
 
-    # Options written to ~/.config/mpv/mpv.conf
+    defaultProfiles = [ "high-quality" ];
+
     config = {
-      osc = "no";
-      border = "no";
-      title-bar = "no";
+      osc = false;
+      border = false;
+      autofit-larger = "90%x90%";
+      cursor-autohide = 1000;
+      keep-open = true;
       save-position-on-quit = true;
-      keep-open = "yes";
-      cursor-autohide = 100;
 
-      # Hardware Acceleration & Processing
-      profile = "gpu-hq";
-      hwdec = "auto";
+      # --- renderer ---
+      vo = "gpu-next";
+      hwdec = "auto-safe";
+
+      # --- scaling ---
+      scale = "ewa_lanczossharp";
+      cscale = "ewa_lanczossharp";
+      dscale = "mitchell";
+      correct-downscaling = true;
+      linear-downscaling = true;
+      sigmoid-upscaling = true;
+
+      # --- debanding ---
       deband = true;
+      deband-iterations = 2;
+      deband-threshold = 35;
+      deband-range = 20;
+      deband-grain = 6;
 
-      # Smooth Playback
+      # --- smooth motion ---
       video-sync = "display-resample";
       interpolation = true;
       tscale = "oversample";
 
-      # High-Quality Scaling Filters
-      scale = "ewa_lanczossharp";
-      cscale = "ewa_lanczossharp";
+      # --- audio ---
+      alang = "jpn,ja,eng,en";
+      volume-max = 150;
+      audio-normalize-downmix = true;
 
-      # Lossless WebP Screenshots
+      # --- subtitles ---
+      slang = "eng,en,jpn,ja";
+      sub-auto = "fuzzy";
+      sub-file-paths = "subs:Subs:subtitles:Subtitles";
+      blend-subtitles = "yes";
+      sub-font = "Source Sans 3";
+      sub-bold = true;
+      sub-font-size = 48;
+      sub-border-size = 2.5;
+      sub-shadow-offset = 1;
+
+      # --- cache ---
+      cache = true;
+      demuxer-max-bytes = "512MiB";
+      demuxer-max-back-bytes = "128MiB";
+
+      # --- screenshots ---
       screenshot-format = "webp";
       screenshot-webp-lossless = true;
       screenshot-webp-compression = 4;
-      screenshot-directory = "/home/rocco/Pictures/";
-      screenshot-template = "%F - [%P] - (%n)";
-
-      # Audio, Languages & Subtitles
-      volume-max = 150;
-      alang = "jpn,eng";
-      slang = "eng,jpn";
-      sub-auto = "fuzzy";
-      blend-subtitles = "yes";
-      sub-font = "Source Sans Pro Semibold";
+      screenshot-directory = "~/Pictures";
+      screenshot-template = "%F - [%wH.%wM.%wS.%wT] - (%n)";
     };
 
-    scriptOpts = {
-      modernz = {
-        # Scale down the UI (Default is 1.0)
-        scalewindowed = "0.7";
-        scalefullscreen = "0.7";
-
-        # Optional: You can fine-tune specific text sizes if needed
-        # title_font_size = "18";
+    profiles = {
+      # lightweight profile
+      light = {
+        profile-restore = "copy";
+        scale = "spline36";
+        cscale = "spline36";
+        deband = false;
       };
     };
 
-    # Keybindings written to ~/.config/mpv/input.conf
+    scriptOpts.modernz = {
+      scalewindowed = 0.7;
+      scalefullscreen = 0.7;
+    };
+
     bindings = {
-      WHEEL_UP   = "add volume 2";
-      WHEEL_DOWN = "add volume -2";
+      "Shift+RIGHT" = "seek 85";
+      "Shift+LEFT" = "seek -85";
+
+      b = "cycle deband; show-text \"Deband: \${deband}\"";
+      F1 = "apply-profile light; show-text \"Light profile: on\"";
+      F2 = "apply-profile light restore; show-text \"Light profile: off\"";
     };
   };
 }
