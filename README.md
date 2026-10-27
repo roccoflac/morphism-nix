@@ -33,7 +33,7 @@
 └── modules/home/             # home-manager (user "rocco")
     ├── default.nix           # entry: imports the sections below
     ├── shell/                # fish, foot, small CLI tools
-    ├── development/          # git, zed-editor, opencode, micro
+    ├── development/          # git, zed-editor, opencode
     ├── desktop/              # caelestia (shell+cli), session tools, user apps
     ├── media/                # mpv, sonora, spicetify
     ├── audio/                # DAW + plugins; reaper.nix here is DISABLED
@@ -90,3 +90,4 @@ I created an original config, but it got very messy. So I handed it to an AI to 
 TODO:
 - move micro from development to desktop, i dont use it as a code editor, i use it to just read text files
 - fix cursor size different in reaper (env variables probably)
+- swap to nixcord

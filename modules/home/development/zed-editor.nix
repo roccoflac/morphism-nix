@@ -10,6 +10,7 @@
       "nim"
       "nix"
       "qml"
+      "lua"
     ];
 
     userSettings = {
