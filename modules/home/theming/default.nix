@@ -1,5 +1,6 @@
 {
   imports = [
-    ./theme.nix
+    ./gtk.nix
+    ./cursor.nix
   ];
 }

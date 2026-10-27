@@ -8,11 +8,11 @@ let
   iconTheme = "Papirus-Dark";
 in
 {
-  dconf.settings = {
-    "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark";
-    };
-  };
+  # dconf.settings = {
+  #   "org/gnome/desktop/interface" = {
+  #     color-scheme = "prefer-dark";
+  #   };
+  # };
 
   gtk = {
     enable = true;
@@ -42,14 +42,5 @@ in
     # gtk4.extraConfig = {
     #   gtk-application-prefer-dark-theme = 1;
     # };
-  };
-
-  home.pointerCursor = {
-    enable = true;
-    gtk.enable = true;
-    x11.enable = true;
-    name = "Bibata-Modern-Ice";
-    package = pkgs.bibata-cursors;
-    size = 16;
   };
 }

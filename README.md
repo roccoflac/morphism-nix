@@ -88,6 +88,5 @@ Disclaimer: AI was used in this configuration.
 I created an original config, but it got very messy. So I handed it to an AI to refactor it in a clean way.
 
 TODO:
-- move micro from development to desktop, i dont use it as a code editor, i use it to just read text files
 - fix cursor size different in reaper (env variables probably)
 - swap to nixcord
