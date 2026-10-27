@@ -4,7 +4,7 @@
 
 {
   home.packages = with pkgs; [
-    equibop
+    # equibop
 
     seanime
     ffmpeg

@@ -4,5 +4,6 @@
     ./tools.nix
     ./apps.nix
     ./micro.nix
+    ./nixcord.nix
   ];
 }
