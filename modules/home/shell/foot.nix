@@ -11,6 +11,7 @@
         pad = "10x10";
       };
 
+      # caelestia handles the colors
       colors-dark = {
         blur = "yes";
         alpha = "0.999";
