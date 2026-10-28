@@ -8,6 +8,8 @@
         ];
         max-jobs = 2;
         cores = 2;
+        # max-jobs = 3;
+        # cores = 6;
         auto-optimise-store = true;
         substituters = [
             "https://cache.nixos.org"

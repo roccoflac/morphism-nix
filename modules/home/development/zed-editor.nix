@@ -4,6 +4,21 @@
     home.packages = with pkgs; [
         nixfmt
         nixd
+
+        # Rust ( commented because i dont actually use rust )
+        # rust-analyzer
+        # rustfmt
+
+        # Nim
+        nim
+        nimlsp
+
+        # QML / Qt
+        qt6.qtdeclarative
+
+        # Lua
+        lua-language-server
+        stylua
     ];
 
     programs.zed-editor = {
@@ -105,10 +120,10 @@
                 Nix = {
                     tab_size = 4;
                     language_servers = [ "nixd" ];
+                    format_on_save = "on";
                     formatter = {
                         external = {
-                            # Calls nixfmt to syntax-check and structuralise the file,
-                            # then uses awk to double the leading whitespace to achieve 4 spaces.
+                            # workaround to get 4 space indentation
                             command = "sh";
                             arguments = [
                                 "-c"
@@ -117,11 +132,39 @@
                         };
                     };
                 };
-                Rust = {
-                    language_servers = [ "rust-analyzer" ];
-                };
+
+                # Rust = {
+                #     language_servers = [ "rust-analyzer" ];
+                #     formatter = "language_server";
+                #     format_on_save = "on";
+                # };
+
                 Nim = {
                     language_servers = [ "nimlsp" ];
+                    formatter = "language_server";
+                    format_on_save = "on";
+                };
+
+                # Slint = {
+                #     formatter = "language_server";
+                #     format_on_save = "on";
+                # };
+
+                QML = {
+                    # Let the installed extension choose its registered server.
+                    language_servers = [ "..." ];
+                    formatter = "language_server";
+                    format_on_save = "on";
+                };
+
+                Lua = {
+                    formatter = {
+                        external = {
+                            command = "stylua";
+                            arguments = [ "-" ];
+                        };
+                    };
+                    format_on_save = "on";
                 };
             };
 
@@ -129,6 +172,18 @@
                 nixd = {
                     binary = {
                         path = "nixd";
+                    };
+                };
+
+                rust-analyzer = {
+                    binary = {
+                        path = "rust-analyzer";
+                    };
+                };
+
+                nimlsp = {
+                    binary = {
+                        path = "nimlsp";
                     };
                 };
             };
