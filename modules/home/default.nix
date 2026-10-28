@@ -1,20 +1,20 @@
 {
-  home.username = "rocco";
-  home.homeDirectory = "/home/rocco";
-  home.stateVersion = "26.05";
+    home.username = "rocco";
+    home.homeDirectory = "/home/rocco";
+    home.stateVersion = "26.05";
 
-  imports = [
-    ./shell
-    ./development
-    ./desktop
-    ./media
-    ./audio
-    ./theming
-    ./symlink.nix
-    # NOTE: home-manager modules from flakes are imported by the module that
-    # uses them (e.g. sonora in ./media/sonora.nix, caelestia-shell in
-    # ./desktop/caelestia.nix, spicetify-nix in ./media/spicetify.nix).
-  ];
+    imports = [
+        ./shell
+        ./development
+        ./desktop
+        ./media
+        ./audio
+        ./theming
+        ./symlink.nix
+        # NOTE: home-manager modules from flakes are imported by the module that
+        # uses them (e.g. sonora in ./media/sonora.nix, caelestia-shell in
+        # ./desktop/caelestia.nix, spicetify-nix in ./media/spicetify.nix).
+    ];
 
-  programs.home-manager.enable = true;
+    programs.home-manager.enable = true;
 }

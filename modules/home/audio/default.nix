@@ -5,8 +5,8 @@
 # comment in that file). It is intentionally NOT imported here.
 
 {
-  imports = [
-    # ./reaper
-    ./plugins.nix
-  ];
+    imports = [
+        # ./reaper
+        ./plugins.nix
+    ];
 }

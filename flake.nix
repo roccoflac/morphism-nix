@@ -1,67 +1,66 @@
 {
-  description = "NixOS config";
+    description = "NixOS config";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-24.05";
-    nix-flatpak.url = "github:gmodena/nix-flatpak";
+    inputs = {
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+        nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-24.05";
+        nix-flatpak.url = "github:gmodena/nix-flatpak";
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
+        home-manager = {
+            url = "github:nix-community/home-manager";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        caelestia-shell = {
+            url = "github:caelestia-dots/shell";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        astra-airlock = {
+            url = "github:AstraSuite/Airlock";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        helium = {
+            url = "github:oxcl/nix-flake-helium-browser";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        sonora = {
+            url = "github:sonorahq/sonora";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        spicetify-nix = {
+            url = "github:Gerg-L/spicetify-nix";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        nixcord = {
+            url = "github:4evy/nixcord";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        reaper-flake = {
+            url = "github:9Prestidigitator/reaper-flake";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
-    caelestia-shell = {
-      url = "github:caelestia-dots/shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    outputs =
+        inputs@{ nixpkgs, ... }:
+        {
+            nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+                specialArgs = { inherit inputs; };
 
-    astra-airlock = {
-      url = "github:AstraSuite/Airlock";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-
-    helium = {
-      url = "github:oxcl/nix-flake-helium-browser";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    sonora = {
-      url = "github:sonorahq/sonora";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nixcord = {
-      url = "github:4evy/nixcord";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    reaper-flake = {
-      url = "github:9Prestidigitator/reaper-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
-  outputs =
-    inputs @ { nixpkgs, ... }:
-    {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-
-        modules = [
-          ./hosts/nixos/default.nix
-          inputs.home-manager.nixosModules.default
-          inputs.nix-flatpak.nixosModules.nix-flatpak
-          inputs.astra-airlock.nixosModules.default
-          inputs.helium.nixosModules.default
-          inputs.nixcord.nixosModules.default
-        ];
-      };
-    };
+                modules = [
+                    ./hosts/nixos/default.nix
+                    inputs.home-manager.nixosModules.default
+                    inputs.nix-flatpak.nixosModules.nix-flatpak
+                    inputs.astra-airlock.nixosModules.default
+                    inputs.helium.nixosModules.default
+                    inputs.nixcord.nixosModules.default
+                ];
+            };
+        };
 }

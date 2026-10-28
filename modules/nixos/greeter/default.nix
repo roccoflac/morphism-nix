@@ -1,5 +1,5 @@
 {
-  imports = [
-    ./airlock.nix
-  ];
+    imports = [
+        ./airlock.nix
+    ];
 }

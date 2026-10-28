@@ -5,19 +5,19 @@
 # modules/nixos/desktop/audio.nix.
 
 {
-  home.packages = with pkgs; [
-    # reaper
-    # reaper-sws-extension
-    # reaper-reapack-extension
+    home.packages = with pkgs; [
+        reaper
+        reaper-sws-extension
+        reaper-reapack-extension
 
-    lsp-plugins
-    chow-tape-model
-    calf
-    vital
-    # airwindows
-    neural-amp-modeler-lv2
+        lsp-plugins
+        chow-tape-model
+        calf
+        vital
+        # airwindows
+        neural-amp-modeler-lv2
 
-    # Listening / monitoring
-    pavucontrol
-  ];
+        # Listening / monitoring
+        pavucontrol
+    ];
 }

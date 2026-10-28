@@ -1,6 +1,6 @@
 {
-  imports = [
-    ./flatpak.nix
-    ./qbittorrent.nix
-  ];
+    imports = [
+        ./flatpak.nix
+        ./qbittorrent.nix
+    ];
 }

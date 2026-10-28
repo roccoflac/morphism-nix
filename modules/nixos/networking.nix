@@ -1,6 +1,6 @@
 {
-  networking.hostName = "nixos";
-  networking.networkmanager.enable = true;
+    networking.hostName = "nixos";
+    networking.networkmanager.enable = true;
 
-  systemd.services.NetworkManager-wait-online.enable = false;
+    systemd.services.NetworkManager-wait-online.enable = false;
 }

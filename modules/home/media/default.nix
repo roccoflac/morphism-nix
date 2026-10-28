@@ -1,7 +1,7 @@
 {
-  imports = [
-    ./mpv.nix
-    ./sonora.nix
-    ./spicetify.nix
-  ];
+    imports = [
+        ./mpv.nix
+        ./sonora.nix
+        ./spicetify.nix
+    ];
 }

@@ -68,10 +68,7 @@ These are intentional — investigate before "fixing":
   which are deliberately NOT in this repo.
 * **fish interactiveShellInit** cats `~/.local/state/caelestia/sequences.txt`
   — Caelestia lock/boot sequences; leaves messages if state missing.
-* **reaper.nix is disabled**: blocked on a ReaPack package snapshot (run
-  REAPER once to generate it) and on the `[reaper] tcpalign` bitfield that
-  the home-manager option can't express. Header in the file has full
-  re-enable steps. Nothing imports it.
+* **reaper.nix is disabled**: it's WIP.
 * **micro desktop entry**: launched via the `micro-themed` wrapper (foot +
   `fish -ic 'micro $argv'`) so selected files become `$argv`. The body was
   accidentally clobbered to a placeholder in an old commit and has been
@@ -81,8 +78,6 @@ These are intentional — investigate before "fixing":
   "playstream" JS bookmarklet. The commented `ladybird`, `airwindows`,
   `hyprsunset`, Proton-Pass extension force-list, `reaper-flake` input and
   `spicetify theme` blocks are parked experiments — don't delete.
-* **Commented-out blocks everywhere are preserved intentionally** (moved
-  verbatim during refactorings).
 
 Disclaimer: AI was used in this configuration.
 I created an original config, but it got very messy. So I handed it to an AI to refactor it in a clean way.

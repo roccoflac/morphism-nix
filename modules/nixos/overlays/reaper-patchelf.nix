@@ -25,17 +25,18 @@
 
 final: prev:
 let
-  patchelf-0-15 = prev.patchelf.overrideAttrs (old: {
-    pname = "patchelf";
-    version = "0.15.5";
-    src = prev.fetchurl {
-      url = "https://github.com/NixOS/patchelf/releases/download/0.15.5/patchelf-0.15.5.tar.bz2";
-      hash = "sha256-E02LFkLBmE6FYjvAm/pYKayzIs9sgNzGDVcdzcrQng0=";
-    };
-  });
-in {
-  reaper = prev.reaper.overrideAttrs (old: {
-    nativeBuildInputs = [ patchelf-0-15 ] ++ (old.nativeBuildInputs or [ ]);
-    dontPatchELF = true;
-  });
+    patchelf-0-15 = prev.patchelf.overrideAttrs (old: {
+        pname = "patchelf";
+        version = "0.15.5";
+        src = prev.fetchurl {
+            url = "https://github.com/NixOS/patchelf/releases/download/0.15.5/patchelf-0.15.5.tar.bz2";
+            hash = "sha256-E02LFkLBmE6FYjvAm/pYKayzIs9sgNzGDVcdzcrQng0=";
+        };
+    });
+in
+{
+    reaper = prev.reaper.overrideAttrs (old: {
+        nativeBuildInputs = [ patchelf-0-15 ] ++ (old.nativeBuildInputs or [ ]);
+        dontPatchELF = true;
+    });
 }

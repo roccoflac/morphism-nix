@@ -4,13 +4,13 @@
 # its front-end, and the libsecret client library.
 
 {
-  services.dbus.enable = true;
-  services.gnome.gnome-keyring.enable = true;
-  security.pam.services.login.enableGnomeKeyring = true;
+    services.dbus.enable = true;
+    services.gnome.gnome-keyring.enable = true;
+    security.pam.services.login.enableGnomeKeyring = true;
 
-  programs.seahorse.enable = true;
+    programs.seahorse.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    libsecret
-  ];
+    environment.systemPackages = with pkgs; [
+        libsecret
+    ];
 }

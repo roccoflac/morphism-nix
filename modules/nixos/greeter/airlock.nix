@@ -24,71 +24,77 @@
 # caelestia hook is configured in modules/home/desktop/caelestia.nix.
 
 let
-  system = pkgs.stdenv.hostPlatform.system;
+    system = pkgs.stdenv.hostPlatform.system;
 
-  astra-airlock-src = pkgs.applyPatches {
-    name = "astra-airlock-src";
-    src = inputs.astra-airlock.outPath;
-    patches = [
-      ./patches/astra-airlock-version.patch
-      ./patches/astra-airlock-sessions.patch
-    ];
-  };
+    astra-airlock-src = pkgs.applyPatches {
+        name = "astra-airlock-src";
+        src = inputs.astra-airlock.outPath;
+        patches = [
+            ./patches/astra-airlock-version.patch
+            ./patches/astra-airlock-sessions.patch
+        ];
+    };
 
-  m3shapes = inputs.caelestia-shell.inputs.m3shapes.packages.${system}.default;
-  caelestiaPlugin = inputs.caelestia-shell.packages.${system}.caelestia-shell.plugin;
-  qtQmlPrefix = pkgs.qt6.qtbase.qtQmlPrefix;
+    m3shapes = inputs.caelestia-shell.inputs.m3shapes.packages.${system}.default;
+    caelestiaPlugin = inputs.caelestia-shell.packages.${system}.caelestia-shell.plugin;
+    qtQmlPrefix = pkgs.qt6.qtbase.qtQmlPrefix;
 
-  caelestiaPythonPath = pkgs.lib.concatStringsSep ":" (
-    map (p: "${p}/${pkgs.python3.sitePackages}") [
-      pkgs.caelestia-cli
-      pkgs.python3Packages.materialyoucolor
-      pkgs.python3Packages.pillow
-    ]
-  );
+    caelestiaPythonPath = pkgs.lib.concatStringsSep ":" (
+        map (p: "${p}/${pkgs.python3.sitePackages}") [
+            pkgs.caelestia-cli
+            pkgs.python3Packages.materialyoucolor
+            pkgs.python3Packages.pillow
+        ]
+    );
 
-  astra-airlock = (pkgs.callPackage "${astra-airlock-src}/nix" {
-    m3shapes = inputs.astra-airlock.inputs.m3shapes;
-    quickshell = inputs.astra-airlock.inputs.quickshell.packages.${system}.default;
-  }).overrideAttrs (old: {
-    postInstall = (old.postInstall or "") + ''
-      wrapProgram $out/bin/astra-airlock \
-        --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.python3 ]} \
-        --prefix PYTHONPATH : "${caelestiaPythonPath}" \
-        --prefix QML2_IMPORT_PATH : "${m3shapes}/${qtQmlPrefix}" \
-        --prefix QML2_IMPORT_PATH : "${caelestiaPlugin}/${qtQmlPrefix}"
-    '';
-  });
+    astra-airlock =
+        (pkgs.callPackage "${astra-airlock-src}/nix" {
+            m3shapes = inputs.astra-airlock.inputs.m3shapes;
+            quickshell = inputs.astra-airlock.inputs.quickshell.packages.${system}.default;
+        }).overrideAttrs
+            (old: {
+                postInstall = (old.postInstall or "") + ''
+                    wrapProgram $out/bin/astra-airlock \
+                        --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.python3 ]} \
+                        --prefix PYTHONPATH : "${caelestiaPythonPath}" \
+                        --prefix QML2_IMPORT_PATH : "${m3shapes}/${qtQmlPrefix}" \
+                        --prefix QML2_IMPORT_PATH : "${caelestiaPlugin}/${qtQmlPrefix}"
+                '';
+            });
 in
 {
-  services.greetd = {
-    enable = true;
-    astraAirlock = {
-      enable = true;
-      compositor = "cage";
-      package = astra-airlock;
+    services.greetd = {
+        enable = true;
+        astraAirlock = {
+            enable = true;
+            compositor = "cage";
+            package = astra-airlock;
+        };
     };
-  };
 
-  # The upstream greetd module only uses the package for the greeter session;
-  # it does not install it, so expose it for `astra-airlock --sync`.
-  environment.systemPackages = [ astra-airlock ];
+    # The upstream greetd module only uses the package for the greeter session;
+    # it does not install it, so expose it for `astra-airlock --sync`.
+    environment.systemPackages = [ astra-airlock ];
 
-  security.sudo.extraRules = [
-    {
-      users = [ "rocco" ];
-      commands = [
+    security.sudo.extraRules = [
         {
-          command = "/run/current-system/sw/bin/astra-airlock -s";
-          options = [ "NOPASSWD" ];
+            users = [ "rocco" ];
+            commands = [
+                {
+                    command = "/run/current-system/sw/bin/astra-airlock -s";
+                    options = [ "NOPASSWD" ];
+                }
+                {
+                    command = "/run/current-system/sw/bin/astra-airlock --sync";
+                    options = [ "NOPASSWD" ];
+                }
+            ];
         }
-        {
-          command = "/run/current-system/sw/bin/astra-airlock --sync";
-          options = [ "NOPASSWD" ];
-        }
-      ];
-    }
-  ];
+    ];
 
-  users.users.greeter.extraGroups = [ "video" "render" "input" ];
+    users.users.greeter.extraGroups = [
+        "video"
+        "render"
+        "input"
+    ];
 }
