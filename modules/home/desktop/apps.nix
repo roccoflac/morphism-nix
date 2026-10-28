@@ -3,13 +3,13 @@
 # Desktop applications (user-mode).
 
 {
-  home.packages = with pkgs; [
-    seanime
-    ffmpeg
-    yt-dlp
+    home.packages = with pkgs; [
+        seanime
+        ffmpeg
+        yt-dlp
 
-    bottles
+        bottles
 
-    pandora-launcher
-  ];
+        pandora-launcher
+    ];
 }

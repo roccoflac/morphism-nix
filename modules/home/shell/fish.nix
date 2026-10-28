@@ -19,11 +19,11 @@
 
     functions = {
       ytaudio = {
-        body = "body = yt-dlp -f "ba/best" -x --embed-thumbnail --embed-metadata $argv";
+        body = ''yt-dlp -f "ba/best" -x --embed-thumbnail --embed-metadata $argv'';
       };
 
       ytvideo = {
-        body = "yt-dlp -f "bv*+ba/best" --merge-output-format mkv --embed-thumbnail --embed-metadata $argv";
+        body = "yt-dlp -f 'bv*+ba/best' --merge-output-format mkv --embed-thumbnail --embed-metadata $argv";
       };
 
       fish_prompt = {
