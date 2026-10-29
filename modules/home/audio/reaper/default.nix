@@ -1,7 +1,0 @@
-{
-  imports = [
-    ./reaper.nix
-  ];
-}
-
-# wip

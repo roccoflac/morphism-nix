@@ -5,9 +5,11 @@
 {
     home.packages = with pkgs; [
         tree
-        psmisc
         fastfetch
 
+        psmisc
+        ripgrep
+        jq
         yq
         libnotify
     ];

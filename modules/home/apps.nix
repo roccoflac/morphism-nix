@@ -1,0 +1,9 @@
+{ pkgs, ... }:
+
+# for stuff that doesnt exactly fit in elsewhere, and doesnt warrent a new file/module
+
+{
+    home.packages = with pkgs; [
+        #
+    ];
+}

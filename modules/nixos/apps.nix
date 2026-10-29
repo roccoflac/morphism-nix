@@ -89,8 +89,6 @@
         nautilus
         cliphist
         wl-clipboard
-        ripgrep
-        jq
 
         # Security
         proton-vpn-cli

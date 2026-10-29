@@ -13,8 +13,8 @@
         '';
         shellAliases = {
             nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
-            nix-update = "sudo nix flake update --flake /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos#nixos";
-            nix-clean = "sudo nix-collect-garbage -d";
+            nix-update = "nix flake update --flake /etc/nixos";
+            nix-clean = "sudo nix-collect-garbage -d && sudo nix-store --optimise";
         };
 
         functions = {

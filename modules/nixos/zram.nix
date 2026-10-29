@@ -3,6 +3,6 @@
         enable = true;
         algorithm = "zstd";
         memoryPercent = 30;
-        priority = 5;
+        priority = 10;
     };
 }
