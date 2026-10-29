@@ -69,27 +69,6 @@
         "type": "github"
       }
     },
-    "flake-parts": {
-      "inputs": {
-        "nixpkgs-lib": [
-          "reaper-flake",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1790898470,
-        "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "024633cd702b10285db5cb19b40ad48d2399ba60",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
-      }
-    },
     "helium": {
       "inputs": {
         "nixpkgs": [
@@ -353,27 +332,6 @@
         "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
       }
     },
-    "reaper-flake": {
-      "inputs": {
-        "flake-parts": "flake-parts",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793162266,
-        "narHash": "sha256-uh01wYnxO2vLBlAUe7j+dXQ7mpN+BPWkq4faTdPZ/p0=",
-        "owner": "9Prestidigitator",
-        "repo": "reaper-flake",
-        "rev": "df4710c162a0ec9ea0b78e12e201c7107917cc61",
-        "type": "github"
-      },
-      "original": {
-        "owner": "9Prestidigitator",
-        "repo": "reaper-flake",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "astra-airlock": "astra-airlock",
@@ -384,7 +342,6 @@
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs",
         "nixpkgs-stable": "nixpkgs-stable",
-        "reaper-flake": "reaper-flake",
         "sonora": "sonora",
         "spicetify-nix": "spicetify-nix"
       }

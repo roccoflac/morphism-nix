@@ -10,12 +10,10 @@
         reaper-sws-extension
         reaper-reapack-extension
 
-        lsp-plugins
         chow-tape-model
-        calf
-        vital
-        # airwindows
         neural-amp-modeler-lv2
+        lsp-plugins
+        vital
 
         # Listening / monitoring
         pavucontrol

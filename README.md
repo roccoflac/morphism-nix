@@ -4,40 +4,86 @@
 
 ```
 /etc/nixos/
-├── flake.nix                 # flake inputs + host wiring only
-├── hosts/nixos/              # this machine's glue (thin by design)
-│   ├── default.nix           # imports, nixpkgs config, home-manager glue
-│   └── hardware.nix          # generated hardware-configuration (do not hand-edit)
-├── modules/nixos/            # reusable system (NixOS) modules
-│   ├── default.nix           # import list for everything below
-│   ├── boot.nix              # limine, zen kernel, sysctl (everything boot.*)
-│   ├── nix.nix               # nix.settings + garbage collection
-│   ├── locale.nix            # timezone + locales
-│   ├── networking.nix        # hostName, NetworkManager
-│   ├── users.nix             # accounts + programs.fish.enable
-│   ├── fonts.nix             # fonts
-│   ├── apps.nix              # system-scope apps (helium policies, appimage, gpusr, systemPackages)
-│   ├── energy.nix            # power/storage services (upower, fstrim, gvfs, ppd)
-│   ├── desktop/              # graphical session stack
-│   │   ├── hyprland.nix      # compositor, portals, xdg terminal-exec
-│   │   ├── audio.nix         # pipewire + rtkit + @audio PAM limits
-│   │   ├── ddc.nix           # i2c for DDC/CI brightness (ddcutil)
-│   │   ├── keymap.nix        # XKB layout
-│   │   └── secrets.nix       # gnome-keyring, seahorse, libsecret
-│   ├── greeter/
-│   │   ├── airlock.nix       # astra-airlock greeter: patches, packaging, sudo
-│   │   └── patches/          # local patches to astra-airlock
-│   └── services/
-│       ├── flatpak.nix
-│       └── qbittorrent.nix   # service + its system user/group
-└── modules/home/             # home-manager (user "rocco")
-    ├── default.nix           # entry: imports the sections below
-    ├── shell/                # fish, foot, small CLI tools
-    ├── development/          # git, zed-editor, opencode
-    ├── desktop/              # caelestia (shell+cli), session tools, user apps
-    ├── media/                # mpv, sonora, spicetify
-    ├── audio/                # DAW + plugins; reaper.nix here is DISABLED
-    └── theming/              # gtk, cursors, dconf
+├── flake.nix                     # Flake inputs + host wiring
+├── README.md                     # Configuration documentation
+│
+├── hosts/
+│   └── nixos/
+│       ├── default.nix           # Host configuration and module wiring
+│       └── hardware.nix          # Generated hardware configuration
+│
+└── modules/
+    ├── nixos/                    # Reusable system-level modules
+    │   ├── default.nix           # Imports system modules
+    │   ├── apps.nix              # System-wide applications and policies
+    │   ├── boot.nix              # Bootloader, kernel and sysctl
+    │   ├── energy.nix            # Power and storage services
+    │   ├── fonts.nix             # System fonts
+    │   ├── locale.nix            # Timezone and locale
+    │   ├── networking.nix        # Hostname and NetworkManager
+    │   ├── nix.nix               # Nix settings and garbage collection
+    │   ├── users.nix             # User accounts and Fish enablement
+    │   ├── zram.nix              # ZRAM configuration
+    │   │
+    │   ├── desktop/              # Graphical session infrastructure
+    │   │   ├── default.nix       # Imports desktop modules
+    │   │   ├── audio.nix         # PipeWire, RTKit and audio limits
+    │   │   ├── ddc.nix           # DDC/CI brightness control
+    │   │   ├── hyprland.nix      # Hyprland, portals and terminal handling
+    │   │   ├── keymap.nix        # Keyboard layout
+    │   │   └── secrets.nix       # GNOME Keyring, Seahorse and libsecret
+    │   │
+    │   ├── greeter/
+    │   │   ├── default.nix       # Greeter module imports
+    │   │   ├── airlock.nix       # Astra Airlock configuration and packaging
+    │   │   └── patches/
+    │   │       ├── astra-airlock-sessions.patch
+    │   │       └── astra-airlock-version.patch
+    │   │
+    │   └── services/
+    │       ├── default.nix       # Imports service modules
+    │       ├── flatpak.nix       # Flatpak
+    │       └── qbittorrent.nix   # qBittorrent service and user/group
+    │
+    └── home/                     # Home Manager configuration
+        ├── default.nix           # Imports Home Manager modules
+        ├── apps.nix              # General user applications
+        ├── symlink.nix           # User configuration symlinks
+        │
+        ├── shell/
+        │   ├── default.nix       # Shell module imports
+        │   ├── cli-tools.nix     # Command-line utilities
+        │   ├── fish.nix          # Fish shell
+        │   └── foot.nix          # Foot terminal
+        │
+        ├── development/
+        │   ├── default.nix       # Development module imports
+        │   ├── git.nix           # Git
+        │   ├── opencode.nix      # OpenCode
+        │   └── zed-editor.nix    # Zed editor and tooling
+        │
+        ├── desktop/
+        │   ├── default.nix       # Desktop module imports
+        │   ├── apps.nix          # Desktop applications
+        │   ├── caelestia.nix     # Caelestia shell and CLI
+        │   ├── micro.nix         # Micro editor
+        │   ├── nixcord.nix       # Equicord setup
+        │   └── tools.nix         # Desktop and session utilities
+        │
+        ├── media/
+        │   ├── default.nix       # Media module imports
+        │   ├── mpv.nix           # MPV
+        │   ├── sonora.nix        # Sonora
+        │   └── spicetify.nix     # Spicetify
+        │
+        ├── audio/
+        │   ├── default.nix       # Audio module imports
+        │   └── plugins.nix       # DAW and plugins
+        │
+        └── theming/
+            ├── default.nix       # Theming module imports
+            ├── cursor.nix        # Cursor theme
+            └── gtk.nix           # GTK theme and configuration
 ```
 
 ## Rules of the house
@@ -68,7 +114,6 @@ These are intentional — investigate before "fixing":
   which are deliberately NOT in this repo.
 * **fish interactiveShellInit** cats `~/.local/state/caelestia/sequences.txt`
   — Caelestia lock/boot sequences; leaves messages if state missing.
-* **reaper.nix is disabled**: it's WIP.
 * **micro desktop entry**: launched via the `micro-themed` wrapper (foot +
   `fish -ic 'micro $argv'`) so selected files become `$argv`. The body was
   accidentally clobbered to a placeholder in an old commit and has been
@@ -76,11 +121,17 @@ These are intentional — investigate before "fixing":
 * **`LC_MESSAGES` is en_US** among en_GB locales in locale.nix.
 * **Helium browser**: carries managed-bookmark policies incl. a deliberate
   "playstream" JS bookmarklet. The commented `ladybird`, `airwindows`,
-  `hyprsunset`, Proton-Pass extension force-list, `reaper-flake` input and
-  `spicetify theme` blocks are parked experiments — don't delete.
+  `hyprsunset`, Proton-Pass extension force-list and `spicetify theme` blocks 
+  are parked experiments — don't delete.
 
 Disclaimer: AI was used in this configuration.
-I created an original config, but it got very messy. So I handed it to an AI to refactor it in a clean way.
+I created an original config, but it got very messy. So I handed it to an AI to refactor it cleanly.
 
 TODO:
-- setup reaper flake cleanly
+- 
+
+for after new PC:
+- regenerate hardware config
+- change compile settings
+- remove laptop battery settings
+- ensure power profile is correct

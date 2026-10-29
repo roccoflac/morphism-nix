@@ -87,8 +87,6 @@
 
     environment.systemPackages = with pkgs; [
         nautilus
-        cliphist
-        wl-clipboard
 
         # Security
         proton-vpn-cli

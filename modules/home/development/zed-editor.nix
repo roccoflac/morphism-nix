@@ -27,6 +27,7 @@
         mutableUserSettings = true;
 
         extensions = [
+            "Symbols"
             "rust"
             "slint"
             "nim"
@@ -41,8 +42,10 @@
                 light = "Caelestia";
                 dark = "Caelestia";
             };
-            icon_theme = "Zed (Default)";
+            icon_theme = "Symbols Icon Theme";
             base_keymap = "VSCode";
+
+            disable_ai = true;
 
             ui_font_family = "Figtree";
             ui_font_size = 17.0;
@@ -75,9 +78,21 @@
                 show = false;
             };
 
+            toolbar = {
+                breadcrumbs = false;
+                quick_actions = false;
+                selections_menu = false;
+            };
+
             gutter = {
                 line_numbers = true;
                 code_actions = false;
+
+                # min_line_number_digits: 4;
+                # folds: true;
+                # runnables: false;
+                # breakpoints: false;
+                # bookmarks: false;
             };
 
             status_bar = {

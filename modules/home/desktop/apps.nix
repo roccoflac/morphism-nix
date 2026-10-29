@@ -8,6 +8,9 @@
         ffmpeg
         yt-dlp
 
+        cliphist
+        wl-clipboard
+
         bottles
 
         pandora-launcher
