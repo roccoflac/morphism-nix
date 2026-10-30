@@ -7,6 +7,7 @@
         seanime
         ffmpeg
         yt-dlp
+        eartag
 
         cliphist
         wl-clipboard

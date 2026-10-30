@@ -14,7 +14,7 @@
 
     boot.kernelPackages = pkgs.linuxPackages_zen;
 
-    services.displayManager.sddm.enable = false;
+    # services.displayManager.sddm.enable = false;
 
     boot.kernel.sysctl = {
         "vm.max_map_count" = 1048576;

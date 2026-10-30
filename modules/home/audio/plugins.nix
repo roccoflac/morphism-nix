@@ -15,7 +15,6 @@
         lsp-plugins
         vital
 
-        # Listening / monitoring
         pavucontrol
     ];
 }
