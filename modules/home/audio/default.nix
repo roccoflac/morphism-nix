@@ -2,7 +2,6 @@
 
 {
     imports = [
-        # ./reaper
         ./plugins.nix
     ];
 }

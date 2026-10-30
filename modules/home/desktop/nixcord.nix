@@ -173,12 +173,12 @@
                     enable = true;
                     maxAccounts = 0;
                 };
-                betterFolders = {
-                    enable = true;
-                    sidebar = true;
-                    showFolderIcon = 1;
-                    sidebarAnim = true;
-                };
+                # betterFolders = {
+                #     enable = true;
+                #     sidebar = true;
+                #     showFolderIcon = 1;
+                #     sidebarAnim = true;
+                # };
                 betterSettings = {
                     enable = true;
                     disableFade = true;

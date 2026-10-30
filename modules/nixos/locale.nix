@@ -2,8 +2,7 @@
     time.timeZone = "Europe/London";
     i18n.defaultLocale = "en_GB.UTF-8";
 
-    # NOTE: LC_MESSAGES is intentionally en_US while everything else is en_GB —
-    # preserved as-is from the original config.
+    # NOTE: LC_MESSAGES is intentionally en_US while everything else is en_GB, I aint calling trash the wastebucket
     i18n.extraLocaleSettings = {
         LC_ADDRESS = "en_GB.UTF-8";
         LC_IDENTIFICATION = "en_GB.UTF-8";
