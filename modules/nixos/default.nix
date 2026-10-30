@@ -1,14 +1,15 @@
 {
     imports = [
         ./boot.nix
-        ./zram.nix
-        ./nix.nix
-        ./locale.nix
-        ./networking.nix
-        ./users.nix
-        ./fonts.nix
-        ./apps.nix
         ./energy.nix
+        ./zram.nix
+        ./graphics.nix
+        ./users.nix
+        ./nix.nix
+        ./networking.nix
+        ./apps.nix
+        ./fonts.nix
+        ./locale.nix
 
         ./desktop
         ./greeter
