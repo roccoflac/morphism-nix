@@ -55,10 +55,10 @@ let
             (old: {
                 postInstall = (old.postInstall or "") + ''
                     wrapProgram $out/bin/astra-airlock \
-                        --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.python3 ]} \
-                        --prefix PYTHONPATH : "${caelestiaPythonPath}" \
-                        --prefix QML2_IMPORT_PATH : "${m3shapes}/${qtQmlPrefix}" \
-                        --prefix QML2_IMPORT_PATH : "${caelestiaPlugin}/${qtQmlPrefix}"
+                            --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.python3 ]} \
+                            --prefix PYTHONPATH : "${caelestiaPythonPath}" \
+                            --prefix QML2_IMPORT_PATH : "${m3shapes}/${qtQmlPrefix}" \
+                            --prefix QML2_IMPORT_PATH : "${caelestiaPlugin}/${qtQmlPrefix}"
                 '';
             });
 in
@@ -76,21 +76,21 @@ in
     # it does not install it, so expose it for `astra-airlock --sync`.
     environment.systemPackages = [ astra-airlock ];
 
-    security.sudo.extraRules = [
-        {
-            users = [ "rocco" ];
-            commands = [
-                {
-                    command = "/run/current-system/sw/bin/astra-airlock -s";
-                    options = [ "NOPASSWD" ];
-                }
-                {
-                    command = "/run/current-system/sw/bin/astra-airlock --sync";
-                    options = [ "NOPASSWD" ];
-                }
-            ];
-        }
-    ];
+    # security.sudo.extraRules = [
+    #     {
+    #         users = [ "rocco" ];
+    #         commands = [
+    #             {
+    #                 command = "/run/current-system/sw/bin/astra-airlock -s";
+    #                 options = [ "NOPASSWD" ];
+    #             }
+    #             {
+    #                 command = "/run/current-system/sw/bin/astra-airlock --sync";
+    #                 options = [ "NOPASSWD" ];
+    #             }
+    #         ];
+    #     }
+    # ];
 
     users.users.greeter.extraGroups = [
         "video"

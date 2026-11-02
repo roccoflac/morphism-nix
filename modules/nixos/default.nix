@@ -5,6 +5,7 @@
         ./zram.nix
         ./graphics.nix
         ./users.nix
+        ./sudo-rs.nix
         ./nix.nix
         ./networking.nix
         ./apps.nix
