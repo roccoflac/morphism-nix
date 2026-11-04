@@ -3,6 +3,6 @@
 {
     imports = [
         ./plugins.nix
-        # ./plugins.nix # commented out for now
+        # ./reaper.nix # commented out for now
     ];
 }

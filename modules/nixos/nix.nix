@@ -6,7 +6,7 @@
             "nix-command"
             "flakes"
         ];
-        max-jobs = 2;
+        max-jobs = 1;
         cores = 2;
         # max-jobs = 3;
         # cores = 6;

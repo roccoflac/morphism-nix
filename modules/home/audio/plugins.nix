@@ -6,9 +6,9 @@
 
 {
     home.packages = with pkgs; [
-        # reaper
-        # reaper-sws-extension
-        # reaper-reapack-extension
+        reaper
+        reaper-sws-extension
+        reaper-reapack-extension
 
         chow-tape-model
         neural-amp-modeler-lv2
