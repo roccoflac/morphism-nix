@@ -1,19 +1,21 @@
 {
     imports = [
-        ./boot.nix
-        ./energy.nix
-        ./zram.nix
-        ./graphics.nix
-        ./users.nix
-        ./sudo-rs.nix
-        ./nix.nix
-        ./networking.nix
-        ./apps.nix
-        ./fonts.nix
-        ./locale.nix
-
         ./desktop
         ./greeter
         ./services
+
+        ./apps.nix
+        ./boot.nix
+        # ./btrfs.nix
+        ./energy.nix
+        ./fonts.nix
+        ./graphics.nix
+        ./locale.nix
+        ./networking.nix
+        ./nix.nix
+        ./nix-ld.nix
+        ./sudo-rs.nix
+        ./users.nix
+        ./zram.nix
     ];
 }

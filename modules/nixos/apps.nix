@@ -85,8 +85,6 @@
         ui.enable = false;
     };
 
-    programs.nix-ld.enable = true; # find a better place to put this later
-
     environment.systemPackages = with pkgs; [
         nautilus
 

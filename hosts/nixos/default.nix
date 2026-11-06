@@ -25,5 +25,6 @@
         };
     };
 
+    # don't change.
     system.stateVersion = "26.05";
 }
