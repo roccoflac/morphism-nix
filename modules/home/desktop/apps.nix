@@ -11,6 +11,7 @@
 
         cliphist
         wl-clipboard
+        kdePackages.plasma-systemmonitor
 
         bottles
 
