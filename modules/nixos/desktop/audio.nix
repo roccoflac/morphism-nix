@@ -22,6 +22,26 @@
                 "default.clock.max-quantum" = 2048;
             };
         };
+
+        # force 2 periods instead of 3
+        wireplumber.extraConfig."99-alsa-lowlatency" = {
+            "monitor.alsa.rules" = [
+                {
+                    # Target both the output stream and the input stream directly
+                    matches = [
+                        { "node.name" = "~alsa_output.*"; }
+                        { "node.name" = "~alsa_input.*"; }
+                    ];
+                    actions = {
+                        update-props = {
+                            "api.alsa.period-num" = 2;
+                            "api.alsa.headroom" = 0; # Erases safety buffer padding
+                            "api.alsa.disable-batch" = true; # Force strict, immediate IRQ timing
+                        };
+                    };
+                }
+            ];
+        };
     };
 
     environment.systemPackages = with pkgs; [

@@ -9,7 +9,7 @@
         max-jobs = 1;
         cores = 2;
         # max-jobs = 3;
-        # cores = 6;
+        # cores = 5;
         auto-optimise-store = true;
         substituters = [
             "https://cache.nixos.org"
@@ -24,6 +24,4 @@
         dates = "weekly";
         options = "--delete-older-than 7d";
     };
-
-    programs.nix-ld.enable = true;
 }
