@@ -69,27 +69,6 @@
         "type": "github"
       }
     },
-    "flake-parts": {
-      "inputs": {
-        "nixpkgs-lib": [
-          "reaper-flake",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1790898470,
-        "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "024633cd702b10285db5cb19b40ad48d2399ba60",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
-      }
-    },
     "helium": {
       "inputs": {
         "nixpkgs": [
@@ -353,27 +332,6 @@
         "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
       }
     },
-    "reaper-flake": {
-      "inputs": {
-        "flake-parts": "flake-parts",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793397924,
-        "narHash": "sha256-eO719lQ8cvcBjEMc4sgPrsmtFQESS1d12L/K2CZKAhU=",
-        "owner": "9Prestidigitator",
-        "repo": "reaper-flake",
-        "rev": "fa0713a65f28eb9faa0f3fd6e47a8d8765afa5a9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "9Prestidigitator",
-        "repo": "reaper-flake",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "astra-airlock": "astra-airlock",
@@ -384,9 +342,9 @@
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs",
         "nixpkgs-stable": "nixpkgs-stable",
-        "reaper-flake": "reaper-flake",
         "sonora": "sonora",
-        "spicetify-nix": "spicetify-nix"
+        "spicetify-nix": "spicetify-nix",
+        "yapfast": "yapfast"
       }
     },
     "rust-overlay": {
@@ -402,6 +360,27 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "228ecefb6329d5a531b77b46b581a2f0c26ee056",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "yapfast",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792133817,
+        "narHash": "sha256-LivT78KkZ18adR5daoXj2nlIOxuLw6B96nvW4FOl4d0=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "ec07af44be2e0ce4e1a17e00a97d44232607c1ec",
         "type": "github"
       },
       "original": {
@@ -485,6 +464,27 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "yapfast": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1793944494,
+        "narHash": "sha256-Ssodn4qKH5wkk22HDAV125MuJPI2CvXRnICrlk+jD58=",
+        "owner": "yapfast",
+        "repo": "yapfast",
+        "rev": "28174c7227e9b5a7a7dd222378086e88a62cbdb1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yapfast",
+        "repo": "yapfast",
         "type": "github"
       }
     }

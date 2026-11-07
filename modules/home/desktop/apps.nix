@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 # Desktop applications (user-mode).
 
@@ -14,6 +14,8 @@
         kdePackages.plasma-systemmonitor
 
         bottles
+
+        # inputs.yapfast.packages.${pkgs.system}.yapfast
 
         pandora-launcher
     ];
