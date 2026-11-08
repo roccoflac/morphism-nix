@@ -127,11 +127,19 @@ These are intentional — investigate before "fixing":
 Disclaimer: AI was used in this configuration.
 I created an original config, but it got very messy. So I handed it to an AI to refactor it cleanly.
 
+I will list stuff that isn't declaritive here as a reminder to what I need to backup:
+- REAPER config, the reaper-flake is quite difficult to use cleanly
+- ~/.clap, ~/.vst etc. These plugins aren't declaritive as Nix only has so many plugins in its repos.
+- XDG User Directories, such as: ~/Pictures, ~/Videos, etc.
+- hyprland config.
+- ~/.config/caelestia subfolders /scripts and /templates (will probalby make this declaritive)
+
 TODO:
 - 
 
+to update yabridge:
+sudo nix flake update yabridge-src
+
 for after new PC:
-- regenerate hardware config
-- change compile settings
 - remove laptop battery settings
 - ensure power profile is correct

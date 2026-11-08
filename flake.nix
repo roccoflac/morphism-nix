@@ -45,6 +45,11 @@
             url = "github:yapfast/yapfast";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        yabridge-src = {
+            url = "github:robbert-vdh/yabridge";
+            flake = false;
+        };
     };
 
     outputs =
@@ -54,7 +59,14 @@
                 specialArgs = { inherit inputs; };
 
                 modules = [
+                    ({ ... }: {
+                        nixpkgs.overlays = [
+                            (import ./modules/nixos/overlays/yabridge.nix { inherit inputs; })
+                        ];
+                    })
+
                     ./hosts/nixos/default.nix
+
                     inputs.nix-flatpak.nixosModules.nix-flatpak
                     inputs.home-manager.nixosModules.default
                     inputs.astra-airlock.nixosModules.default

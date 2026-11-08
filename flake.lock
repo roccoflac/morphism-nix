@@ -344,6 +344,7 @@
         "nixpkgs-stable": "nixpkgs-stable",
         "sonora": "sonora",
         "spicetify-nix": "spicetify-nix",
+        "yabridge-src": "yabridge-src",
         "yapfast": "yapfast"
       }
     },
@@ -464,6 +465,22 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "yabridge-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794072594,
+        "narHash": "sha256-Jk/ZQZjzFE/Fc9gLTZg4x+edzO6LrmaPeOyyW/Lzb8M=",
+        "owner": "robbert-vdh",
+        "repo": "yabridge",
+        "rev": "9bf41b6098647064534a633e85f0d2eda6ea89e1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "robbert-vdh",
+        "repo": "yabridge",
         "type": "github"
       }
     },
