@@ -143,3 +143,12 @@ sudo nix flake update yabridge-src
 for after new PC:
 - remove laptop battery settings
 - ensure power profile is correct
+
+
+
+Make /hosts have stuff like
+
+/hosts/desktop
+/hosts/server
+
+and then profiles

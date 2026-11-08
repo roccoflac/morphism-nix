@@ -9,6 +9,8 @@
         yt-dlp
         eartag
 
+        obsidian
+
         cliphist
         wl-clipboard
         kdePackages.plasma-systemmonitor
