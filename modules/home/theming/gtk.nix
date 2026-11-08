@@ -21,6 +21,7 @@ in
             "file://${config.home.homeDirectory}/.config .config"
             "file://${config.home.homeDirectory}/Projects Projects"
             "file:///etc/nixos nixos"
+            "file://${config.home.homeDirectory}/.local/share/bottles/bottles"
             "file:/// /"
         ];
 

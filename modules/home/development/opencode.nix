@@ -1,5 +1,5 @@
 {
     programs.opencode = {
-        enable = false;
+        enable = true;
     };
 }

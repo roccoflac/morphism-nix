@@ -50,4 +50,8 @@
             libxcb
         ];
     };
+
+    systemd.tmpfiles.rules = [
+        "L+ /lib/ld-linux.so.2 - - - - ${pkgs.pkgsi686Linux.glibc}/lib/ld-linux.so.2"
+    ];
 }
