@@ -10,9 +10,13 @@
             vulkan-loader
             vulkan-validation-layers
             vulkan-extension-layer
+
+            freetype
         ];
         extraPackages32 = with pkgs.pkgsi686Linux; [
             vulkan-loader
+
+            pkgsi686Linux.freetype
         ];
     };
 

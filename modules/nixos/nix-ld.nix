@@ -34,6 +34,7 @@
             libglvnd
             fontconfig
             freetype
+            pkgsi686Linux.freetype
             cairo
             pango
             gdk-pixbuf
