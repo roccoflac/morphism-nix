@@ -40,8 +40,8 @@
             spotify_connect_custom_name = "";
 
             # Discord Rich Presence Settings
-            discord_presence = false;
-            discord_name = "sonora";
+            discord_presence = true;
+            discord_name = "artist";
             discord_show_paused = false;
             discord_badge = false;
             discord_without_details = false;

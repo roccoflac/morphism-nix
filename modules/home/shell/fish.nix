@@ -15,6 +15,8 @@
             nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
             nix-update = "nix flake update --flake /etc/nixos";
             nix-clean = "sudo nix-collect-garbage -d && sudo nix-store --optimise";
+
+            yabridge-reaper = "YABRIDGE_DEBUG_FILE=/tmp/yabridge.log YABRIDGE_DEBUG_LEVEL=2 reaper";
         };
 
         functions = {

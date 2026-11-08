@@ -25,10 +25,6 @@ in
         inputs.caelestia-shell.homeManagerModules.default
     ];
 
-    # programs.quickshell = {
-    #   enable = true;
-    # };
-
     programs.caelestia = {
         enable = true;
         systemd = {
@@ -115,7 +111,7 @@ in
                         id = "bluetooth";
                     }
                     {
-                        enabled = true;
+                        enabled = false;
                         id = "battery";
                     }
                 ];

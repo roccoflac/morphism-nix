@@ -14,6 +14,11 @@
         neural-amp-modeler-lv2
         lsp-plugins
         vital
+        surge-xt
+        dexed
+
+        yabridge
+        yabridgectl
 
         pavucontrol
     ];

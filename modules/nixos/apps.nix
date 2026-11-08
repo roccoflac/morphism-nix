@@ -87,7 +87,7 @@
 
     environment.systemPackages = with pkgs; [
         nautilus
-
+        gnutls
         # Security
         proton-vpn-cli
     ];

@@ -6,10 +6,8 @@
             "nix-command"
             "flakes"
         ];
-        max-jobs = 1;
-        cores = 2;
-        # max-jobs = 2;
-        # cores = 8;
+        max-jobs = 2;
+        cores = 8;
         auto-optimise-store = true;
         substituters = [
             "https://cache.nixos.org"
