@@ -23,7 +23,7 @@
 
         # Download this from your VPN provider (ProtonVPN, in this case) and
         # keep it root-owned with mode 0600. It must not live in the Nix store.
-        wireguardConfigFile = "/var/lib/wireguard/wireguard-protonvpn-CH-1011.conf";
+        wireguardConfigFile = "/var/lib/wireguard/wg-CH-860.conf";
 
         # Hosts/subnets allowed to reach the namespace through the bridge.
         # This is the LAN the desktop is on, and is needed for the Web UI's
