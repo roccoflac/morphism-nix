@@ -30,4 +30,10 @@
 
     networking.firewall.allowedTCPPorts = [ 2049 ];
     networking.firewall.allowedUDPPorts = [ 2049 ];
+
+    # Make the share writable by the `users` group (gid 100 on both hosts).
+    # The setgid bit makes new entries inherit the `users` group.
+    systemd.tmpfiles.rules = [
+        "d /srv 2775 root users -"
+    ];
 }

@@ -127,11 +127,17 @@ Windows/macOS/other devices also need access.
 
 Permissions:
 
+* `/srv` is `root:users`, mode `2775`, so desktop users can create files at
+  the share root while ownership stays with the `users` group.
 * `/srv/torrents` is `qbittorrent:users`, mode `2775`.
 * qBittorrent runs with primary group `users` and umask `0002`, so new
   downloads are group-writable.
 * GID 100 (`users`) is the same on both hosts, so the desktop user can manage
   the files without extra UID mapping.
+
+Do **not** keep the WireGuard private key in `/srv`; it is a network share.
+Install it on the server at `/var/lib/wireguard/`, owned `root:root` mode
+`0600`.
 
 The desktop mount is `homeserver:/srv`. If the router does not resolve the
 `homeserver` hostname, replace it with the server's static IP. Because it is an
