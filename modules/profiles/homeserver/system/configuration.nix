@@ -20,15 +20,11 @@
     # Configure network connections interactively with nmcli or nmtui.
     networking.networkmanager.enable = true;
 
-    # Set your time zone.
-    time.timeZone = "Europe/London";
-
     # Configure network proxy if necessary
     # networking.proxy.default = "http://user:password@proxy:port/";
     # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
     # Select internationalisation properties.
-    # i18n.defaultLocale = "en_US.UTF-8";
     # console = {
     #   font = "Lat2-Terminus16";
     #   keyMap = "us";
@@ -46,9 +42,6 @@
         openssh.authorizedKeys.keys = [
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIItFJxQRmO++bfCtAnNz/ttaCUdZjbobXWue9UwfIisy rocco@nixos"
         ];
-        #packages = with pkgs; [
-        #  tree
-        #];
     };
 
     # Some programs need SUID wrappers, can be configured further or are
@@ -81,7 +74,6 @@
             Preferences = {
                 WebUI = {
                     Username = "admin";
-                    # Set your password through the WebUI initially
                 };
             };
 

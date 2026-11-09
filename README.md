@@ -124,7 +124,7 @@ I will list stuff that isn't declaritive here as a reminder to what I need to ba
 - ~/.config/caelestia subfolders /scripts and /templates (will probalby make this declaritive)
 
 sudo nixos-rebuild switch --flake /etc/nixos#desktop
-sudo nixos-rebuild switch --flake /etc/nixos#homeserver
+git pull && sudo nixos-rebuild switch --flake /etc/nixos#homeserver
 
 TODO:
 - 
