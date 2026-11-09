@@ -26,6 +26,7 @@
         │   │   ├── fonts.nix     # System fonts
         │   │   ├── locale.nix    # Timezone and locale
         │   │   ├── networking.nix # Hostname and NetworkManager
+        │   │   ├── nfs.nix       # Automounts the server's /srv share
         │   │   ├── nix.nix       # Nix settings and garbage collection
         │   │   ├── users.nix     # User accounts and Fish enablement
         │   │   ├── zram.nix      # ZRAM configuration
@@ -65,8 +66,21 @@
         │       ├── audio/
         │       └── theming/
         │
-        └── homeserver/           # Empty placeholder for now
-            └── default.nix
+        └── homeserver/           # Home server profile
+            ├── default.nix
+            └── system/
+                ├── default.nix
+                ├── configuration.nix   # Base system, users and SSH
+                ├── energy.nix
+                ├── locale.nix
+                ├── nfs.nix             # Exports /srv to the LAN
+                ├── nix.nix
+                ├── zram.nix
+                │
+                └── torrent/
+                    ├── default.nix         # Torrenting composition root
+                    ├── qbittorrent.nix     # qBittorrent, confined to the VPN
+                    └── vpn.nix             # WireGuard namespace + port mapping
 ```
 
 ## Rules of the house
@@ -82,6 +96,46 @@
   is generated. Until then the repository only evaluates the desktop host.
 * `hosts/<host>/` contains only glue + generated hardware config; everything
   else belongs to that host's profile.
+
+## Homeserver torrenting
+
+qBittorrent runs on the homeserver inside a WireGuard network namespace
+(`vpnNamespaces.torrent`), so only the torrent client uses the VPN. The rest of
+the server keeps using the normal network stack. The Web UI is published on the
+host's LAN address on port 8080 through the namespace's port mapping.
+
+Before deploying:
+
+* Put the WireGuard config at
+  `/var/lib/wireguard/wireguard-protonvpn-CH-1011.conf` (`root:root`, mode
+  `0600`). The namespace service fails closed if it is missing.
+* Adjust `accessibleFrom` in `torrent/vpn.nix` if the LAN is not
+  `192.168.1.0/24`.
+* Downloads land in `/srv/torrents`.
+
+Open `http://<server-lan-ip>:8080` from the desktop. On first start
+qBittorrent logs a temporary admin password (`journalctl -u qbittorrent`);
+set a permanent one via the Web UI or
+`Preferences.WebUI.Password_PBKDF2`.
+
+## Shared `/srv` over NFS
+
+The server exports `/srv` to `192.168.1.0/24` with NFSv4, and the desktop
+automounts it at `/srv` (`modules/profiles/desktop/system/nfs.nix`). NFS was
+chosen over SMB because both machines run NixOS; use Samba instead if
+Windows/macOS/other devices also need access.
+
+Permissions:
+
+* `/srv/torrents` is `qbittorrent:users`, mode `2775`.
+* qBittorrent runs with primary group `users` and umask `0002`, so new
+  downloads are group-writable.
+* GID 100 (`users`) is the same on both hosts, so the desktop user can manage
+  the files without extra UID mapping.
+
+The desktop mount is `homeserver:/srv`. If the router does not resolve the
+`homeserver` hostname, replace it with the server's static IP. Because it is an
+automount with `nofail`, the desktop still boots when the server is offline.
 
 ## Deliberate quirks & workarounds
 

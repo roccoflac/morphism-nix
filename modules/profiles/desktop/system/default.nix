@@ -12,6 +12,7 @@
         ./graphics.nix
         ./locale.nix
         ./networking.nix
+        ./nfs.nix
         ./nix.nix
         ./nix-ld.nix
         ./sudo-rs.nix

@@ -16,6 +16,10 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        vpn-confinement = {
+            url = "github:Maroka-chan/VPN-Confinement";
+        };
+
         astra-airlock = {
             url = "github:AstraSuite/Airlock";
             inputs.nixpkgs.follows = "nixpkgs";
@@ -55,13 +59,15 @@
     outputs =
         inputs@{ nixpkgs, ... }:
         let
-            mkHost = host: nixpkgs.lib.nixosSystem {
-                specialArgs = { inherit inputs; };
+            mkHost =
+                host:
+                nixpkgs.lib.nixosSystem {
+                    specialArgs = { inherit inputs; };
 
-                modules = [
-                    ./hosts/${host}/default.nix
-                ];
-            };
+                    modules = [
+                        ./hosts/${host}/default.nix
+                    ];
+                };
         in
         {
             nixosConfigurations = {

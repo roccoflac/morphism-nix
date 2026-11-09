@@ -63,32 +63,6 @@
             PermitRootLogin = "no";
         };
     };
-    services.qbittorrent = {
-        enable = true;
-        webuiPort = 8080;
-        torrentingPort = 51413;
-
-        serverConfig = {
-            LegalNotice.Accepted = true;
-
-            Preferences = {
-                WebUI = {
-                    Username = "admin";
-                };
-            };
-
-            BitTorrent.Session = {
-                DefaultSavePath = "/srv/torrents/";
-            };
-        };
-    };
-    # Allow Web UI and torrent traffic
-    networking.firewall.allowedTCPPorts = [
-        8080
-        51413
-    ];
-    networking.firewall.allowedUDPPorts = [ 51413 ];
-
     programs.git.enable = true;
 
     environment.systemPackages = with pkgs; [

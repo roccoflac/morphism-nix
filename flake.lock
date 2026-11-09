@@ -344,6 +344,7 @@
         "nixpkgs-stable": "nixpkgs-stable",
         "sonora": "sonora",
         "spicetify-nix": "spicetify-nix",
+        "vpn-confinement": "vpn-confinement",
         "yabridge-src": "yabridge-src",
         "yapfast": "yapfast"
       }
@@ -465,6 +466,21 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "vpn-confinement": {
+      "locked": {
+        "lastModified": 1791310298,
+        "narHash": "sha256-SpqEEuyrkzTqjIHwHrZE+Rs6ez2tzIeYkSY67zp6fcQ=",
+        "owner": "Maroka-chan",
+        "repo": "VPN-Confinement",
+        "rev": "cc37bcf5000e237709e725a9cda010a5cbce3111",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Maroka-chan",
+        "repo": "VPN-Confinement",
         "type": "github"
       }
     },

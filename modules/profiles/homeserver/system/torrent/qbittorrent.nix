@@ -1,0 +1,61 @@
+# qBittorrent runs on the server, confined to the "torrent" VPN namespace.
+# Use its Web UI from the desktop at http://<server-lan-ip>:8080.
+
+{
+    config,
+    lib,
+    pkgs,
+    ...
+}:
+
+{
+    services.qbittorrent = {
+        enable = true;
+
+        # Share the download directory with the desktop over NFS using the
+        # server's `users` group (gid 100 on both machines).
+        group = "users";
+
+        # The Web UI is exposed through the VPN namespace's port mapping,
+        # not as a port on the host.
+        openFirewall = false;
+
+        webuiPort = 8080;
+        torrentingPort = 51413;
+
+        serverConfig = {
+            LegalNotice.Accepted = true;
+
+            Preferences = {
+                WebUI = {
+                    # Listen on the namespace's address (the veth side).
+                    Address = config.vpnNamespaces.torrent.namespaceAddress;
+                    Port = 8080;
+                    Username = "admin";
+
+                    # No password is set here, so qBittorrent logs a temporary
+                    # one on first start: journalctl -u qbittorrent | grep -i password
+                    # Set a permanent hash with WebUI.Password_PBKDF2.
+                };
+            };
+
+            BitTorrent.Session = {
+                DefaultSavePath = "/srv/torrents/";
+            };
+        };
+    };
+
+    # Only this service is moved into the VPN namespace. The rest of the
+    # server stays on the normal network.
+    systemd.services.qbittorrent.vpnConfinement = {
+        enable = true;
+        vpnNamespace = "torrent";
+    };
+
+    # Keep new downloads group-writable so the desktop can manage them too.
+    systemd.services.qbittorrent.serviceConfig.UMask = "0002";
+
+    systemd.tmpfiles.rules = [
+        "d /srv/torrents 2775 qbittorrent users -"
+    ];
+}
