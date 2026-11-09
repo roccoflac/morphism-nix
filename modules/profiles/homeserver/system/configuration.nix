@@ -88,4 +88,6 @@
         51413
     ];
     networking.firewall.allowedUDPPorts = [ 51413 ];
+
+    programs.git.enable = true;
 }
