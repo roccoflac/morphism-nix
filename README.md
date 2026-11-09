@@ -104,6 +104,11 @@ qBittorrent runs on the homeserver inside a WireGuard network namespace
 the server keeps using the normal network stack. The Web UI is published on the
 host's LAN address on port 8080 through the namespace's port mapping.
 
+As defense-in-depth, qBittorrent also binds libtorrent to the namespace's
+WireGuard interface (`Session\Interface=torrent0`). This is redundant with the
+namespace kill switch, but it fails closed if the namespace routing is ever
+misconfigured.
+
 Before deploying:
 
 * Put the WireGuard config at

@@ -41,6 +41,16 @@
 
             BitTorrent.Session = {
                 DefaultSavePath = "/srv/torrents/";
+
+                # Belt-and-suspenders on top of the network namespace: bind
+                # libtorrent's sockets to the WireGuard interface only.
+                #
+                # vpn-confinement names this interface "${namespace}0", so
+                # "torrent" becomes "torrent0". If the tunnel is down or the
+                # name ever changes, qBittorrent fails closed (no peer
+                # traffic) instead of silently using the host network.
+                Interface = "torrent0";
+                InterfaceName = "torrent0";
             };
         };
     };
