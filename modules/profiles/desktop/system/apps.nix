@@ -80,6 +80,7 @@
         binfmt = true;
     };
 
+    # for caelestia, this needs to be system wide
     programs.gpu-screen-recorder = {
         enable = true;
         ui.enable = false;

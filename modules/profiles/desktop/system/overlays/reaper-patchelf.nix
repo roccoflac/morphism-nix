@@ -19,7 +19,8 @@
 # from source and don't touch patchelf.
 #
 # How to undo once fixed upstream (watch NixOS/patchelf and nixpkgs):
-#   1. remove the `nixpkgs.overlays` line in hosts/nixos/default.nix
+#   1. remove the `nixpkgs.overlays` line in
+#      modules/profiles/desktop/default.nix
 #   2. delete this directory
 #   (or just `git revert` the commit that added it)
 

@@ -4,7 +4,7 @@
 #
 # Hook chain (deliberate, do not remove):
 #   * wallpaper postHook runs `sudo -n astra-airlock --sync` — sudo rules for
-#     this live in modules/nixos/greeter/airlock.nix.
+#     this live in modules/profiles/desktop/system/greeter/airlock.nix.
 #   * theme postHook first runs out-of-tree scripts the user maintains in
 #     ~/.config/caelestia/scripts/ (template-move.sh, config-cleanup.sh),
 #     then triggers the astra-airlock sync. Those scripts are mutable,

@@ -54,25 +54,21 @@
 
     outputs =
         inputs@{ nixpkgs, ... }:
-        {
-            nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        let
+            mkHost = host: nixpkgs.lib.nixosSystem {
                 specialArgs = { inherit inputs; };
 
                 modules = [
-                    ({ ... }: {
-                        nixpkgs.overlays = [
-                            (import ./modules/nixos/overlays/yabridge.nix { inherit inputs; })
-                        ];
-                    })
-
-                    ./hosts/nixos/default.nix
-
-                    inputs.nix-flatpak.nixosModules.nix-flatpak
-                    inputs.home-manager.nixosModules.default
-                    inputs.astra-airlock.nixosModules.default
-                    inputs.helium.nixosModules.default
-                    inputs.nixcord.nixosModules.default
+                    ./hosts/${host}/default.nix
                 ];
+            };
+        in
+        {
+            nixosConfigurations = {
+                desktop = mkHost "desktop";
+            }
+            // nixpkgs.lib.optionalAttrs (builtins.pathExists ./hosts/homeserver/hardware.nix) {
+                homeserver = mkHost "homeserver";
             };
         };
 }

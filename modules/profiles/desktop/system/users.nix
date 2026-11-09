@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 # User accounts. The interactive shell configuration itself lives on the
-# Home Manager side (modules/home/shell/fish.nix); this only enables the
+# Home Manager side (modules/profiles/desktop/home/shell/fish.nix); this only enables the
 # shell system-wide and assigns it.
 
 {

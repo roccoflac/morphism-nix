@@ -8,82 +8,65 @@
 ├── README.md                     # Configuration documentation
 │
 ├── hosts/
-│   └── nixos/
-│       ├── default.nix           # Host configuration and module wiring
-│       └── hardware.nix          # Generated hardware configuration
+│   ├── desktop/
+│   │   ├── default.nix           # Desktop glue: hardware + profile
+│   │   └── hardware.nix          # Generated hardware configuration
+│   └── homeserver/
+│       └── default.nix           # Placeholder until the server is set up
 │
 └── modules/
-    ├── nixos/                    # Reusable system-level modules
-    │   ├── default.nix           # Imports system modules
-    │   ├── apps.nix              # System-wide applications and policies
-    │   ├── boot.nix              # Bootloader, kernel and sysctl
-    │   ├── energy.nix            # Power and storage services
-    │   ├── fonts.nix             # System fonts
-    │   ├── locale.nix            # Timezone and locale
-    │   ├── networking.nix        # Hostname and NetworkManager
-    │   ├── nix.nix               # Nix settings and garbage collection
-    │   ├── users.nix             # User accounts and Fish enablement
-    │   ├── zram.nix              # ZRAM configuration
-    │   │
-    │   ├── desktop/              # Graphical session infrastructure
-    │   │   ├── default.nix       # Imports desktop modules
-    │   │   ├── audio.nix         # PipeWire, RTKit and audio limits
-    │   │   ├── ddc.nix           # DDC/CI brightness control
-    │   │   ├── hyprland.nix      # Hyprland, portals and terminal handling
-    │   │   ├── keymap.nix        # Keyboard layout
-    │   │   └── secrets.nix       # GNOME Keyring, Seahorse and libsecret
-    │   │
-    │   ├── greeter/
-    │   │   ├── default.nix       # Greeter module imports
-    │   │   ├── airlock.nix       # Astra Airlock configuration and packaging
-    │   │   └── patches/
-    │   │       ├── astra-airlock-sessions.patch
-    │   │       └── astra-airlock-version.patch
-    │   │
-    │   └── services/
-    │       ├── default.nix       # Imports service modules
-    │       ├── flatpak.nix       # Flatpak
-    │       └── qbittorrent.nix   # qBittorrent service and user/group
-    │
-    └── home/                     # Home Manager configuration
-        ├── default.nix           # Imports Home Manager modules
-        ├── apps.nix              # General user applications
-        ├── symlink.nix           # User configuration symlinks
+    └── profiles/
+        ├── desktop/              # Everything the desktop needs
+        │   ├── default.nix       # Profile composition root
+        │   ├── system/           # System-level modules
+        │   │   ├── default.nix   # Imports system modules
+        │   │   ├── apps.nix      # System-wide applications and policies
+        │   │   ├── boot.nix      # Bootloader, kernel and sysctl
+        │   │   ├── energy.nix    # Power and storage services
+        │   │   ├── fonts.nix     # System fonts
+        │   │   ├── locale.nix    # Timezone and locale
+        │   │   ├── networking.nix # Hostname and NetworkManager
+        │   │   ├── nix.nix       # Nix settings and garbage collection
+        │   │   ├── users.nix     # User accounts and Fish enablement
+        │   │   ├── zram.nix      # ZRAM configuration
+        │   │   │
+        │   │   ├── desktop/      # Graphical session infrastructure
+        │   │   │   ├── default.nix
+        │   │   │   ├── audio.nix     # PipeWire, RTKit and audio limits
+        │   │   │   ├── ddc.nix       # DDC/CI brightness control
+        │   │   │   ├── hyprland.nix  # Hyprland, portals and terminal handling
+        │   │   │   ├── keymap.nix    # Keyboard layout
+        │   │   │   └── secrets.nix   # GNOME Keyring, Seahorse and libsecret
+        │   │   │
+        │   │   ├── greeter/
+        │   │   │   ├── default.nix
+        │   │   │   ├── airlock.nix   # Astra Airlock configuration and packaging
+        │   │   │   └── patches/
+        │   │   │
+        │   │   ├── overlays/
+        │   │   │   ├── default.nix
+        │   │   │   ├── reaper-patchelf.nix
+        │   │   │   └── yabridge.nix
+        │   │   │
+        │   │   └── services/
+        │   │       ├── default.nix
+        │   │       ├── flatpak.nix
+        │   │       └── qbittorrent.nix
+        │   │
+        │   └── home/             # Home Manager configuration
+        │       ├── default.nix   # Imports Home Manager modules
+        │       ├── apps.nix      # General user applications
+        │       ├── symlink.nix   # User configuration symlinks
+        │       │
+        │       ├── shell/
+        │       ├── development/
+        │       ├── desktop/
+        │       ├── media/
+        │       ├── audio/
+        │       └── theming/
         │
-        ├── shell/
-        │   ├── default.nix       # Shell module imports
-        │   ├── cli-tools.nix     # Command-line utilities
-        │   ├── fish.nix          # Fish shell
-        │   └── foot.nix          # Foot terminal
-        │
-        ├── development/
-        │   ├── default.nix       # Development module imports
-        │   ├── git.nix           # Git
-        │   ├── opencode.nix      # OpenCode
-        │   └── zed-editor.nix    # Zed editor and tooling
-        │
-        ├── desktop/
-        │   ├── default.nix       # Desktop module imports
-        │   ├── apps.nix          # Desktop applications
-        │   ├── caelestia.nix     # Caelestia shell and CLI
-        │   ├── micro.nix         # Micro editor
-        │   ├── nixcord.nix       # Equicord setup
-        │   └── tools.nix         # Desktop and session utilities
-        │
-        ├── media/
-        │   ├── default.nix       # Media module imports
-        │   ├── mpv.nix           # MPV
-        │   ├── sonora.nix        # Sonora
-        │   └── spicetify.nix     # Spicetify
-        │
-        ├── audio/
-        │   ├── default.nix       # Audio module imports
-        │   └── plugins.nix       # DAW and plugins
-        │
-        └── theming/
-            ├── default.nix       # Theming module imports
-            ├── cursor.nix        # Cursor theme
-            └── gtk.nix           # GTK theme and configuration
+        └── homeserver/           # Empty placeholder for now
+            └── default.nix
 ```
 
 ## Rules of the house
@@ -92,14 +75,20 @@
   concern. Flake input imports (sonora, caelestia-shell, spicetify-nix) live
   in the module that consumes them, not in some central import list.
 * Import lists only in `default.nix` files.
-* `hosts/nixos/` contains only glue + generated hardware config; everything
-  else belongs to `modules/`.
+* Each host imports exactly one profile from `modules/profiles/<host>/`.
+  Profiles are self-contained: everything a machine uses must be imported
+  there, and a profile must not pull in another host's modules.
+* The `homeserver` flake output appears only after `hosts/homeserver/hardware.nix`
+  is generated. Until then the repository only evaluates the desktop host.
+* `hosts/<host>/` contains only glue + generated hardware config; everything
+  else belongs to that host's profile.
 
 ## Deliberate quirks & workarounds
 
 These are intentional — investigate before "fixing":
 
-* **Astra Airlock greeter** (`modules/nixos/greeter/airlock.nix`): local
+* **Astra Airlock greeter**
+  (`modules/profiles/desktop/system/greeter/airlock.nix`): local
   patches fix an upstream build break (undefined version variable / CMake
   VERSION). The wrapper adds QML import paths (M3Shapes, caelestia plugin)
   and PYTHONPATH (caelestia CLI, materialyoucolor, pillow) because
@@ -143,12 +132,3 @@ sudo nix flake update yabridge-src
 for after new PC:
 - remove laptop battery settings
 - ensure power profile is correct
-
-
-
-Make /hosts have stuff like
-
-/hosts/desktop
-/hosts/server
-
-and then profiles

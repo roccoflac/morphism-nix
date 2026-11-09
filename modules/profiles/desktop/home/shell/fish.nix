@@ -2,7 +2,7 @@
     # NOTE: interactiveShellInit cats ~/.local/state/caelestia/sequences.txt —
     # part of the Caelestia integration (boot-trap escape sequences for the
     # Airlock greeter / theme sync). Related: desktop/caelestia.nix and
-    # modules/nixos/greeter/airlock.nix.
+    # modules/profiles/desktop/system/greeter/airlock.nix.
     programs.fish = {
         enable = true;
         interactiveShellInit = ''
@@ -12,7 +12,7 @@
 
         '';
         shellAliases = {
-            nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+            nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#desktop";
             nix-update = "nix flake update --flake /etc/nixos";
             nix-clean = "sudo nix-collect-garbage -d && sudo nix-store --optimise";
 

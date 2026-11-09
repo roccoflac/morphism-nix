@@ -21,7 +21,8 @@
 # The greetd module below passes this package as the greeter; sudo NOPASSWD
 # rules let the running Caelestia shell trigger `astra-airlock --sync`
 # (it re-applies the Material You scheme) after wallpaper changes — the
-# caelestia hook is configured in modules/home/desktop/caelestia.nix.
+# caelestia hook is configured in
+# modules/profiles/desktop/home/desktop/caelestia.nix.
 
 let
     system = pkgs.stdenv.hostPlatform.system;

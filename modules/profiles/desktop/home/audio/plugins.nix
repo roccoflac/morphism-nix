@@ -2,7 +2,7 @@
 
 # DAW + music production plugins. Home-manager-installed; real-time audio
 # permissions (the @audio PAM limits) are set system-side in
-# modules/nixos/desktop/audio.nix.
+# modules/profiles/desktop/system/desktop/audio.nix.
 
 {
     home.packages = with pkgs; [
