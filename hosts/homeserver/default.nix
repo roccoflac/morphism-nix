@@ -4,19 +4,18 @@
 # exists, so this configuration is not deployable yet. Before deploying:
 #   1. generate ./hardware.nix on the server
 #   2. add server-only modules to ../../modules/profiles/homeserver
-#   3. import ./hardware.nix below
 
 { ... }:
 
 {
     imports = [
+        ./hardware.nix
         ../../modules/profiles/homeserver
     ];
 
-    networking.hostName = "homeserver";
+    nixpkgs.config.allowUnfree = true;
 
-    # Placeholder until hardware.nix is generated on the server.
-    nixpkgs.hostPlatform = "x86_64-linux";
+    networking.hostName = "homeserver";
 
     system.stateVersion = "26.05";
 }

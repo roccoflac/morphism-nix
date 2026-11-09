@@ -1,3 +1,5 @@
+# move this to server eventually
+
 {
     services.qbittorrent = {
         enable = true;

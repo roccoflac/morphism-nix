@@ -3,7 +3,7 @@
 # System-scope applications and app integrations.
 
 {
-    programs.ladybird.enable = true;
+    # programs.ladybird.enable = true; # disabled until more stable
 
     programs.helium = {
         enable = true;
