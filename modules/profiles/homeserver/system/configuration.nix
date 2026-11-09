@@ -91,14 +91,7 @@
 
     programs.git.enable = true;
 
-    programs.gh = {
-        enable = true;
-        # settings = {
-        #     git_protocol = "ssh";
-        #     # You can also set custom aliases here
-        #     aliases = {
-        #         co = "pr checkout";
-        #     };
-        # };
-    };
+    environment.systemPackages = with pkgs; [
+        gh
+    ];
 }
