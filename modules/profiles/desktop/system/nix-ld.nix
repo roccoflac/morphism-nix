@@ -9,17 +9,52 @@
 
         # A bulletproof library bundle for audio & GUI plugins
         libraries = with pkgs; [
-            # Core system & compilers
+            # Core system
             stdenv.cc.cc.lib
+            zlib
+            zstd
             glib
             glibc
             zlib
+            libelf
             openssl
 
-            # Audio system pipelines
+            # Graphics & Windowing (X11, Wayland, OpenGL)
+            libGL
+            libva
+            libx11
+            libxcomposite
+            libxcursor
+            libxdamage
+            libxext
+            libxfixes
+            libxi
+            libxinerama
+            libxrandr
+            libxrender
+            libxscrnsaver
+            libxtst
+            libxcb
+            libxshmfence
+            libxxf86vm
+            wayland
+
+            # Sound, Networking & Compression
+            pipewire
             alsa-lib
             libjack2
-            pipewire
+            libpulseaudio
+            curl
+            openssl
+            libssh
+            bzip2
+            libxml2
+            acl
+            attr
+            libsodium
+            util-linux
+            xz
+            systemd
 
             # Modern GUI Windowing & Keyboard maps (Crucial for CLAP)
             libxkbcommon
@@ -30,25 +65,17 @@
 
             # Core Graphics Rendering & Fonts
             gtk3
-            libGL
-            libglvnd
+            pango
+            cairo
+            gdk-pixbuf
+            atk
             fontconfig
             freetype
             pkgsi686Linux.freetype
-            cairo
-            pango
-            gdk-pixbuf
-            atk
+            dbus
+            icu
+            libglvnd
 
-            # Legacy X11 fallbacks
-            libx11
-            libxext
-            libxcursor
-            libxrandr
-            libxinerama
-            libxi
-            libxrender
-            libxcb
         ];
     };
 
