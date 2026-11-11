@@ -5,6 +5,8 @@
 {
     # programs.ladybird.enable = true; # disabled until more stable
 
+    programs.firefox.enable = true;
+
     programs.helium = {
         enable = true;
 

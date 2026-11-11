@@ -42,6 +42,13 @@
             BitTorrent.Session = {
                 DefaultSavePath = "/srv/torrents/";
 
+                MaxConnections = 500;
+                MaxConnectionsPerTorrent = 100;
+                MaxUploads = 50;
+                MaxUploadsPerTorrent = 8;
+
+                QueueingSystemEnabled = false;
+
                 # Belt-and-suspenders on top of the network namespace: bind
                 # libtorrent's sockets to the WireGuard interface only.
                 #

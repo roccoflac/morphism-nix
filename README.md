@@ -1,5 +1,7 @@
 # NixOS configuration
 
+Please use nix-switch to switch; I have ensured the alias's for buillding correctly match the host.
+
 ## Structure
 
 ```
@@ -19,18 +21,6 @@
         ├── desktop/              # Everything the desktop needs
         │   ├── default.nix       # Profile composition root
         │   ├── system/           # System-level modules
-        │   │   ├── default.nix   # Imports system modules
-        │   │   ├── apps.nix      # System-wide applications and policies
-        │   │   ├── boot.nix      # Bootloader, kernel and sysctl
-        │   │   ├── energy.nix    # Power and storage services
-        │   │   ├── fonts.nix     # System fonts
-        │   │   ├── locale.nix    # Timezone and locale
-        │   │   ├── networking.nix # Hostname and NetworkManager
-        │   │   ├── nfs.nix       # Automounts the server's /srv share
-        │   │   ├── nix.nix       # Nix settings and garbage collection
-        │   │   ├── users.nix     # User accounts and Fish enablement
-        │   │   ├── zram.nix      # ZRAM configuration
-        │   │   │
         │   │   ├── desktop/      # Graphical session infrastructure
         │   │   │   ├── default.nix
         │   │   │   ├── audio.nix     # PipeWire, RTKit and audio limits
@@ -50,14 +40,9 @@
         │   │   │   └── yabridge.nix
         │   │   │
         │   │   └── services/
-        │   │       ├── default.nix
-        │   │       ├── flatpak.nix
-        │   │       └── qbittorrent.nix
         │   │
         │   └── home/             # Home Manager configuration
         │       ├── default.nix   # Imports Home Manager modules
-        │       ├── apps.nix      # General user applications
-        │       ├── symlink.nix   # User configuration symlinks
         │       │
         │       ├── shell/
         │       ├── development/
@@ -112,7 +97,7 @@ misconfigured.
 Before deploying:
 
 * Put the WireGuard config at
-  `/var/lib/wireguard/wireguard-protonvpn-CH-1011.conf` (`root:root`, mode
+  `/var/lib/wireguard/` (`root:root`, mode
   `0600`). The namespace service fails closed if it is missing.
 * Adjust `accessibleFrom` in `torrent/vpn.nix` if the LAN is not
   `192.168.1.0/24`.
@@ -166,17 +151,6 @@ These are intentional — investigate before "fixing":
   The theme postHook also runs *mutable, user-managed* scripts in
   `~/.config/caelestia/scripts/` (`template-move.sh`, `config-cleanup.sh`)
   which are deliberately NOT in this repo.
-* **fish interactiveShellInit** cats `~/.local/state/caelestia/sequences.txt`
-  — Caelestia lock/boot sequences; leaves messages if state missing.
-* **micro desktop entry**: launched via the `micro-themed` wrapper (foot +
-  `fish -ic 'micro $argv'`) so selected files become `$argv`. The body was
-  accidentally clobbered to a placeholder in an old commit and has been
-  restored verbatim from git history.
-* **`LC_MESSAGES` is en_US** among en_GB locales in locale.nix.
-* **Helium browser**: carries managed-bookmark policies incl. a deliberate
-  "playstream" JS bookmarklet. The commented `ladybird`, `airwindows`,
-  `hyprsunset`, Proton-Pass extension force-list and `spicetify theme` blocks 
-  are parked experiments — don't delete.
 
 Disclaimer: AI was used in this configuration.
 I created an original config, but it got very messy. So I handed it to an AI to refactor it cleanly.

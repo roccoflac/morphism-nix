@@ -1,0 +1,9 @@
+# { config, pkgs, ... }:
+
+{
+    environment.shellAliases = {
+        nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#homeserver";
+        nix-update = "nix flake update --flake /etc/nixos";
+        nix-clean = "sudo nix-collect-garbage -d && sudo nix-store --optimise";
+    };
+}
