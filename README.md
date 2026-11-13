@@ -170,6 +170,10 @@ TODO:
 
 to update yabridge:
 sudo nix flake update yabridge-src
+# if yabridgectl's cargoHash changed, temporarily set it to `prev.lib.fakeHash`
+# in modules/profiles/desktop/system/overlays/yabridge.nix, run
+# `nix build --no-link '/etc/nixos#nixosConfigurations.desktop.pkgs.yabridgectl'`,
+# and copy the `got: sha256-...` value back into the overlay.
 
 for after new PC:
 - remove laptop battery settings

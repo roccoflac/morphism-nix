@@ -4,17 +4,18 @@
 # tree lives here, including the sysctl block (one cohesive kernel-tuning unit).
 
 {
-    boot.loader.systemd-boot.enable = false;
-    boot.loader.limine = {
-        enable = true;
-        efiSupport = true;
-        efiInstallAsRemovable = true;
-    };
-    boot.loader.efi.canTouchEfiVariables = true;
-
     boot.kernelPackages = pkgs.linuxPackages_zen;
 
-    # services.displayManager.sddm.enable = false;
+    boot.loader = {
+        systemd-boot.enable = false;
+        limine = {
+            enable = true;
+            efiSupport = true;
+            efiInstallAsRemovable = true;
+        };
+        efi.canTouchEfiVariables = true;
+        timeout = 3;
+    };
 
     boot.kernel.sysctl = {
         "vm.max_map_count" = 1048576;

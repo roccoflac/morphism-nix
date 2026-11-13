@@ -4,7 +4,7 @@
 
 {
     home.packages = with pkgs; [
-        seanime
+        # seanime
         ffmpeg
         yt-dlp
         eartag
@@ -13,12 +13,11 @@
 
         cliphist
         wl-clipboard
-        kdePackages.plasma-systemmonitor
 
         bottles
 
         inputs.yapfast.packages.${pkgs.system}.yapfast
 
-        pandora-launcher
+        # pandora-launcher
     ];
 }

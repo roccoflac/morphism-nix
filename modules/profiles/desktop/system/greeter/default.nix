@@ -1,5 +1,5 @@
 {
     imports = [
-        ./airlock.nix
+        ./greetd.nix
     ];
 }

@@ -32,6 +32,7 @@
                     Address = config.vpnNamespaces.torrent.namespaceAddress;
                     Port = 8080;
                     Username = "admin";
+                    Password_PBKDF2 = "@ByteArray(PemsjjLjg0aKo1V2SMDpfQ==:g9z4wMMNQC2KGlXuVmdE+auaPouqv9GGxORtlFq5MMP1osZfSRJvDMsLDfjxhGFmWvv3k29Nx/v1WUuj50sRYA==)";
 
                     # No password is set here, so qBittorrent logs a temporary
                     # one on first start: journalctl -u qbittorrent | grep -i password

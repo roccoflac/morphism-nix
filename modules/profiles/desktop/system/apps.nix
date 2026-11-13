@@ -62,6 +62,16 @@
                         }
                     ];
                 }
+
+                {
+                    name = "Home Server";
+                    children = [
+                        {
+                            name = "qBittorrent";
+                            url = "http://192.168.1.117:8080/";
+                        }
+                    ];
+                }
             ];
 
             # "ExtensionInstallForcelist" = [

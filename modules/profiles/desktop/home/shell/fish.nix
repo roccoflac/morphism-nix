@@ -16,6 +16,7 @@
             nix-update = "nix flake update --flake /etc/nixos";
             nix-clean = "sudo nix-collect-garbage -d && sudo nix-store --optimise";
 
+            nfs-refresh = "sudo systemctl reset-failed srv.mount srv.automount && sudo systemctl restart srv.automount";
             yabridge-reaper = "YABRIDGE_DEBUG_FILE=/tmp/yabridge.log YABRIDGE_DEBUG_LEVEL=2 reaper";
         };
 
