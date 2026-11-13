@@ -1,7 +1,9 @@
 {
     imports = [
+        ./shell
         ./torrent
 
+        ./boot.nix
         ./configuration.nix
         ./energy.nix
         ./locale.nix
