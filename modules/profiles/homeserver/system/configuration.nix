@@ -10,13 +10,6 @@
 }:
 
 {
-    # Use the systemd-boot EFI boot loader.
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
-    boot.loader.timeout = 2; # Fast reboot times
-
-    boot.kernelPackages = pkgs.linuxPackages;
-
     # Configure network connections interactively with nmcli or nmtui.
     networking.networkmanager.enable = true;
 
@@ -30,10 +23,6 @@
     #   keyMap = "us";
     #   useXkbConfig = true; # use xkb.options in tty.
     # };
-
-    # Configure keymap in X11
-    # services.xserver.xkb.layout = "us";
-    # services.xserver.xkb.options = "eurosign:e,caps:escape";
 
     users.users.server = {
         isNormalUser = true;

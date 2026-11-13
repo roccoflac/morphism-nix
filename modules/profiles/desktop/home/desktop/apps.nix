@@ -16,7 +16,7 @@
 
         bottles
 
-        inputs.yapfast.packages.${pkgs.system}.yapfast
+        # inputs.yapfast.packages.${pkgs.system}.yapfast
 
         # pandora-launcher
     ];

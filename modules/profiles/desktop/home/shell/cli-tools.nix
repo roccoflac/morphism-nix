@@ -4,13 +4,30 @@
 
 {
     home.packages = with pkgs; [
-        tree
         fastfetch
 
         psmisc
-        ripgrep
         jq
         yq
         libnotify
     ];
+
+    programs.eza = {
+        enable = true;
+        enableFishIntegration = true; # or enableZshIntegration / enableFishIntegration
+        git = true;
+        icons = "auto";
+    };
+
+    programs.ripgrep = {
+        enable = true;
+    };
+
+    programs.bat = {
+        enable = true;
+        # config = {
+        #     theme = "Dracula";
+        #     italic-text = "always";
+        # };
+    };
 }
