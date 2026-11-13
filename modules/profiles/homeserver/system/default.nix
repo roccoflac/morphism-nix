@@ -2,7 +2,6 @@
     imports = [
         ./torrent
 
-        ./bash.nix
         ./configuration.nix
         ./energy.nix
         ./locale.nix
