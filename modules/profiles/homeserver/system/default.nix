@@ -1,6 +1,7 @@
 {
     imports = [
         ./shell
+        ./media
         ./torrent
 
         ./boot.nix

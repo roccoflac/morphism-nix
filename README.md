@@ -14,7 +14,8 @@ Please use nix-switch to switch; I have ensured the alias's for buillding correc
 │   │   ├── default.nix           # Desktop glue: hardware + profile
 │   │   └── hardware.nix          # Generated hardware configuration
 │   └── homeserver/
-│       └── default.nix           # Placeholder until the server is set up
+│       ├── default.nix           # Homeserver glue: hardware + profile
+│   │   └── hardware.nix          # Generated hardware configuration
 │
 └── modules/
     └── profiles/
@@ -22,7 +23,6 @@ Please use nix-switch to switch; I have ensured the alias's for buillding correc
         │   ├── default.nix       # Profile composition root
         │   ├── system/           # System-level modules
         │   │   ├── desktop/      # Graphical session infrastructure
-        │   │   │   ├── default.nix
         │   │   │   ├── audio.nix     # PipeWire, RTKit and audio limits
         │   │   │   ├── ddc.nix       # DDC/CI brightness control
         │   │   │   ├── hyprland.nix  # Hyprland, portals and terminal handling
@@ -30,12 +30,8 @@ Please use nix-switch to switch; I have ensured the alias's for buillding correc
         │   │   │   └── secrets.nix   # GNOME Keyring, Seahorse and libsecret
         │   │   │
         │   │   ├── greeter/
-        │   │   │   ├── default.nix
-        │   │   │   ├── airlock.nix   # Astra Airlock configuration and packaging
-        │   │   │   └── patches/
         │   │   │
         │   │   ├── overlays/
-        │   │   │   ├── default.nix
         │   │   │   ├── reaper-patchelf.nix
         │   │   │   └── yabridge.nix
         │   │   │
@@ -54,16 +50,11 @@ Please use nix-switch to switch; I have ensured the alias's for buillding correc
         └── homeserver/           # Home server profile
             ├── default.nix
             └── system/
-                ├── default.nix
-                ├── configuration.nix   # Base system, users and SSH
-                ├── energy.nix
-                ├── locale.nix
+                ├── media/
+                │   ├── default.nix
+                │   └── seanime.nix      # Anime media server
                 ├── nfs.nix             # Exports /srv to the LAN
-                ├── nix.nix
-                ├── zram.nix
-                │
                 └── torrent/
-                    ├── default.nix         # Torrenting composition root
                     ├── qbittorrent.nix     # qBittorrent, confined to the VPN
                     └── vpn.nix             # WireGuard namespace + port mapping
 ```
@@ -108,6 +99,51 @@ qBittorrent logs a temporary admin password (`journalctl -u qbittorrent`);
 set a permanent one via the Web UI or
 `Preferences.WebUI.Password_PBKDF2`.
 
+## Seanime anime server
+
+Seanime runs natively as the `seanime` system user, with its data in
+`/var/lib/seanime`. No Docker is involved. The Web UI is available at
+`http://<server-lan-ip>:43211`; the firewall accepts that port only from
+`192.168.1.0/24`.
+
+The package is pinned to the official upstream release rather than nixpkgs'
+`seanime` because the current nixpkgs version does not build against Go 1.27.
+The in-app updater is not used; bump `version` and `hash` in
+`system/media/seanime.nix` instead.
+
+Set the server password before the UI is exposed. The service intentionally
+refuses to start until `config.toml` contains one:
+
+```bash
+sudo install -d -m 0700 -o seanime -g users /var/lib/seanime
+sudo -u seanime tee /var/lib/seanime/config.toml >/dev/null <<'EOF'
+[server]
+password = "change-me"
+EOF
+sudo systemctl restart seanime
+```
+
+Seanime fills in the remaining defaults on first start. Keep this file out of
+the Nix store; edit it and restart the service to change the password.
+
+qBittorrent integration:
+
+* In Seanime, open Settings → Torrent → qBittorrent.
+* Host: `192.168.15.1` (the VPN namespace address, **not** the server's LAN IP).
+* Port: `8080`, username `admin`, and the qBittorrent Web UI password.
+* This works because the host reaches the namespace over the `torrent` bridge.
+  `http://<server-lan-ip>:8080` is the port-mapped address for LAN clients and
+  does not work from the server itself.
+* Keep qBittorrent selected as the default torrent client in Seanime. The
+  built-in client is disabled (and would bypass the VPN if enabled).
+
+The anime library lives at `/srv/anime` (`root:users`, mode `2775`), which is
+exported over NFS with the rest of `/srv`. Add it under Seanime's library
+settings, and optionally point a qBittorrent category at it. Hardware
+transcoding is not enabled; the package provides `ffmpeg`/`ffprobe` in `PATH`
+for software transcoding. VAAPI can be added later if the server has an Intel
+iGPU.
+
 ## Shared `/srv` over NFS
 
 The server exports `/srv` to `192.168.1.0/24` with NFSv4, and the desktop
@@ -120,6 +156,7 @@ Permissions:
 * `/srv` is `root:users`, mode `2775`, so desktop users can create files at
   the share root while ownership stays with the `users` group.
 * `/srv/torrents` is `qbittorrent:users`, mode `2775`.
+* `/srv/anime` is `root:users`, mode `2775`, for the Seanime library.
 * qBittorrent runs with primary group `users` and umask `0002`, so new
   downloads are group-writable.
 * GID 100 (`users`) is the same on both hosts, so the desktop user can manage
@@ -159,6 +196,7 @@ I will list stuff that isn't declaritive here as a reminder to what I need to ba
 - REAPER config, the reaper-flake is quite difficult to use cleanly
 - ~/.clap, ~/.vst etc. These plugins aren't declaritive as Nix only has so many plugins in its repos.
 - XDG User Directories, such as: ~/Pictures, ~/Videos, etc.
+- /var/lib/seanime (Seanime database, config, extensions and logs).
 - hyprland config.
 - ~/.config/caelestia subfolders /scripts and /templates (will probalby make this declaritive)
 
