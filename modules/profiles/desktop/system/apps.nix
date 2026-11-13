@@ -68,7 +68,11 @@
                     children = [
                         {
                             name = "qBittorrent";
-                            url = "http://192.168.1.117:8080/";
+                            url = "http://homeserver:8080/";
+                        }
+                        {
+                            name = "Seanime";
+                            url = "http://homeserver:43211";
                         }
                     ];
                 }
