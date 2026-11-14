@@ -74,6 +74,10 @@
                             name = "Seanime";
                             url = "http://homeserver:43211";
                         }
+                        {
+                            name = "Koito";
+                            url = "http://homeserver:4110/";
+                        }
                     ];
                 }
             ];

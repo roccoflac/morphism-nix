@@ -21,5 +21,31 @@
         yabridgectl
 
         pavucontrol
+        qpwgraph
     ];
+
+    xdg.desktopEntries.cockos-reaper = {
+        name = "REAPER";
+        genericName = "Digital Audio Workstation";
+        comment = "REAPER";
+        exec = "pw-jack reaper %F";
+        icon = "cockos-reaper";
+        terminal = false;
+        type = "Application";
+        categories = [
+            "Audio"
+            "Video"
+            "AudioVideo"
+            "AudioVideoEditing"
+            "Recorder"
+        ];
+        mimeType = [
+            "application/x-reaper-project"
+            "application/x-reaper-project-backup"
+            "application/x-reaper-theme"
+        ];
+        settings = {
+            StartupWMClass = "REAPER";
+        };
+    };
 }

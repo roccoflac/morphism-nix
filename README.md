@@ -1,64 +1,6 @@
 # NixOS configuration
 
-Please use nix-switch to switch; I have ensured the alias's for buillding correctly match the host.
-
-## Structure
-
-```
-/etc/nixos/
-├── flake.nix                     # Flake inputs + host wiring
-├── README.md                     # Configuration documentation
-│
-├── hosts/
-│   ├── desktop/
-│   │   ├── default.nix           # Desktop glue: hardware + profile
-│   │   └── hardware.nix          # Generated hardware configuration
-│   └── homeserver/
-│       ├── default.nix           # Homeserver glue: hardware + profile
-│   │   └── hardware.nix          # Generated hardware configuration
-│
-└── modules/
-    └── profiles/
-        ├── desktop/              # Everything the desktop needs
-        │   ├── default.nix       # Profile composition root
-        │   ├── system/           # System-level modules
-        │   │   ├── desktop/      # Graphical session infrastructure
-        │   │   │   ├── audio.nix     # PipeWire, RTKit and audio limits
-        │   │   │   ├── ddc.nix       # DDC/CI brightness control
-        │   │   │   ├── hyprland.nix  # Hyprland, portals and terminal handling
-        │   │   │   ├── keymap.nix    # Keyboard layout
-        │   │   │   └── secrets.nix   # GNOME Keyring, Seahorse and libsecret
-        │   │   │
-        │   │   ├── greeter/
-        │   │   │
-        │   │   ├── overlays/
-        │   │   │   ├── reaper-patchelf.nix
-        │   │   │   └── yabridge.nix
-        │   │   │
-        │   │   └── services/
-        │   │
-        │   └── home/             # Home Manager configuration
-        │       ├── default.nix   # Imports Home Manager modules
-        │       │
-        │       ├── shell/
-        │       ├── development/
-        │       ├── desktop/
-        │       ├── media/
-        │       ├── audio/
-        │       └── theming/
-        │
-        └── homeserver/           # Home server profile
-            ├── default.nix
-            └── system/
-                ├── media/
-                │   ├── default.nix
-                │   ├── koito.nix        # Music scrobbler
-                │   └── seanime.nix      # Anime media server
-                ├── nfs.nix             # Exports /srv to the LAN
-                └── torrent/
-                    ├── qbittorrent.nix     # qBittorrent, confined to the VPN
-                    └── vpn.nix             # WireGuard namespace + port mapping
-```
+Please use the alias "nix-switch" rather than the usual rebuild command; I have ensured the alias's for buillding correctly match the host name.
 
 ## Rules of the house
 

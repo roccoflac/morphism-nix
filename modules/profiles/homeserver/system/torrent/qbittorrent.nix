@@ -41,7 +41,10 @@
             };
 
             BitTorrent.Session = {
-                DefaultSavePath = "/srv/torrents/";
+                DefaultSavePath = "/srv/torrents/complete";
+
+                TempPathEnabled = true;
+                TempPath = "/srv/torrents/incomplete";
 
                 MaxConnections = 500;
                 MaxConnectionsPerTorrent = 100;
