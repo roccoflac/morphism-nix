@@ -4,14 +4,12 @@
 
 {
     home.packages = with pkgs; [
-        # seanime
         ffmpeg
         yt-dlp
         eartag
 
         obsidian
 
-        cliphist
         wl-clipboard
 
         bottles

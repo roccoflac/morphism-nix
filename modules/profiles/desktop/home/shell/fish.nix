@@ -16,6 +16,7 @@
 
             cat ~/.local/state/caelestia/sequences.txt 2> /dev/null
         '';
+
         shellAliases = {
             nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#desktop";
             nix-update = "nix flake update --flake /etc/nixos";

@@ -21,6 +21,10 @@
             dates = "weekly";
             options = "--delete-older-than 7d";
         };
-        settings.auto-optimise-store = true;
+
+        optimise = {
+            automatic = true;
+            dates = [ "weekly" ];
+        };
     };
 }

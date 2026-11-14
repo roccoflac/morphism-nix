@@ -435,13 +435,10 @@ I will list stuff that isn't declaritive here as a reminder to what I need to ba
 - /var/lib/seanime (Seanime database, config, extensions and logs).
 - /var/lib/koito (Koito database, API keys, settings and image cache).
 - hyprland config.
-- ~/.config/caelestia subfolders /scripts and /templates (will probalby make this declaritive)
+- ~/.config/caelestia subfolders /scripts and /templates (will probalby make this declarative)
 
 sudo nixos-rebuild switch --flake /etc/nixos#desktop
 git pull && sudo nixos-rebuild switch --flake /etc/nixos#homeserver
-
-TODO:
-- 
 
 to update yabridge:
 sudo nix flake update yabridge-src

@@ -8,12 +8,6 @@ let
     iconTheme = "Papirus-Dark";
 in
 {
-    # dconf.settings = {
-    #   "org/gnome/desktop/interface" = {
-    #     color-scheme = "prefer-dark";
-    #   };
-    # };
-
     gtk = {
         enable = true;
 
@@ -34,13 +28,5 @@ in
             name = iconTheme;
             package = pkgs.papirus-icon-theme;
         };
-
-        # gtk3.extraConfig = {
-        #   gtk-application-prefer-dark-theme = 1;
-        # };
-
-        # gtk4.extraConfig = {
-        #   gtk-application-prefer-dark-theme = 1;
-        # };
     };
 }

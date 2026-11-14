@@ -29,4 +29,6 @@
         "vm.dirty_background_ratio" = 5;
         "vm.dirty_ratio" = 10;
     };
+
+    boot.tmp.cleanOnBoot = true;
 }
