@@ -3,8 +3,6 @@
 
 {
     config,
-    lib,
-    pkgs,
     ...
 }:
 
@@ -21,6 +19,10 @@
         openFirewall = false;
 
         webuiPort = 8080;
+
+        # Fallback listen port. qbittorrent-portforward replaces it with the
+        # port ProtonVPN assigns; this value is re-applied on every restart,
+        # and the forwarder re-applies the assigned port within one cycle.
         torrentingPort = 51413;
 
         serverConfig = {
@@ -28,17 +30,31 @@
 
             Preferences = {
                 WebUI = {
-                    # Listen on the namespace's address (the veth side).
+                    # Listen on the namespace's address (the veth side). The
+                    # port comes from `webuiPort` above, which the module
+                    # passes as --webui-port.
                     Address = config.vpnNamespaces.torrent.namespaceAddress;
-                    Port = 8080;
                     Username = "admin";
                     Password_PBKDF2 = "@ByteArray(PemsjjLjg0aKo1V2SMDpfQ==:g9z4wMMNQC2KGlXuVmdE+auaPouqv9GGxORtlFq5MMP1osZfSRJvDMsLDfjxhGFmWvv3k29Nx/v1WUuj50sRYA==)";
 
-                    # No password is set here, so qBittorrent logs a temporary
-                    # one on first start: journalctl -u qbittorrent | grep -i password
-                    # Set a permanent hash with WebUI.Password_PBKDF2.
+                    # This hash is the only persistent password: the generated
+                    # config is rewritten on every service start, so a password
+                    # changed in the Web UI is lost on restart. Generate a new
+                    # hash with:
+                    # https://codeberg.org/feathecutie/qbittorrent_password
+                    #
+                    # qbittorrent-portforward calls the Web API from the
+                    # namespace address, so let that one source skip auth.
+                    # LAN clients still authenticate with the password above.
+                    AuthSubnetWhitelistEnabled = true;
+                    AuthSubnetWhitelist = "${config.vpnNamespaces.torrent.namespaceAddress}/32";
                 };
             };
+
+            # The forwarded port is dynamic, and the forwarder sets the listen
+            # port through the Web API. Disable libtorrent's own UPnP/NAT-PMP
+            # so it cannot compete with natpmpc (ProtonVPN requires this too).
+            Network.PortForwardingEnabled = false;
 
             BitTorrent.Session = {
                 DefaultSavePath = "/srv/torrents/complete";
@@ -78,5 +94,7 @@
 
     systemd.tmpfiles.rules = [
         "d /srv/torrents 2775 qbittorrent users -"
+        "d /srv/torrents/complete 2775 qbittorrent users -"
+        "d /srv/torrents/incomplete 2775 qbittorrent users -"
     ];
 }

@@ -4,7 +4,7 @@
 # tree lives here, including the sysctl block (one cohesive kernel-tuning unit).
 
 {
-    boot.kernelPackages = pkgs.linuxPackages_zen;
+    boot.kernelPackages = pkgs.linuxPackages; # pkgs.linuxPackages_zen;
 
     boot.loader = {
         systemd-boot.enable = false;

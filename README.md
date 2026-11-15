@@ -36,14 +36,54 @@ Before deploying:
 * Put the WireGuard config at
   `/var/lib/wireguard/` (`root:root`, mode
   `0600`). The namespace service fails closed if it is missing.
-* Adjust `accessibleFrom` in `torrent/vpn.nix` if the LAN is not
+* Adjust `allowedIngress` in `torrent/vpn.nix` if the LAN is not
   `192.168.1.0/24`.
 * Downloads land in `/srv/torrents`.
+* Port forwarding needs a ProtonVPN WireGuard config generated with
+  **NAT-PMP (port forwarding)** enabled; see below.
 
-Open `http://<server-lan-ip>:8080` from the desktop. On first start
-qBittorrent logs a temporary admin password (`journalctl -u qbittorrent`);
-set a permanent one via the Web UI or
-`Preferences.WebUI.Password_PBKDF2`.
+Open `http://<server-lan-ip>:8080` from the desktop. The credentials are
+`admin` plus the password whose PBKDF2 hash is set in
+`Preferences.WebUI.Password_PBKDF2` in `torrent/qbittorrent.nix`. No temporary
+password is logged, because a hash is already configured. To change the
+password, generate a new hash (for example with
+[qbittorrent_password](https://codeberg.org/feathecutie/qbittorrent_password))
+and put it in the Nix option; a password changed in the Web UI is lost on the
+next service start, because the generated config is rewritten then.
+
+### Port forwarding (seeding)
+
+ProtonVPN does not expose a fixed forwarded port. `qbittorrent-portforward`
+runs `natpmpc` inside the `torrent` namespace, asks Proton for a UDP and TCP
+mapping, renews it every 45 seconds (the lease is 60 seconds), and pushes the
+assigned port to qBittorrent through the Web API. It authenticates by source
+address (`WebUI\AuthSubnetWhitelist`), so no password is stored for it.
+qBittorrent's own UPnP/NAT-PMP is disabled (`Network\PortForwardingEnabled`),
+as Proton's manual setup requires.
+
+Prerequisites: a paid ProtonVPN plan, a P2P server, and a WireGuard config
+generated with **NAT-PMP (port forwarding)** enabled. Verify from the server
+(without installing anything):
+
+```bash
+sudo ip netns exec torrent \
+  "$(nix build --no-link --print-out-paths nixpkgs#libnatpmp)/bin/natpmpc" \
+  -g 10.2.0.1
+```
+
+If that does not print a mapping, regenerate the WireGuard config from
+ProtonVPN with the NAT-PMP option enabled. Check the service and the current
+port with:
+
+```bash
+systemctl status qbittorrent-portforward
+journalctl -u qbittorrent-portforward -f
+```
+
+The namespace firewall accepts new inbound connections on the WireGuard
+interface (`torrent0`), so the dynamic port needs no per-port rule. If the
+provider assigns a different port, the forwarder updates qBittorrent within
+one cycle.
 
 ## Seanime anime server
 
@@ -51,7 +91,7 @@ Seanime runs natively as the `seanime` system user, with its data in
 `/var/lib/seanime`. No Docker is involved. The Web UI is available at
 `http://<server-lan-ip>:43211`; the firewall accepts that port only from
 `192.168.1.0/24`. If the LAN subnet ever changes, update that CIDR here, the
-`accessibleFrom` list in `torrent/vpn.nix`, and the NFS export in `nfs.nix`.
+`allowedIngress` list in `torrent/vpn.nix`, and the NFS export in `nfs.nix`.
 
 The package is pinned to the official upstream release rather than nixpkgs'
 `seanime` because nixpkgs 3.10.2 does not build against Go 1.27 (the vendored

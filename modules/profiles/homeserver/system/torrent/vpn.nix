@@ -28,7 +28,7 @@
         # Hosts/subnets allowed to reach the namespace through the bridge.
         # This is the LAN the desktop is on, and is needed for the Web UI's
         # replies to get back to it.
-        accessibleFrom = [
+        allowedIngress = [
             "192.168.1.0/24"
         ];
 
@@ -42,17 +42,23 @@
                 protocol = "tcp";
             }
         ];
-
-        # Incoming torrent connections arrive through the VPN tunnel, so allow
-        # them inside the namespace only. This only helps if your VPN provider
-        # supports port forwarding.
-        openVPNPorts = [
-            {
-                port = 51413;
-                protocol = "both";
-            }
-        ];
     };
+
+    # The VPN namespace is the only thing on the host that handles peer
+    # traffic. ProtonVPN assigns the forwarded port dynamically, so a fixed
+    # allow-list cannot cover it: accept new inbound connections on the
+    # WireGuard interface instead. The namespace runs nothing but qBittorrent.
+    systemd.services.torrent.serviceConfig.ExecStartPost =
+        pkgs.writeShellScript "torrent-allow-inbound" (
+            ''
+                ${pkgs.iproute2}/bin/ip netns exec torrent \
+                    ${pkgs.iptables}/bin/iptables -A INPUT -i torrent0 -j ACCEPT
+            ''
+            + lib.optionalString config.networking.enableIPv6 ''
+                ${pkgs.iproute2}/bin/ip netns exec torrent \
+                    ${pkgs.iptables}/bin/ip6tables -A INPUT -i torrent0 -j ACCEPT
+            ''
+        );
 
     # Create the secret directory if it doesn't exist yet.
     systemd.tmpfiles.rules = [

@@ -4,7 +4,6 @@
         enable = true;
 
         extraConfig = ''
-            # Defaults passprompt="Password: "
             Defaults pwfeedback
         '';
     };
