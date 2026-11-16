@@ -85,6 +85,21 @@ interface (`torrent0`), so the dynamic port needs no per-port rule. If the
 provider assigns a different port, the forwarder updates qBittorrent within
 one cycle.
 
+A timer runs `qbittorrent-portforward-check` every five minutes. It fails the
+unit if no renewal succeeded in the last three minutes or if qBittorrent's
+listen port no longer matches the forwarded one, so `systemctl --failed` and
+monitoring will show a silent breakage:
+
+```bash
+systemctl list-timers qbittorrent-portforward-check
+systemctl start qbittorrent-portforward-check   # run it now
+journalctl -u qbittorrent-portforward-check -n 20
+```
+
+A healthy check logs `ok: port <n> is forwarded and qBittorrent is listening
+on it`. The current port and renewal time are in
+`/run/qbittorrent-portforward/status`.
+
 ## Seanime anime server
 
 Seanime runs natively as the `seanime` system user, with its data in

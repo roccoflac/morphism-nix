@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+    pkgs,
+    inputs,
+    lib,
+    ...
+}:
 
 # The Caelestia quickshell shell + CLI.
 #
@@ -24,6 +29,18 @@ in
     imports = [
         inputs.caelestia-shell.homeManagerModules.default
     ];
+
+    xdg.configFile."caelestia/shell.json".force = true;
+
+    home.activation.makeCaelestiaConfigWritable = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        CONFIG_FILE="$HOME/.config/caelestia/shell.json"
+        if [ -L "$CONFIG_FILE" ]; then
+                                                                        TARGET=$(readlink -f "$CONFIG_FILE")
+                                                                        rm "$CONFIG_FILE"
+                                                                        cp "$TARGET" "$CONFIG_FILE"
+                                                                        chmod u+w "$CONFIG_FILE"
+        fi
+    '';
 
     programs.caelestia = {
         enable = true;
@@ -140,6 +157,57 @@ in
                 toasts = {
                     nowPlaying = false;
                 };
+
+                vpn = {
+                    selectedProvider = "custom";
+                    provider = [
+                        {
+                            name = "custom";
+                            displayName = "Proton VPN";
+                            interface = "proton0";
+                            connectCmd = [
+                                "protonvpn"
+                                "connect"
+                                "--country"
+                                "CH"
+                            ];
+                            disconnectCmd = [
+                                "protonvpn"
+                                "disconnect"
+                            ];
+                        }
+                    ];
+                };
+                quickToggles = [
+                    {
+                        id = "wifi";
+                        enabled = true;
+                    }
+                    {
+                        id = "bluetooth";
+                        enabled = true;
+                    }
+                    {
+                        id = "mic";
+                        enabled = true;
+                    }
+                    {
+                        id = "settings";
+                        enabled = true;
+                    }
+                    {
+                        id = "gameMode";
+                        enabled = false;
+                    }
+                    {
+                        id = "dnd";
+                        enabled = true;
+                    }
+                    {
+                        id = "vpn";
+                        enabled = true;
+                    }
+                ];
             };
         };
     };

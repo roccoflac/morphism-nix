@@ -20,7 +20,7 @@
         yabridge
         yabridgectl
 
-        pavucontrol
+        pwvucontrol
         qpwgraph
     ];
 

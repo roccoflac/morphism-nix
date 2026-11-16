@@ -16,6 +16,6 @@
 
         # inputs.yapfast.packages.${pkgs.system}.yapfast
 
-        # pandora-launcher
+        pandora-launcher
     ];
 }

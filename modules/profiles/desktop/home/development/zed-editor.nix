@@ -19,6 +19,10 @@
         # Lua
         lua-language-server
         stylua
+
+        # JSON
+        vscode-json-languageserver
+        prettier
     ];
 
     programs.zed-editor = {
@@ -34,6 +38,7 @@
             "nix"
             "qml"
             "lua"
+            "json"
         ];
 
         userSettings = {
@@ -138,11 +143,10 @@
                     format_on_save = "on";
                     formatter = {
                         external = {
-                            # workaround to get 4 space indentation
-                            command = "sh";
+                            command = "nixfmt";
                             arguments = [
-                                "-c"
-                                "nixfmt | awk '{match($0, /^ */); len=RLENGTH; printf \"%*s%s\\n\", len*2, \"\", substr($0, len+1)}'"
+                                "--indent"
+                                "4"
                             ];
                         };
                     };
@@ -181,6 +185,33 @@
                     };
                     format_on_save = "on";
                 };
+                JSON = {
+                    language_servers = [ "json-language-server" ];
+                    formatter = {
+                        external = {
+                            command = "prettier";
+                            arguments = [
+                                "--parser"
+                                "json"
+                            ];
+                        };
+                    };
+                    format_on_save = "on";
+                };
+
+                JSONC = {
+                    language_servers = [ "json-language-server" ];
+                    formatter = {
+                        external = {
+                            command = "prettier";
+                            arguments = [
+                                "--parser"
+                                "jsonc"
+                            ];
+                        };
+                    };
+                    format_on_save = "on";
+                };
             };
 
             lsp = {
@@ -199,6 +230,12 @@
                 nimlsp = {
                     binary = {
                         path = "nimlsp";
+                    };
+                };
+                json-language-server = {
+                    binary = {
+                        path = "vscode-json-language-server";
+                        arguments = [ "--stdio" ];
                     };
                 };
             };
