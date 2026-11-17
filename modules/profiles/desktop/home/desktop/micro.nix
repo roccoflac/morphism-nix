@@ -10,8 +10,8 @@
 let
     microThemed = pkgs.writeShellScriptBin "micro-themed" ''
         exec ${pkgs.foot}/bin/foot \
-            -e ${pkgs.fish}/bin/fish -ic \
-            '${pkgs.micro}/bin/micro $argv' "$@"
+                -e ${pkgs.fish}/bin/fish -ic \
+                '${pkgs.micro}/bin/micro $argv' "$@"
     '';
 in
 {

@@ -316,12 +316,15 @@ ND_LISTENBRAINZ_BASEURL=http://homeserver:4110/apis/listenbrainz/1
 Then enable **Scrobble to ListenBrainz** under Navidrome's personal settings
 and paste the Koito API key.
 
-Sonora cannot submit to Koito: its ListenBrainz client is hardcoded to
-`https://api.listenbrainz.org` and has no custom base URL setting. It does
-support Maloja with a custom server URL, but Koito does not implement the
-Maloja API. Sonora therefore remains on its existing Last.fm scrobbling. To
-use Koito with Sonora you would need a translation bridge or upstream support
-for a custom ListenBrainz URL.
+Sonora v0.50 and later can submit to a custom ListenBrainz server, so it now
+points at multi-scrobbler instead of scrobbling to Last.fm directly:
+
+```
+Sonora -> multi-scrobbler (ListenBrainz endpoint) -> Koito, Last.fm, ListenBrainz
+```
+
+See [Multi-scrobbler](#multi-scrobbler-scrobble-router) for the service and
+the matching Sonora settings.
 
 ### Optional ListenBrainz relay
 
@@ -435,6 +438,90 @@ checked with:
 nix eval --raw /etc/nixos#nixosConfigurations.homeserver.config.services.koito.package.version
 ```
 
+## Multi-scrobbler scrobble router
+
+`system/media/multi-scrobbler.nix` runs multi-scrobbler as the
+`multi-scrobbler` system user. It emulates a ListenBrainz server, accepts
+Sonora's submissions there, and forwards every listen to Koito, Last.fm and
+ListenBrainz. The Web UI and endpoint are on `http://homeserver:9078`; the
+firewall accepts TCP 9078 only from `192.168.1.0/24`.
+
+### Secrets
+
+Credentials are read from `/etc/multi-scrobbler.env`. systemd loads the file
+as root before dropping to the service user, so keep it `root:root`, mode
+`0600`, and out of this repository:
+
+```bash
+sudo install -m 0600 -o root -g root /dev/null /etc/multi-scrobbler.env
+sudoedit /etc/multi-scrobbler.env
+```
+
+```ini
+# Koito: Settings -> API Keys. KOITO_USER is the Koito login name.
+KOITO_USER=admin
+KOITO_TOKEN=<koito api key>
+
+# Last.fm: the API key, secret and session Sonora was using.
+# They are still in ~/.config/sonora/settings.json (or git history).
+LASTFM_API_KEY=<last.fm api key>
+LASTFM_SECRET=<last.fm shared secret>
+LASTFM_SESSION=<last.fm session key>
+
+# ListenBrainz: profile -> User Token.
+LZ_USER=<listenbrainz username>
+LZ_TOKEN=<listenbrainz user token>
+```
+
+multi-scrobbler 0.19.2 ignores `LASTFM_SESSION` while starting unless its own
+credentials file already exists. The unit therefore seeds
+`/etc/multi-scrobbler/currentCreds-lastfm-Last.fm.json` from the environment
+file on the first start. Delete that file and restart the service to seed it
+again after changing the session.
+
+Sonora's direct Last.fm submission is switched off in `sonora.nix`
+(`scrobbling.lastfm.enabled = false`), so multi-scrobbler is the only Last.fm
+client. Do not re-enable it, or every listen will be scrobbled twice. For the
+same reason, leave Koito's optional ListenBrainz relay disabled when using
+this setup.
+
+### How the pieces connect
+
+* Sonora (`modules/profiles/desktop/home/media/sonora.nix`) has a
+  `scrobbling.listenbrainz` account with `server = "http://homeserver:9078"`.
+  Its `session` must equal `LZE_TOKEN` in the multi-scrobbler module
+  (currently `sonora-multi-scrobbler`).
+* multi-scrobbler's ListenBrainz endpoint source (`LZE_*` environment
+  variables in the module) accepts those requests.
+* Its Koito, Last.fm and ListenBrainz clients (`KOITO_*`, `LASTFM_*`, `LZ_*`)
+  receive every listen. Client IDs are not restricted in the source, so all
+  three are used.
+
+### Service checks
+
+```bash
+systemctl status multi-scrobbler
+journalctl -u multi-scrobbler -f
+curl -I http://127.0.0.1:9078      # on the server
+curl -I http://homeserver:9078     # from the desktop
+```
+
+After editing `/etc/multi-scrobbler.env`, apply it with:
+
+```bash
+sudo systemctl restart multi-scrobbler
+```
+
+If Last.fm rejects the stored session, open `http://homeserver:9078` and run
+the Last.fm authentication flow. The callback is
+`http://homeserver:9078/lastfm/callback`.
+
+### Data and backup
+
+The database, cache, dead-letter queue and per-client credentials live in
+`/var/lib/multi-scrobbler`; logs are in `/var/log/multi-scrobbler`. Back up
+`/var/lib/multi-scrobbler` together with `/etc/multi-scrobbler.env`.
+
 ## Shared `/srv` over NFS
 
 The server exports `/srv` to `192.168.1.0/24` with NFSv4, and the desktop
@@ -489,6 +576,7 @@ I will list stuff that isn't declaritive here as a reminder to what I need to ba
 - XDG User Directories, such as: ~/Pictures, ~/Videos, etc.
 - /var/lib/seanime (Seanime database, config, extensions and logs).
 - /var/lib/koito (Koito database, API keys, settings and image cache).
+- /var/lib/multi-scrobbler and /etc/multi-scrobbler.env (multi-scrobbler database, credentials and secrets).
 - hyprland config.
 - ~/.config/caelestia subfolders /scripts and /templates (will probalby make this declarative)
 

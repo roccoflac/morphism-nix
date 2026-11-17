@@ -6,7 +6,7 @@
                 "flakes"
             ];
             max-jobs = 2;
-            cores = 8; # this gives 8 cores per job, not 8 in total
+            cores = 9; # cores per job, not total cores.
             substituters = [
                 "https://cache.nixos.org"
             ];

@@ -9,7 +9,6 @@
         # Flake-provided NixOS modules used by this profile.
         inputs.nix-flatpak.nixosModules.nix-flatpak
         inputs.home-manager.nixosModules.default
-        inputs.astra-airlock.nixosModules.default
         inputs.helium.nixosModules.default
         inputs.nixcord.nixosModules.default
 

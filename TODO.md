@@ -1,8 +1,8 @@
 # To do
 
-- Make sonora keybinds declarative and make lastfm details imperative
+- Make sonora keybinds declarative
+- make sonora lastfm details imperative
 - Make caelestia scripts and templates declarative
-- Check if reaper patchelf has been fixed upstream yet so I can remove the overlay
 - make energy.nix make sense
 - fix sudo-rs prompt
 - improve comments and documentation and remove outdated information while keeping it lean.

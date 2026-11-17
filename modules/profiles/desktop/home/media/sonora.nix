@@ -94,13 +94,25 @@
                 other = false;
             };
 
-            # Scrobbling Authentication Token
+            # Scrobbling.
+            #
+            # Last.fm is now handled by multi-scrobbler on the homeserver.
+            # Leave Sonora's Last.fm link in place (its credentials are kept
+            # in the app's settings) but switch direct submission off so each
+            # listen reaches Last.fm only once.
+            #
+            # ListenBrainz points at multi-scrobbler's endpoint. The session
+            # is an arbitrary match token; it must equal LZE_TOKEN in
+            # modules/profiles/homeserver/system/media/multi-scrobbler.nix.
             scrobbling = {
                 lastfm = {
-                    key = "7a376bbaa8a7289f216ad726eef1c6d9";
-                    secret = "3e484c152617eb6c4ab36a613fc120ac";
-                    session = "BkdBgxPyiTr33dVCyISuAUpM9UYt-3Nb";
-                    name = "rockdocklock";
+                    enabled = false;
+                };
+
+                listenbrainz = {
+                    session = "sonora-multi-scrobbler";
+                    server = "http://homeserver:9078";
+                    name = "multi-scrobbler";
                     enabled = true;
                 };
             };

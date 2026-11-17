@@ -8,8 +8,6 @@
 
     nixpkgs.config.allowUnfree = true;
 
-    nixpkgs.overlays = [ (import ../../modules/profiles/desktop/system/overlays) ];
-
     home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;

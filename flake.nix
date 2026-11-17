@@ -20,11 +20,6 @@
             url = "github:Maroka-chan/VPN-Confinement";
         };
 
-        astra-airlock = {
-            url = "github:AstraSuite/Airlock";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
-
         helium = {
             url = "github:oxcl/nix-flake-helium-browser";
             inputs.nixpkgs.follows = "nixpkgs";

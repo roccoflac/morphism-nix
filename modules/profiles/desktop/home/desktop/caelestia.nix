@@ -35,10 +35,10 @@ in
     home.activation.makeCaelestiaConfigWritable = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         CONFIG_FILE="$HOME/.config/caelestia/shell.json"
         if [ -L "$CONFIG_FILE" ]; then
-                                                                        TARGET=$(readlink -f "$CONFIG_FILE")
-                                                                        rm "$CONFIG_FILE"
-                                                                        cp "$TARGET" "$CONFIG_FILE"
-                                                                        chmod u+w "$CONFIG_FILE"
+                        TARGET=$(readlink -f "$CONFIG_FILE")
+                        rm "$CONFIG_FILE"
+                        cp "$TARGET" "$CONFIG_FILE"
+                        chmod u+w "$CONFIG_FILE"
         fi
     '';
 
@@ -145,6 +145,7 @@ in
             };
 
             services = {
+                defaultPlayer = "Sonora";
                 maxVolume = 1;
                 weatherUnits = "Celsius";
             };
