@@ -14,6 +14,7 @@
 
         bottles
 
+        inputs.serein.packages.${pkgs.system}.default
         # inputs.yapfast.packages.${pkgs.system}.yapfast
 
         pandora-launcher

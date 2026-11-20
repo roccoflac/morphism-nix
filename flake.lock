@@ -62,6 +62,27 @@
         "type": "github"
       }
     },
+    "flake-parts": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "serein",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1788450739,
+        "narHash": "sha256-glZLQlzIn1fXH6PazR2iUmTo7kzzyYSshrWhLS9TqCU=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "31729ca8cbdb4fa927b34e5f4353e6a83f39e993",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "helium": {
       "inputs": {
         "nixpkgs": [
@@ -296,11 +317,11 @@
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs",
         "nixpkgs-stable": "nixpkgs-stable",
+        "serein": "serein",
         "sonora": "sonora",
         "spicetify-nix": "spicetify-nix",
         "vpn-confinement": "vpn-confinement",
-        "yabridge-src": "yabridge-src",
-        "yapfast": "yapfast"
+        "yabridge-src": "yabridge-src"
       }
     },
     "rust-overlay": {
@@ -324,24 +345,24 @@
         "type": "github"
       }
     },
-    "rust-overlay_2": {
+    "serein": {
       "inputs": {
+        "flake-parts": "flake-parts",
         "nixpkgs": [
-          "yapfast",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1792133817,
-        "narHash": "sha256-LivT78KkZ18adR5daoXj2nlIOxuLw6B96nvW4FOl4d0=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "ec07af44be2e0ce4e1a17e00a97d44232607c1ec",
+        "lastModified": 1795108328,
+        "narHash": "sha256-jSMo+CFn19mGJzKpgOPdOFmr+Jb0LXgq1e4U7+z5ZQo=",
+        "owner": "ViceVerse-cz",
+        "repo": "Serein",
+        "rev": "6608c0f80df08d603e7bf505bcc84d247971a8fa",
         "type": "github"
       },
       "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
+        "owner": "ViceVerse-cz",
+        "repo": "Serein",
         "type": "github"
       }
     },
@@ -452,27 +473,6 @@
       "original": {
         "owner": "robbert-vdh",
         "repo": "yabridge",
-        "type": "github"
-      }
-    },
-    "yapfast": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rust-overlay": "rust-overlay_2"
-      },
-      "locked": {
-        "lastModified": 1794710534,
-        "narHash": "sha256-IGrdjvKXcHPQ20/H6kUMECFuGElWE6u29Rwq2A4ModU=",
-        "owner": "yapfast",
-        "repo": "yapfast",
-        "rev": "30d1bc8d7db9d38aaf345dc5913ebed642cbb563",
-        "type": "github"
-      },
-      "original": {
-        "owner": "yapfast",
-        "repo": "yapfast",
         "type": "github"
       }
     }

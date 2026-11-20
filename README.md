@@ -21,10 +21,11 @@ Please use the alias "nix-switch" rather than the usual rebuild command; I have 
 
 ## Homeserver torrenting
 
-qBittorrent runs on the homeserver inside a WireGuard network namespace
-(`vpnNamespaces.torrent`), so only the torrent client uses the VPN. The rest of
-the server keeps using the normal network stack. The Web UI is published on the
-host's LAN address on port 8080 through the namespace's port mapping.
+qBittorrent and Stremio's streaming server run on the homeserver inside a
+WireGuard network namespace (`vpnNamespaces.torrent`), so only those two use the
+VPN. The rest of the server keeps using the normal network stack. qBittorrent's
+Web UI is published on the host's LAN address on port 8080 through the
+namespace's port mapping; Stremio's API on port 11470.
 
 As defense-in-depth, qBittorrent also binds libtorrent to the namespace's
 WireGuard interface (`Session\Interface=torrent0`). This is redundant with the
@@ -234,6 +235,46 @@ qBittorrent category can save directly to `/srv/anime`. Both processes run
 with group `users`. Hardware transcoding is not enabled; the package provides
 `ffmpeg`/`ffprobe` in `PATH` for software transcoding. VAAPI can be added later
 if the server has an Intel iGPU.
+
+## Stremio
+
+Stremio's streaming server runs natively as the `stremio` system user inside the
+`torrent` WireGuard namespace, because the torrent engine is part of that
+process. The desktop runs `stremio-linux-shell`, which serves the web UI from a
+local proxy on `127.0.0.1:11470` and points it at the homeserver's server. No
+Docker is involved.
+
+Open Stremio from the desktop launcher (the entry passes the server URL) and
+confirm the one-time "Use streaming server at http://homeserver:11470" prompt.
+The choice is stored in the Stremio profile, so later launches skip it. If the
+profile is ever reset, relaunch from the same entry.
+
+The server has **no authentication**: anyone on the LAN can use its API. It is
+reachable only through the namespace port mapping, which is restricted to
+`192.168.1.0/24`; never forward 11470 at the router. Casting is disabled and is
+not supported by this setup.
+
+Caching and torrent limits live in `/var/lib/stremio-server/server-settings.json`
+(8 GiB cache under `/var/cache/stremio-server` on first start). The web UI's
+Settings → Streaming can change the cache size; the `bt*` limits are only in the
+JSON file. Restart the service after editing it by hand.
+
+The unit is bound to the namespace (`BindsTo=torrent.service`), like
+qBittorrent: restarting `torrent` stops it, and it has to be started again
+afterwards (`sudo systemctl start stremio-server`). A `nix-switch` handles both.
+
+Service checks:
+
+```bash
+systemctl status stremio-server
+journalctl -u stremio-server -f
+curl -s http://192.168.15.1:11470/settings   # on the server
+curl -s http://homeserver:11470/settings     # from the desktop
+```
+
+While something plays, `curl -s http://127.0.0.1:11470/stats.json` on the
+desktop should stay `{}` — that is the shell's local server, not the one doing
+the torrenting.
 
 ## Koito music scrobbler
 
@@ -473,11 +514,21 @@ LZ_USER=<listenbrainz username>
 LZ_TOKEN=<listenbrainz user token>
 ```
 
-multi-scrobbler 0.19.2 ignores `LASTFM_SESSION` while starting unless its own
-credentials file already exists. The unit therefore seeds
-`/etc/multi-scrobbler/currentCreds-lastfm-Last.fm.json` from the environment
-file on the first start. Delete that file and restart the service to seed it
-again after changing the session.
+multi-scrobbler 0.19.2 ignores `LASTFM_SESSION` while starting: its Last.fm
+client overwrites the configured session with whatever its credentials file
+contains. The unit therefore rewrites
+`/etc/multi-scrobbler/currentCreds-lastfm-Last.fm.json` from `LASTFM_SESSION`
+on every start, so `/etc/multi-scrobbler.env` is the source of truth. If you
+authenticate through the Web UI instead, copy the resulting session key into
+`LASTFM_SESSION`, or it is replaced on the next restart.
+
+`LASTFM_API_KEY`, `LASTFM_SECRET` and `LASTFM_SESSION` must be one matching
+set: a session key only works with the API key it was issued for. The symptom
+of a mismatch is `Invalid session key - Please re-authenticate` in the Web UI.
+Copy the current values from `~/.config/sonora/settings.json` (keys `key`,
+`secret` and `session`) rather than an older copy. The unit only writes a
+session that is 32 hex characters, so an unreplaced placeholder such as
+`<last.fm session key>` is ignored instead of being seeded.
 
 Sonora's direct Last.fm submission is switched off in `sonora.nix`
 (`scrobbling.lastfm.enabled = false`), so multi-scrobbler is the only Last.fm

@@ -17,15 +17,32 @@ let
     # match value for the endpoint source, not an upstream credential.
     endpointToken = "sonora-multi-scrobbler";
 
-    # multi-scrobbler 0.19.2 discards LASTFM_SESSION while initializing
-    # unless its credentials file already exists. Seed it once from the
-    # environment file so a session obtained elsewhere can be reused.
+    # multi-scrobbler 0.19.2 discards LASTFM_SESSION while initializing:
+    # LastfmApiClient.initialize() overwrites the constructor's session with
+    # whatever its creds file contains. The environment value can therefore
+    # only take effect through that file, so keep the file in sync with
+    # LASTFM_SESSION on every start. The env file is the source of truth: a
+    # session created through the Web UI is replaced on the next restart,
+    # unless it is copied into LASTFM_SESSION first.
     seedLastfmCreds = pkgs.writeShellScript "multi-scrobbler-seed-lastfm-creds" ''
         set -eu
         umask 077
         creds="$CONFIGURATION_DIRECTORY/currentCreds-lastfm-''${LASTFM_NAME}.json"
-        if [ -n "''${LASTFM_SESSION:-}" ] && [ ! -f "$creds" ]; then
+        if [ -z "''${LASTFM_SESSION:-}" ]; then
+            echo "LASTFM_SESSION is not set; Last.fm will ask for authentication" >&2
+            exit 0
+        fi
+        if ! printf '%s' "$LASTFM_SESSION" | grep -Eq '^[0-9a-fA-F]{32}$'; then
+            echo "LASTFM_SESSION is not a 32-character hex session key (unreplaced placeholder?); leaving Last.fm credentials untouched" >&2
+            exit 0
+        fi
+        current=
+        if [ -f "$creds" ]; then
+            current=$(sed -n 's/.*"sessionKey"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$creds" | head -n 1)
+        fi
+        if [ "$current" != "$LASTFM_SESSION" ]; then
             printf '{"sessionKey":"%s"}\n' "$LASTFM_SESSION" > "$creds"
+            echo "Seeded $creds from LASTFM_SESSION" >&2
         fi
     '';
 in

@@ -1,4 +1,5 @@
-# WireGuard namespace that only qBittorrent is confined to.
+# WireGuard namespace that qBittorrent and the Stremio streaming server are
+# confined to.
 #
 # Everything else on the host keeps using the normal network stack.
 # The WireGuard config must exist on the server and contain a [Interface]
@@ -32,13 +33,19 @@
             "192.168.1.0/24"
         ];
 
-        # Publish the qBittorrent Web UI on the host's LAN address. Packets
-        # arriving on port 8080 are forwarded into the namespace instead of
-        # being handled by the host. Don't open 8080 in the host firewall.
+        # Publish qBittorrent's Web UI (8080) and the Stremio streaming server
+        # (11470) on the host's LAN address. Packets arriving on those ports are
+        # forwarded into the namespace instead of being handled by the host.
+        # Don't open them in the host firewall.
         portMappings = [
             {
                 from = 8080;
                 to = 8080;
+                protocol = "tcp";
+            }
+            {
+                from = 11470;
+                to = 11470;
                 protocol = "tcp";
             }
         ];
@@ -47,7 +54,8 @@
     # The VPN namespace is the only thing on the host that handles peer
     # traffic. ProtonVPN assigns the forwarded port dynamically, so a fixed
     # allow-list cannot cover it: accept new inbound connections on the
-    # WireGuard interface instead. The namespace runs nothing but qBittorrent.
+    # WireGuard interface instead. The namespace runs qBittorrent and the
+    # Stremio streaming server.
     systemd.services.torrent.serviceConfig.ExecStartPost =
         pkgs.writeShellScript "torrent-allow-inbound" (
             ''

@@ -40,8 +40,8 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
-        yapfast = {
-            url = "github:yapfast/yapfast";
+        serein = {
+            url = "github:ViceVerse-cz/Serein";
             inputs.nixpkgs.follows = "nixpkgs";
         };
 

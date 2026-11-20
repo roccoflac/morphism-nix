@@ -78,6 +78,10 @@
                             name = "Koito";
                             url = "http://homeserver:4110/";
                         }
+                        {
+                            name = "Multi Scrobbler";
+                            url = "http://homeserver:9078";
+                        }
                     ];
                 }
             ];
