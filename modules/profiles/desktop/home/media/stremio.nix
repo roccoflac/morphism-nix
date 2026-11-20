@@ -11,8 +11,13 @@
 }:
 
 let
-    # The outer query string is forwarded verbatim by /proxy.
-    startupUrl = "http://127.0.0.1:11470/proxy/d=https%3A%2F%2Fweb.stremio.com%2F?streamingServerUrl=http%3A%2F%2Fhomeserver%3A11470";
+    # The trailing slash after the destination must stay literal (not %2F):
+    # web.stremio.com references its bundle as "<hash>/scripts/main.js", and
+    # relative URLs only resolve under /proxy/d=.../ if the document path ends
+    # in a real slash. Otherwise the assets 404/500 and the window stays black.
+    # The query is for the web app itself (it reads location.search), not the
+    # upstream server.
+    startupUrl = "http://127.0.0.1:11470/proxy/d=https%3A%2F%2Fweb.stremio.com/?streamingServerUrl=http%3A%2F%2Fhomeserver%3A11470";
 
     stremioRemote = pkgs.writeShellScriptBin "stremio-remote" ''
         exec ${pkgs.stremio-linux-shell}/bin/stremio --url '${startupUrl}' "$@"
