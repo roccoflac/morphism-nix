@@ -26,7 +26,7 @@
         };
 
         sonora = {
-            url = "github:sonorahq/sonora";
+            url = "github:sonorahq/sonora/stable";
             inputs.nixpkgs.follows = "nixpkgs";
         };
 

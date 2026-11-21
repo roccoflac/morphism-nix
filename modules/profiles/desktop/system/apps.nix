@@ -75,6 +75,10 @@
                             url = "http://homeserver:43211";
                         }
                         {
+                            name = "Stremio";
+                            url = "http://homeserver:11470";
+                        }
+                        {
                             name = "Koito";
                             url = "http://homeserver:4110/";
                         }

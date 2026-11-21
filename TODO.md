@@ -1,5 +1,6 @@
 # To do
 
+- Consider swapping to docker
 - Make sonora keybinds declarative
 - Make caelestia scripts and templates declarative
 - make energy.nix make sense
