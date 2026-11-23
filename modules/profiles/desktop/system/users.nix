@@ -20,9 +20,4 @@
             "i2c"
         ];
     };
-
-    # let reaper read the cpu latency
-    services.udev.extraRules = ''
-        KERNEL=="cpu_dma_latency", OWNER="root", GROUP="audio", MODE="0660"
-    '';
 }

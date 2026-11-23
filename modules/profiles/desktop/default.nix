@@ -15,11 +15,11 @@
         ./system
     ];
 
-    nixpkgs.overlays = [
-        (import ./system/overlays/yabridge.nix { inherit inputs; })
-    ];
-
     home-manager.users.rocco.imports = [
         ./home
+    ];
+
+    nixpkgs.overlays = [
+        (import ./system/overlays/yabridge.nix { inherit inputs; })
     ];
 }

@@ -4,9 +4,21 @@
 # permissions (the @audio PAM limits) are set system-side in
 # modules/profiles/desktop/system/desktop/audio.nix.
 
+let
+    reaperWrapped = pkgs.symlinkJoin {
+        name = "reaper";
+        paths = [ pkgs.reaper ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+            wrapProgram $out/bin/reaper \
+              --suffix LD_LIBRARY_PATH : "/run/current-system/sw/share/nix-ld/lib"
+        '';
+    };
+in
+
 {
     home.packages = with pkgs; [
-        reaper
+        reaperWrapped
         reaper-sws-extension
         reaper-reapack-extension
 

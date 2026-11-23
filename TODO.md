@@ -1,14 +1,12 @@
 # To do
 
-- Consider swapping to docker
+- Use sononym to categorise everything
 - Make sonora keybinds declarative
 - Make caelestia scripts and templates declarative
-- make energy.nix make sense
 - improve comments and documentation and remove outdated information while keeping it lean.
 
 
 # When I can remove workarounds
-Linux kernel is currently on LTS because 7.3.4 zen breaks boot, check again once 7.3.5 releases.
 Not sure when I can remove the caelestia workaround.
 Once yabridge releases a new package I can return to regular nixpkgs and not need to compile from source.
 Once seanime releases a package that cleanly builds on nix I can update it.

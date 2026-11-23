@@ -76,6 +76,20 @@
             icu
             libglvnd
 
+            webkitgtk_4_1
+            libsoup_3
+            glib-networking
+            harfbuzz
+            at-spi2-atk
+            at-spi2-core
+            nss
+            nspr
+            cups
+            libdrm
+            mesa
+            expat
+            libgbm
+            libdrm
         ];
     };
 

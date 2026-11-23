@@ -14,6 +14,8 @@
 
         bottles
 
+        photocraft
+
         # inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.default
         # inputs.yapfast.packages.${pkgs.stdenv.hostPlatform.system}.yapfast
 
