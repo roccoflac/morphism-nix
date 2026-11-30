@@ -3,7 +3,7 @@
 
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-        nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-24.05";
+        nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
         nix-flatpak.url = "github:gmodena/nix-flatpak";
 
         home-manager = {
@@ -40,14 +40,19 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
-        serein = {
-            url = "github:ViceVerse-cz/Serein";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
+        # serein = {
+        #     url = "github:ViceVerse-cz/Serein";
+        #     inputs.nixpkgs.follows = "nixpkgs";
+        # };
 
         yabridge-src = {
             url = "github:robbert-vdh/yabridge";
             flake = false;
+        };
+
+        reaper-flake = {
+            url = "github:9Prestidigitator/reaper-flake";
+            inputs.nixpkgs.follows = "nixpkgs";
         };
     };
 

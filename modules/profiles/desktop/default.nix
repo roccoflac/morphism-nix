@@ -16,6 +16,8 @@
     ];
 
     home-manager.users.rocco.imports = [
+        inputs.reaper-flake.homeModules.reaper
+
         ./home
     ];
 
