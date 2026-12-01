@@ -8,13 +8,14 @@
 
     boot.loader = {
         systemd-boot.enable = false;
+        timeout = 3;
+        efi.canTouchEfiVariables = true;
+
         limine = {
             enable = true;
             efiSupport = true;
             efiInstallAsRemovable = true;
         };
-        efi.canTouchEfiVariables = true;
-        timeout = 3;
     };
 
     boot.kernel.sysctl = {

@@ -4,9 +4,6 @@
 # (e.g. Caelestia icon theme in desktop/caelestia.nix, micro editor in
 # desktop/micro.nix).
 
-let
-    iconTheme = "Papirus-Dark";
-in
 {
     gtk = {
         enable = true;
@@ -26,7 +23,7 @@ in
         };
 
         iconTheme = {
-            name = iconTheme;
+            name = "Papirus-Dark";
             package = pkgs.papirus-icon-theme;
         };
     };

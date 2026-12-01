@@ -10,8 +10,6 @@
 
         obsidian
 
-        wl-clipboard
-
         bottles
 
         photocraft

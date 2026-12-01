@@ -24,11 +24,11 @@
             splashBackground = "rgb(34, 23, 22)";
             staticTitle = true;
             enableMenu = true;
+            middleClickAutoscroll = false;
             spellCheckLanguages = [
                 "en-US"
                 "en"
             ];
-            middleClickAutoscroll = false;
         };
 
         # 🔌 Plugin & Theme Settings (From settings.json)
@@ -46,11 +46,13 @@
                     enable = true;
                     disableAnalytics = true;
                 };
+
                 settings = {
                     enable = true;
                     settingsLocation = "aboveNitro";
                     includeVencordInfoWhenCopying = true;
                 };
+
                 disableDeepLinks.enable = true;
                 fixDiscordCss.enable = true;
 
@@ -87,7 +89,9 @@
                     transformStickers = true;
                     transformCompoundSentence = false;
                 };
+
                 noNitroUpsell.enable = true;
+
                 questify = {
                     enable = true;
                     disableRelocationNotices = true;
@@ -110,10 +114,12 @@
                     preventFramerateReduction = true;
                     bitsPerPixelPct = 8;
                 };
+
                 fixImagesQuality = {
                     enable = true;
                     originalImagesInChat = false;
                 };
+
                 imageZoom = {
                     enable = true;
                     size = 100.0;
@@ -124,21 +130,16 @@
                     zoomSpeed = 0.5;
                     saveZoomValues = true;
                 };
+
                 downloadAllAttachments.enable = true;
                 directFileDownload.enable = true;
                 fixFileExtensions.enable = true;
 
                 # Text, Chat & Markdown
                 clearUrls.enable = true;
+
                 dontRoundMyTimestamps.enable = true;
-                # shikiCodeblocks = {
-                #   enable = true;
-                #   theme = "https://githubusercontent.com";
-                #   tryHljs = "SECONDARY";
-                #   ignoredLanguages = "ansi";
-                #   useDevIcon = "GREYSCALE";
-                #   bgOpacity = 100.0;
-                # };
+
                 quoter = {
                     enable = true;
                     grayscale = true;
@@ -147,6 +148,7 @@
                     watermark = "Made with Equicord";
                     quoteFont = "M PLUS Rounded 1c";
                 };
+
                 findReply = {
                     enable = true;
                     includePings = false;
@@ -156,40 +158,50 @@
 
                 # Audio, Integration, & Navigation
                 volumeBooster.enable = true;
+
                 spotifyCrack = {
                     enable = true;
                     noSpotifyAutoPause = true;
                     keepSpotifyActivityOnIdle = false;
                 };
+
                 spotifyShareCommands.enable = true;
                 tidalEmbeds.enable = true;
+
                 webKeybinds = {
                     enable = true;
                     showNavigationButtons = true;
                     overrideCommonKeybinds = true;
                 };
+
                 webScreenShareFixes.enable = true;
+
                 unlimitedAccounts = {
                     enable = true;
                     maxAccounts = 0;
                 };
-                # betterFolders = {
-                #     enable = true;
-                #     sidebar = true;
-                #     showFolderIcon = 1;
-                #     sidebarAnim = true;
-                # };
+
+                betterFolders = {
+                    enable = false;
+                    sidebar = true;
+                    showFolderIcon = 1;
+                    sidebarAnim = true;
+                };
+
                 betterSettings = {
                     enable = true;
                     disableFade = true;
                     organizeMenu = true;
                     eagerLoad = true;
                 };
+
                 betterForwards = {
                     enable = true;
                     resendOnFail = true;
                 };
+
                 betterImageEditor.enable = true;
+
                 betterInvites.enable = true;
 
                 # Miscellaneous Helpers
@@ -197,7 +209,6 @@
                 equicordHelper.enable = true;
                 favoriteAnything.enable = true;
                 friendshipRanks.enable = true;
-                # ghosted = { enable = true; showIndicator = true; };
                 ignoreCalls.enable = true;
                 iLoveSpam.enable = true;
                 crashHandler.enable = true;

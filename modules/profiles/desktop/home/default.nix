@@ -1,7 +1,10 @@
 { config, lib, ... }:
+
 {
     home.username = "rocco";
     home.homeDirectory = "/home/rocco";
+
+    # dont change
     home.stateVersion = "26.05";
 
     # nixpkgs' yabridge chainloader locates libyabridge-*.so at runtime by
@@ -22,14 +25,13 @@
     ];
 
     imports = [
-        ./shell
-        ./development
-        ./desktop
-        ./media
         ./audio
+        ./desktop
+        ./development
+        ./media
+        ./shell
         ./theming
 
-        ./apps.nix
         ./symlink.nix
         # NOTE: home-manager modules from flakes are imported by the module that
         # uses them (e.g. sonora in ./media/sonora.nix, caelestia-shell in

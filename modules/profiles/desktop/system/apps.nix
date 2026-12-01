@@ -18,6 +18,7 @@
             "BrowserSignin" = 0;
             "PasswordManagerEnabled" = false;
             "SyncDisabled" = true;
+
             "ManagedBookmarks" = [
                 {
                     name = "NixOS";
@@ -62,7 +63,6 @@
                         }
                     ];
                 }
-
                 {
                     name = "Home Server";
                     children = [
@@ -117,6 +117,7 @@
     environment.systemPackages = with pkgs; [
         nautilus
         gnutls
+
         # Security
         proton-vpn-cli
     ];

@@ -6,6 +6,7 @@
 {
     programs.swayimg = {
         enable = true;
+
         initLua = ''
             swayimg.mode = "viewer"
             swayimg.decoration = false
@@ -26,7 +27,10 @@
         '';
     };
 
-    services.cliphist.enable = true;
+    services.cliphist = {
+        enable = true;
+        allowImages = true;
+    };
 
     services.hyprpolkitagent.enable = true;
 

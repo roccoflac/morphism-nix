@@ -53,9 +53,6 @@ in
             package = caelestiaCli;
 
             settings = {
-                wallpaper = {
-                    postHook = "sudo -n astra-airlock --sync";
-                };
                 theme = {
                     iconTheme = "Papirus-Dark";
                     enableBtop = false;
@@ -64,9 +61,8 @@ in
                     enableCava = false;
                     enableWarp = false;
 
-                    postHook = "$HOME/.config/caelestia/scripts/template-move.sh && $HOME/.config/caelestia/scripts/config-cleanup.sh && sudo -n astra-airlock --sync";
+                    postHook = "$HOME/.config/caelestia/scripts/template-move.sh && $HOME/.config/caelestia/scripts/config-cleanup.sh";
                 };
-
             };
         };
 
@@ -87,18 +83,23 @@ in
                     inverted = false;
                     showOnHover = false;
                 };
+
                 clock = {
                     background = false;
                     showDate = true;
                     showIcon = true;
                     showSeconds = false;
                 };
+
                 persistent = true;
+
                 popouts = {
                     activeWindow = false;
                     tray = true;
                 };
+
                 showOnHover = false;
+
                 statusIcons = [
                     {
                         enabled = false;
@@ -129,11 +130,13 @@ in
                         id = "battery";
                     }
                 ];
+
                 tray = {
                     background = false;
                     compact = false;
                     recolour = false;
                 };
+
                 workspaces = {
                     activeTrail = true;
                     showWindows = false;
@@ -163,12 +166,14 @@ in
                             name = "custom";
                             displayName = "Proton VPN";
                             interface = "proton0";
+
                             connectCmd = [
                                 "protonvpn"
                                 "connect"
                                 "--country"
                                 "CH"
                             ];
+
                             disconnectCmd = [
                                 "protonvpn"
                                 "disconnect"
@@ -176,6 +181,7 @@ in
                         }
                     ];
                 };
+
                 quickToggles = [
                     {
                         id = "wifi";

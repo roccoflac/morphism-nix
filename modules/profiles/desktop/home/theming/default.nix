@@ -1,6 +1,6 @@
 {
     imports = [
-        ./gtk.nix
         ./cursor.nix
+        ./gtk.nix
     ];
 }
