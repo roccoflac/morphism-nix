@@ -105,10 +105,6 @@
             # is an arbitrary match token; it must equal LZE_TOKEN in
             # modules/profiles/homeserver/system/media/multi-scrobbler.nix.
             scrobbling = {
-                lastfm = {
-                    enabled = false;
-                };
-
                 listenbrainz = {
                     session = "sonora-multi-scrobbler";
                     server = "http://homeserver:9078";
@@ -130,8 +126,8 @@
                 player_bar_transparent = true;
                 icons = "lucide";
                 rounding = "round";
-                blur = true;
-                blur_window = true;
+                blur = false;
+                blur_window = false;
                 font_size = 15.0;
                 transparent = false;
                 transparency = 0.15;
