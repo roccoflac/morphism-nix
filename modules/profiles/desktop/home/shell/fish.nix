@@ -1,16 +1,8 @@
 {
-    # NOTE: interactiveShellInit cats ~/.local/state/caelestia/sequences.txt —
-    # part of the Caelestia integration (boot-trap escape sequences for the
-    # Airlock greeter / theme sync). Related: desktop/caelestia.nix and
-    # modules/profiles/desktop/system/greeter/airlock.nix.
     programs.fish = {
         enable = true;
 
-        # only alias these replacement tools on interactive shells, so it
-        # doesn't break scripts. i need to find a cleaner way to do this,
-        # currently if alias = cat is before cat ~/local... it breaks theming.
-        # alias cat='bat -p'
-
+        # Caelestia writes terminal escape sequences here for its theme setup.
         interactiveShellInit = ''
             set fish_greeting
 

@@ -1,7 +1,6 @@
 # To do
 
 - Make caelestia scripts and templates declarative
-- improve comments and documentation and remove outdated information while keeping it lean.
 - when nuvio gets a nix service set it up on my homeserver instead of stremio
 
 # When I can remove workarounds

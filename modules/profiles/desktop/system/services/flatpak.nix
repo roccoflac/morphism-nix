@@ -1,4 +1,4 @@
-# i dont have any flatpaks right now, but i have it set up for when i do.
+# Enabled for future use; no Flatpaks are currently installed.
 
 {
     services.flatpak.enable = true;

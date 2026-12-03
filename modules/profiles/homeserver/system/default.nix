@@ -1,16 +1,17 @@
 {
     imports = [
+        ./hardware
         ./shell
         ./media
+        ./storage
         ./torrent
 
         ./boot.nix
         ./configuration.nix
-        ./energy.nix
         ./locale.nix
         ./nfs.nix
         ./nix.nix
+        ./power.nix
         ./sudo-rs.nix
-        ./zram.nix
     ];
 }

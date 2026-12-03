@@ -40,11 +40,6 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
-        # serein = {
-        #     url = "github:ViceVerse-cz/Serein";
-        #     inputs.nixpkgs.follows = "nixpkgs";
-        # };
-
         yabridge-src = {
             url = "github:robbert-vdh/yabridge";
             flake = false;

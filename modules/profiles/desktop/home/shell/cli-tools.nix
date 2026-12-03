@@ -14,7 +14,7 @@
 
     programs.eza = {
         enable = true;
-        enableFishIntegration = true; # or enableZshIntegration / enableFishIntegration
+        enableFishIntegration = true;
         git = true;
         icons = "auto";
     };

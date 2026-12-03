@@ -15,7 +15,6 @@
             zstd
             glib
             glibc
-            zlib
             libelf
             openssl
 
@@ -45,7 +44,6 @@
             libjack2
             libpulseaudio
             curl
-            openssl
             libssh
             bzip2
             libxml2
@@ -89,7 +87,6 @@
             mesa
             expat
             libgbm
-            libdrm
         ];
     };
 

@@ -2,10 +2,9 @@
 
 # Micro editor + its desktop entry.
 #
-# The `micro-themed` wrapper launches micro inside foot via interactive fish
-# (so files passed through the desktop entry arrive as $argv, and you drop
-# onto a fish prompt when micro exits). Body restored verbatim from git
-# history (8ce6796) after commit 8edcaac had clobbered it to a placeholder.
+# The `micro-themed` wrapper launches micro inside foot via interactive fish,
+# so files passed through the desktop entry arrive as $argv and you drop onto a
+# fish prompt when micro exits.
 
 let
     microThemed = pkgs.writeShellScriptBin "micro-themed" ''

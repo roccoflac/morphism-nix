@@ -3,8 +3,6 @@
 # System-scope applications and app integrations.
 
 {
-    # programs.ladybird.enable = true; # disabled until more stable
-
     programs.firefox.enable = true;
 
     programs.helium = {
@@ -89,12 +87,6 @@
                     ];
                 }
             ];
-
-            # "ExtensionInstallForcelist" = [
-            #   # proton pass
-            #   "ghmbeldphafepmbegfdlkpapadhbakde;https://google.com"
-
-            # ];
         };
     };
 
@@ -108,7 +100,7 @@
         binfmt = true;
     };
 
-    # for caelestia, this needs to be system wide
+    # Caelestia needs this to be installed system-wide.
     programs.gpu-screen-recorder = {
         enable = true;
         ui.enable = false;
@@ -118,7 +110,6 @@
         nautilus
         gnutls
 
-        # Security
         proton-vpn-cli
     ];
 }

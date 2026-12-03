@@ -1,4 +1,4 @@
-# i only use zram as a backup to prevent ooms, i dont like to use too much.
+# zram swap as an OOM safety net.
 
 {
     zramSwap = {

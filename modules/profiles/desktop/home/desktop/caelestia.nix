@@ -7,13 +7,12 @@
 
 # The Caelestia quickshell shell + CLI.
 #
-#   * theme postHook first runs out-of-tree scripts the user maintains in
-#     ~/.config/caelestia/scripts/ (template-move.sh, config-cleanup.sh),
-#     then triggers the astra-airlock sync. Those scripts are mutable,
-#     user-managed files intentionally NOT managed by home-manager.
+# The theme postHook runs user-maintained scripts in
+# ~/.config/caelestia/scripts/ (template-move.sh, config-cleanup.sh). Those are
+# mutable, user-managed files intentionally not managed by Home Manager.
 
 let
-    # requires this to build
+    # Shared between the shell override and the standalone CLI.
     caelestiaCli = pkgs.caelestia-cli;
     caelestiaShell =
         inputs.caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.caelestia-shell.override

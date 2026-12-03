@@ -4,8 +4,8 @@
 
         settings = {
             user = {
-                name = "Rocco";
-                email = "roccomp4@protonmail.com";
+                name = "rocco";
+                email = "rocco.secondary@proton.me";
             };
 
             credential.helper = "store";

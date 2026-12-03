@@ -1,6 +1,6 @@
 { pkgs, ... }:
 
-# mesa
+# Graphics stack.
 {
     hardware.graphics = {
         enable = true;

@@ -11,6 +11,7 @@
             swayimg.mode = "viewer"
             swayimg.decoration = false
             swayimg.overlay = false
+            swayimg.imagelist.adjacent = true
 
             swayimg.text.visible = true
             swayimg.text.font = "JetBrainsMono Nerd Font"
@@ -24,6 +25,14 @@
             swayimg.gallery.aspect = "fill"
             swayimg.gallery.window_color = 0xff141218
             swayimg.gallery.border_color = 0xffa8c7fa
+
+            -- Arrow key navigation
+            swayimg.viewer.on_key("right", function()
+              swayimg.viewer.open("next")
+            end)
+            swayimg.viewer.on_key("left", function()
+              swayimg.viewer.open("prev")
+            end)
         '';
     };
 

@@ -1,7 +1,3 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
 {
     config,
     lib,
@@ -10,19 +6,7 @@
 }:
 
 {
-    # Configure network connections interactively with nmcli or nmtui.
     networking.networkmanager.enable = true;
-
-    # Configure network proxy if necessary
-    # networking.proxy.default = "http://user:password@proxy:port/";
-    # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-    # Select internationalisation properties.
-    # console = {
-    #   font = "Lat2-Terminus16";
-    #   keyMap = "us";
-    #   useXkbConfig = true; # use xkb.options in tty.
-    # };
 
     users.users.server = {
         isNormalUser = true;
@@ -32,14 +16,6 @@
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIItFJxQRmO++bfCtAnNz/ttaCUdZjbobXWue9UwfIisy rocco@nixos"
         ];
     };
-
-    # Some programs need SUID wrappers, can be configured further or are
-    # started in user sessions.
-    # programs.mtr.enable = true;
-    # programs.gnupg.agent = {
-    #   enable = true;
-    #   enableSSHSupport = true;
-    # };
 
     services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
     services.logind.settings.Login.HandleLidSwitch = "ignore";
@@ -52,6 +28,7 @@
             PermitRootLogin = "no";
         };
     };
+
     programs.git.enable = true;
 
     environment.systemPackages = with pkgs; [

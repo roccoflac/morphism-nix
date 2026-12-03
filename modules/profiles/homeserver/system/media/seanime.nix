@@ -2,7 +2,7 @@
 #
 # Runs as a normal system service on the host network. Torrent traffic stays
 # in the VPN-confined qBittorrent instance; Seanime only talks to it over the
-# namespace address (see "Seanime anime server" in the README).
+# namespace address (see "Seanime" in the README).
 #
 # The in-app updater is deliberately not used: the binary lives in the Nix
 # store. Bump `version` and `hash` below instead.

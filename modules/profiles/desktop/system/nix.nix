@@ -20,7 +20,7 @@
             ];
         };
 
-        # storage saving
+        # Storage saving
         gc = {
             automatic = true;
             dates = "weekly";

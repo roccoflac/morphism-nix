@@ -6,8 +6,8 @@
 # 0600) so they stay out of the Nix store; everything else is passed through
 # the environment (multi-scrobbler's ENV config type).
 #
-# See README.md ("Multi-scrobbler scrobble router") for the env file and the
-# matching Sonora settings.
+# See README.md ("Multi-scrobbler") for the env file and the matching Sonora
+# settings.
 
 { config, pkgs, ... }:
 

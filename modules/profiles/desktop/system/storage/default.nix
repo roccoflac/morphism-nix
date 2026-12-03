@@ -1,6 +1,6 @@
 {
     imports = [
-        # ./btrfs.nix # commented while i figure it out
+        # ./btrfs.nix # not enabled yet
         ./fstrim.nix
         ./gvfs.nix
     ];

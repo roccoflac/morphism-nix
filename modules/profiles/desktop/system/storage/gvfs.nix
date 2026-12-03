@@ -1,4 +1,4 @@
-# Required for nautalis's trash
+# Required for Nautilus trash support.
 
 {
     services.gvfs.enable = true;

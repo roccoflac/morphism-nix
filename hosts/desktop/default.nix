@@ -15,6 +15,6 @@
         backupFileExtension = "backup";
     };
 
-    # don't change.
+    # Do not change; this controls NixOS state migrations.
     system.stateVersion = "26.05";
 }

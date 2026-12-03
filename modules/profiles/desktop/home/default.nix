@@ -4,7 +4,7 @@
     home.username = "rocco";
     home.homeDirectory = "/home/rocco";
 
-    # dont change
+    # Do not change; this controls Home Manager state migrations.
     home.stateVersion = "26.05";
 
     # nixpkgs' yabridge chainloader locates libyabridge-*.so at runtime by

@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
-# Audio stack. Note: the PulseAudio @audio PAM rtprio/memlock limits moved
-# here alongside PipeWire (they used to sit in system.nix).
+# Audio stack: PipeWire and the @audio real-time limits.
 
 {
     security.rtkit.enable = true;
@@ -24,7 +23,7 @@
         };
     };
 
-    # let reaper read the cpu latency
+    # Allow REAPER to read CPU latency.
     services.udev.extraRules = ''
         KERNEL=="cpu_dma_latency", OWNER="root", GROUP="audio", MODE="0660"
     '';

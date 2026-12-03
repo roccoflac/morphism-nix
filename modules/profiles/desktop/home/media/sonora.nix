@@ -96,10 +96,10 @@
 
             # Scrobbling.
             #
-            # Last.fm is now handled by multi-scrobbler on the homeserver.
-            # Leave Sonora's Last.fm link in place (its credentials are kept
-            # in the app's settings) but switch direct submission off so each
-            # listen reaches Last.fm only once.
+            # Last.fm is handled by multi-scrobbler on the homeserver. Leave
+            # Sonora's Last.fm link in place (its credentials are kept in the
+            # app's settings) but keep direct submission off so each listen
+            # reaches Last.fm only once.
             #
             # ListenBrainz points at multi-scrobbler's endpoint. The session
             # is an arbitrary match token; it must equal LZE_TOKEN in

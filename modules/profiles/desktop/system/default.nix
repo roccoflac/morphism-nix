@@ -1,8 +1,6 @@
 {
     imports = [
         ./desktop
-        # ./greeter # not imported because i currently don't use a greeter. keeping it here though.
-        ./hardware
         ./hardware
         ./services
         ./storage

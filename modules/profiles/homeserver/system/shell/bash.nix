@@ -1,5 +1,3 @@
-# { config, pkgs, ... }:
-
 {
     environment.shellAliases = {
         nix-switch = "git pull && sudo nixos-rebuild switch --flake /etc/nixos#homeserver";
