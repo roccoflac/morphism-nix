@@ -94,7 +94,6 @@
 
                 questify = {
                     enable = true;
-                    disableRelocationNotices = true;
                     disableFriendsListPromo = true;
                     disableMembersListPromo = true;
                     disableAccountPanelPromo = true;

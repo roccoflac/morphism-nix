@@ -36,6 +36,24 @@
         '';
     };
 
+    programs.swappy = {
+        enable = true;
+        settings = {
+            Default = {
+                auto_save = true;
+                early_exit = true;
+                save_dir = "$HOME/Pictures/Screenshots";
+                save_filename_format = "swappy-%Y%m%d-%H%M%S.png";
+
+                fill_shape = false;
+                line_size = 5;
+                text_size = 20;
+                text_font = "Figtree";
+                paint_mode = "brush";
+            };
+        };
+    };
+
     services.cliphist = {
         enable = true;
         allowImages = true;
@@ -43,16 +61,8 @@
 
     services.hyprpolkitagent.enable = true;
 
-    # services.hyprsunset = {
-    #   enable = true;
-    #   # Optional: configure temperature or gamma settings
-    #   settings = {
-    #     # Add configuration options here
-    #   };
-    # };
-
     home.packages = with pkgs; [
         wl-clipboard
-        hyprsunset
+        hyprsunset # not using the service intentionally
     ];
 }
