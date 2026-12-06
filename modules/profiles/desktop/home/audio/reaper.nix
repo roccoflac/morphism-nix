@@ -1,4 +1,9 @@
-{ pkgs, config, ... }:
+{
+    pkgs,
+    config,
+    inputs,
+    ...
+}:
 
 let
     # nix-ld's library bundle, exposed to REAPER so community extensions and
@@ -60,13 +65,10 @@ in
             };
         };
 
-        # swell.colortheme = {
-        #     enable = true;
-        #     # Standalone alternatives are realinux-dark-swell-theme and
-        #     # realinux-light-swell-theme. Reapertips is selected here because its
-        #     # palette is authored to match the active Reapertips theme.
-        #     preset = packages.${pkgs.system}.reapertips-theme;
-        # };
+        swell.colortheme = {
+            enable = true;
+            preset = inputs.reaper-flake.packages.${pkgs.stdenv.hostPlatform.system}.reapertips-theme;
+        };
     };
 
     xdg.desktopEntries.cockos-reaper = {

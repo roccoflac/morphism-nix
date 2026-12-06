@@ -16,6 +16,7 @@
 
         # inputs.yapfast.packages.${pkgs.stdenv.hostPlatform.system}.yapfast
 
+        heroic
         pandora-launcher
     ];
 }

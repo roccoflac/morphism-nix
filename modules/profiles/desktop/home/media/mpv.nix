@@ -8,7 +8,6 @@
             modernz
             thumbfast
             mpris
-            # autoload
         ];
 
         defaultProfiles = [ "high-quality" ];

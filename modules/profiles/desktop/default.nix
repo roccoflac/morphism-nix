@@ -7,7 +7,6 @@
 {
     imports = [
         # Flake-provided NixOS modules used by this profile.
-        inputs.nix-flatpak.nixosModules.nix-flatpak
         inputs.home-manager.nixosModules.default
         inputs.helium.nixosModules.default
         inputs.nixcord.nixosModules.default
@@ -17,6 +16,7 @@
 
     home-manager.users.rocco.imports = [
         inputs.reaper-flake.homeModules.reaper
+        inputs.nix-flatpak.homeManagerModules.nix-flatpak
 
         ./home
     ];

@@ -3,13 +3,19 @@
 # DAW + music production plugins. Home-manager-installed; real-time audio
 # permissions (the @audio PAM limits) are set system-side in
 # modules/profiles/desktop/system/desktop/audio.nix.
-
+#
+let
+    lsp-plugins-clap = pkgs.runCommand "lsp-plugins-clap" { } ''
+        mkdir -p $out/lib
+        ln -s ${pkgs.lsp-plugins}/lib/clap $out/lib/clap
+    '';
+in
 {
     home.packages = with pkgs; [
 
         chow-tape-model
         neural-amp-modeler-lv2
-        lsp-plugins
+        lsp-plugins-clap
         vital
         surge-xt
         wolf-shaper
@@ -28,4 +34,9 @@
         pwvucontrol
         qpwgraph
     ];
+
+    home.sessionVariables = {
+        CLAP_PATH = "$HOME/.nix-profile/lib/clap:/etc/profiles/per-user/$USER/lib/clap:/run/current-system/sw/lib/clap";
+        LV2_PATH = "$HOME/.nix-profile/lib/lv2:/etc/profiles/per-user/$USER/lib/lv2:/run/current-system/sw/lib/lv2";
+    };
 }

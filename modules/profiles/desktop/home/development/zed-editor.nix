@@ -5,10 +5,6 @@
         nixfmt
         nixd
 
-        # Rust ( commented because i dont actually use rust )
-        # rust-analyzer
-        # rustfmt
-
         # Nim
         nim
         nimlsp
@@ -157,12 +153,6 @@
                     };
                 };
 
-                # Rust = {
-                #     language_servers = [ "rust-analyzer" ];
-                #     formatter = "language_server";
-                #     format_on_save = "on";
-                # };
-
                 Nim = {
                     language_servers = [ "nimlsp" ];
                     formatter = "language_server";
@@ -190,6 +180,7 @@
                     };
                     format_on_save = "on";
                 };
+
                 JSON = {
                     language_servers = [ "json-language-server" ];
                     formatter = {
@@ -233,12 +224,6 @@
                 nixd = {
                     binary = {
                         path = "nixd";
-                    };
-                };
-
-                rust-analyzer = {
-                    binary = {
-                        path = "rust-analyzer";
                     };
                 };
 
