@@ -20,9 +20,6 @@ in
 
         configPath = "${config.xdg.configHome}/REAPER";
 
-        # Order matters: REAPER dlopens libjack.so, and the nix-ld bundle
-        # contains JACK2's libjack. Put PipeWire's libjack first so REAPER
-        # talks to PipeWire instead of looking for a standalone JACK server.
         packages = [
             pkgs.pipewire.jack
             nixLdLibraries

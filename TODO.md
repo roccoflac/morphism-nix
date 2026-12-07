@@ -1,6 +1,7 @@
 # To do
 
 - Make caelestia scripts and templates declarative
+- Remove /modules and make profiles/ be at root level
 - when nuvio gets a nix service set it up on my homeserver instead of stremio
 
 # When I can remove workarounds

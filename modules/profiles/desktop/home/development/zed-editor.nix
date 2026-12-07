@@ -54,13 +54,13 @@
             disable_ai = true;
 
             ui_font_family = "Figtree";
-            ui_font_size = 17.0;
+            ui_font_size = 18;
 
             tab_size = 4;
             show_indent_guides = true;
 
             buffer_font_family = "Figtree";
-            buffer_font_size = 18.0;
+            buffer_font_size = 18;
             buffer_font_weight = 400.0;
             buffer_line_height = "comfortable";
             buffer_font_fallbacks = [
@@ -93,12 +93,11 @@
             gutter = {
                 line_numbers = true;
                 code_actions = false;
+                min_line_number_digits = 0;
 
-                # min_line_number_digits: 4;
-                # folds: true;
-                # runnables: false;
-                # breakpoints: false;
-                # bookmarks: false;
+                breakpoints = false;
+                bookmarks = false;
+                runnables = false;
             };
 
             status_bar = {

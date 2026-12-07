@@ -3,7 +3,7 @@
 # DAW + music production plugins. Home-manager-installed; real-time audio
 # permissions (the @audio PAM limits) are set system-side in
 # modules/profiles/desktop/system/desktop/audio.nix.
-#
+
 let
     lsp-plugins-clap = pkgs.runCommand "lsp-plugins-clap" { } ''
         mkdir -p $out/lib
@@ -20,15 +20,12 @@ in
         surge-xt
         wolf-shaper
 
-        # yabridge itself is built from git master by
-        # ~/Projects/yabridge-master-build/build.sh and installed to
-        # ~/.local/share/yabridge (yabridgectl's `yabridge_home`). That build
-        # also ships the 32-bit host used by the 32-bit plugins below, which
-        # pkgs.yabridge does not. Installing pkgs.yabridge here as well would
-        # put a second host (reporting plain 5.1.1) ahead of the local one in
-        # $PATH and make yabridge warn about a host/library version mismatch.
-        # The overlay still supplies pkgs.yabridgectl, which drives the local
-        # install.
+        # yabridge is built from git master via ~/Projects/yabridge-master-build/build.sh
+        # and installed to ~/.local/share/yabridge (`yabridge_home`). Unlike
+        # pkgs.yabridge, this build includes the 32-bit host needed for the plugins
+        # below. Installing pkgs.yabridge would shadow our local host in $PATH (with
+        # 5.1.1) and trigger a version mismatch warning. We only use pkgs.yabridgectl
+        # from the overlay to manage this local install.
         yabridgectl
 
         pwvucontrol
