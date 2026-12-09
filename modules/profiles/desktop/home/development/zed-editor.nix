@@ -19,10 +19,6 @@
         # JSON
         vscode-json-languageserver
         prettier
-
-        # Web
-        astro-language-server
-        typescript-language-server
     ];
 
     programs.zed-editor = {
@@ -39,7 +35,6 @@
             "qml"
             "lua"
             "json"
-            "astro"
         ];
 
         userSettings = {
@@ -208,14 +203,30 @@
                     format_on_save = "on";
                 };
 
-                Astro = {
-                    language_servers = [
-                        "astro-language-server"
-                        "..."
-                    ];
+                HTML = {
+                    formatter = {
+                        external = {
+                            command = "prettier";
+                            arguments = [
+                                "--parser"
+                                "html"
+                            ];
+                        };
+                    };
                     format_on_save = "on";
+                };
 
-                    formatter = "language_server";
+                CSS = {
+                    formatter = {
+                        external = {
+                            command = "prettier";
+                            arguments = [
+                                "--parser"
+                                "css"
+                            ];
+                        };
+                    };
+                    format_on_save = "on";
                 };
             };
 
@@ -235,13 +246,6 @@
                 json-language-server = {
                     binary = {
                         path = "vscode-json-language-server";
-                        arguments = [ "--stdio" ];
-                    };
-                };
-
-                astro-language-server = {
-                    binary = {
-                        path = "astro-language-server";
                         arguments = [ "--stdio" ];
                     };
                 };

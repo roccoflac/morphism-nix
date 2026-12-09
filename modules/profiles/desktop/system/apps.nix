@@ -95,6 +95,8 @@
         terminal = "foot";
     };
 
+    programs.localsend.enable = true;
+
     programs.appimage = {
         enable = true;
         binfmt = true;
