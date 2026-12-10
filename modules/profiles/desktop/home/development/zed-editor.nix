@@ -2,23 +2,31 @@
 
     # Install the necessary binaries globally for your user profile
     home.packages = with pkgs; [
-        nixfmt
-        nixd
-
-        # Nim
-        nim
-        nimlsp
-
-        # QML / Qt
-        qt6.qtdeclarative
+        # JSON
+        vscode-json-languageserver
+        prettier
 
         # Lua
         lua-language-server
         stylua
 
-        # JSON
-        vscode-json-languageserver
-        prettier
+        # Nim
+        nim
+        nimlsp
+
+        # Nix
+        nixfmt
+        nixd
+
+        # QML / Qt
+        qt6.qtdeclarative
+
+        # Rust
+        rust-analyzer
+        rustfmt
+
+        # Slint
+        slint-lsp
     ];
 
     programs.zed-editor = {
@@ -28,13 +36,14 @@
 
         extensions = [
             "Symbols"
-            "rust"
-            "slint"
+
+            "json"
+            "lua"
             "nim"
             "nix"
             "qml"
-            "lua"
-            "json"
+            "rust"
+            "slint"
         ];
 
         userSettings = {
@@ -147,16 +156,23 @@
                     };
                 };
 
+                Rust = {
+                    language_servers = [ "rust-analyzer" ];
+                    formatter = "language_server";
+                    format_on_save = "on";
+                };
+
                 Nim = {
                     language_servers = [ "nimlsp" ];
                     formatter = "language_server";
                     format_on_save = "on";
                 };
 
-                # Slint = {
-                #     formatter = "language_server";
-                #     format_on_save = "on";
-                # };
+                Slint = {
+                    language_servers = [ "slint" ];
+                    formatter = "language_server";
+                    format_on_save = "on";
+                };
 
                 QML = {
                     # Let the installed extension choose its registered server.
@@ -247,10 +263,22 @@
                     };
                 };
 
+                slint = {
+                    binary = {
+                        path = "slint-lsp";
+                    };
+                };
+
                 json-language-server = {
                     binary = {
                         path = "vscode-json-language-server";
                         arguments = [ "--stdio" ];
+                    };
+                };
+
+                qmlls = {
+                    binary = {
+                        path = "qmlls";
                     };
                 };
             };
