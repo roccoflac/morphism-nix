@@ -210,6 +210,8 @@
                             arguments = [
                                 "--parser"
                                 "html"
+                                "--tab-width"
+                                "4"
                             ];
                         };
                     };
@@ -223,6 +225,8 @@
                             arguments = [
                                 "--parser"
                                 "css"
+                                "--tab-width"
+                                "4"
                             ];
                         };
                     };
