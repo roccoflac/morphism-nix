@@ -10,7 +10,17 @@
 
         equibop.enable = true;
         discord.enable = false;
-        vesktop.enable = false;
+
+        # discord.phoenix = {
+        #     enable = true;
+        #     sunbird = {
+        #         enable = true;
+        #         config.plugins = {
+        #             call-timer.enable = true;
+        #             ctrl-enter-send.enable = true;
+        #         };
+        #     };
+        # };
 
         # Client
         extraConfig = {
@@ -31,7 +41,7 @@
             ];
         };
 
-        # 🔌 Plugin & Theme Settings (From settings.json)
+        # equibop settings
         config = {
             useQuickCss = true;
             themeLinks = [ ];
@@ -79,7 +89,6 @@
                     removeUnavailableEmojiPicker = true;
                 };
 
-                # Bypasses & Features
                 fakeNitro = {
                     enable = true;
                     enableStickerBypass = true;
@@ -100,7 +109,6 @@
                     disableQuestsEverything = true;
                 };
 
-                # Video Streaming, Media, and Downloads
                 equibopStreamFixes = {
                     enable = true;
                     unlockQualityOptions = true;
@@ -134,7 +142,6 @@
                 directFileDownload.enable = true;
                 fixFileExtensions.enable = true;
 
-                # Text, Chat & Markdown
                 clearUrls.enable = true;
 
                 dontRoundMyTimestamps.enable = true;
@@ -155,7 +162,6 @@
                     hideButtonIfNoReply = true;
                 };
 
-                # Audio, Integration, & Navigation
                 volumeBooster.enable = true;
 
                 spotifyCrack = {
@@ -203,7 +209,6 @@
 
                 betterInvites.enable = true;
 
-                # Miscellaneous Helpers
                 equiTweaks.enable = true;
                 equicordHelper.enable = true;
                 favoriteAnything.enable = true;

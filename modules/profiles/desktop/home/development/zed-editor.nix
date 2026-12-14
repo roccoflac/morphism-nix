@@ -251,9 +251,10 @@
             };
 
             lsp = {
-                nixd = {
+                json-language-server = {
                     binary = {
-                        path = "nixd";
+                        path = "vscode-json-language-server";
+                        arguments = [ "--stdio" ];
                     };
                 };
 
@@ -263,22 +264,21 @@
                     };
                 };
 
-                slint = {
+                nixd = {
                     binary = {
-                        path = "slint-lsp";
-                    };
-                };
-
-                json-language-server = {
-                    binary = {
-                        path = "vscode-json-language-server";
-                        arguments = [ "--stdio" ];
+                        path = "nixd";
                     };
                 };
 
                 qmlls = {
                     binary = {
                         path = "qmlls";
+                    };
+                };
+
+                slint = {
+                    binary = {
+                        path = "slint-lsp";
                     };
                 };
             };

@@ -25,7 +25,7 @@ in
             nixLdLibraries
         ];
 
-        experimental.swell-wayland.enable = false;
+        experimental.swell-wayland.enable = true;
 
         extensions = {
             sws.enable = true;
@@ -52,6 +52,11 @@ in
                     {
                         name = "DSP to JSFX";
                         url = "https://github.com/chmaha/DSP-Ports-JSFX/raw/main/index.xml";
+                        installNewPackages = "manual";
+                    }
+                    {
+                        name = "ReaCord";
+                        url = "https://raw.githubusercontent.com/BartekStaniak/ReaCord/main/index.xml";
                         installNewPackages = "manual";
                     }
                 ];
