@@ -17,6 +17,21 @@ let
     # match value for the endpoint source, not an upstream credential.
     endpointToken = "sonora-multi-scrobbler";
 
+    # nixpkgs still packages 0.19.2, which always performs an upstream
+    # history fetch before scrobbling. Last.fm now rejects free API keys on
+    # those history methods (error 33 / Pro Required), causing every
+    # scrobble to fail. 0.21.7 detects free keys and disables those reads.
+    multiScrobbler = pkgs.multi-scrobbler.overrideAttrs (finalAttrs: {
+        version = "0.21.7";
+        src = pkgs.fetchFromGitHub {
+            owner = "FoxxMD";
+            repo = "multi-scrobbler";
+            tag = "0.21.7";
+            hash = "sha256-WeMfz5z6dCVLKeEyNEPFSGJyaPIMTQR1P5KhgchsenY=";
+        };
+        npmDepsHash = "sha256-uXaYRPNrZYOFPaKHr7N8ynB9RAZwc4vtd7oaLiMyVx0=";
+    });
+
     # multi-scrobbler 0.19.2 discards LASTFM_SESSION while initializing:
     # LastfmApiClient.initialize() overwrites the constructor's session with
     # whatever its creds file contains. The environment value can therefore
@@ -89,7 +104,7 @@ in
             User = "multi-scrobbler";
             Group = "multi-scrobbler";
             ExecStartPre = seedLastfmCreds;
-            ExecStart = "${pkgs.multi-scrobbler}/bin/multi-scrobbler";
+            ExecStart = "${multiScrobbler}/bin/multi-scrobbler";
             Restart = "on-failure";
             RestartSec = 5;
 
