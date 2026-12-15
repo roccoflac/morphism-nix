@@ -481,13 +481,13 @@ LZ_USER=<listenbrainz username>
 LZ_TOKEN=<listenbrainz user token>
 ```
 
-multi-scrobbler 0.19.2 ignores `LASTFM_SESSION` at startup: its Last.fm client
+multi-scrobbler ignores `LASTFM_SESSION` at startup: its Last.fm client
 overwrites the configured session with whatever its credentials file contains.
-The unit therefore rewrites
-`/etc/multi-scrobbler/currentCreds-lastfm-Last.fm.json` from `LASTFM_SESSION` on
-every start, so `/etc/multi-scrobbler.env` is the source of truth. If you
-authenticate through the Web UI, copy the resulting session key into
-`LASTFM_SESSION`, or it is replaced on the next restart.
+Since 0.21.7 that file lives in the data directory, so the unit rewrites
+`/var/lib/multi-scrobbler/currentCreds-lastfm-Last.fm.json` from
+`LASTFM_SESSION` on every start. `/etc/multi-scrobbler.env` is the source of
+truth. If you authenticate through the Web UI, copy the resulting session key
+into `LASTFM_SESSION`, or it is replaced on the next restart.
 
 `LASTFM_API_KEY`, `LASTFM_SECRET`, and `LASTFM_SESSION` must be a matching set.
 A mismatch shows as `Invalid session key - Please re-authenticate` in the Web

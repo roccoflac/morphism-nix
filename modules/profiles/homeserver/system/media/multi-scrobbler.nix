@@ -40,17 +40,19 @@ let
         };
     });
 
-    # multi-scrobbler 0.19.2 discards LASTFM_SESSION while initializing:
+    # multi-scrobbler discards LASTFM_SESSION while initializing: in 0.21.7
     # LastfmApiClient.initialize() overwrites the constructor's session with
-    # whatever its creds file contains. The environment value can therefore
-    # only take effect through that file, so keep the file in sync with
-    # LASTFM_SESSION on every start. The env file is the source of truth: a
-    # session created through the Web UI is replaced on the next restart,
-    # unless it is copied into LASTFM_SESSION first.
+    # whatever its creds file contains, and that file lives in the data
+    # directory (STATE_DIRECTORY = /var/lib/multi-scrobbler), not the config
+    # directory. The environment value can therefore only take effect
+    # through that file, so keep it in sync with LASTFM_SESSION on every
+    # start. The env file is the source of truth: a session created through
+    # the Web UI is replaced on the next restart, unless it is copied into
+    # LASTFM_SESSION first.
     seedLastfmCreds = pkgs.writeShellScript "multi-scrobbler-seed-lastfm-creds" ''
         set -eu
         umask 077
-        creds="$CONFIGURATION_DIRECTORY/currentCreds-lastfm-''${LASTFM_NAME}.json"
+        creds="''${STATE_DIRECTORY:-/var/lib/multi-scrobbler}/currentCreds-lastfm-''${LASTFM_NAME}.json"
         if [ -z "''${LASTFM_SESSION:-}" ]; then
             echo "LASTFM_SESSION is not set; Last.fm will ask for authentication" >&2
             exit 0
