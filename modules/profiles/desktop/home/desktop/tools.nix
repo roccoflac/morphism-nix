@@ -1,8 +1,5 @@
 { pkgs, ... }:
 
-# Desktop session tools: image viewer, clipboard history, polkit agent,
-# screen/recording + display utilities.
-
 {
     programs.swayimg = {
         enable = true;

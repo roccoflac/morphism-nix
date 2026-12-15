@@ -11,7 +11,7 @@
                 pad = "10x10";
             };
 
-            # caelestia handles the colors
+            # caelestia handles the colors, alpha is at 0.999 because foot is annoying with its window transparency and forces it
             colors-dark = {
                 blur = "yes";
                 alpha = "0.999";

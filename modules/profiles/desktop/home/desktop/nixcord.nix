@@ -11,16 +11,12 @@
         equibop.enable = true;
         discord.enable = false;
 
-        # discord.phoenix = {
-        #     enable = true;
-        #     sunbird = {
-        #         enable = true;
-        #         config.plugins = {
-        #             call-timer.enable = true;
-        #             ctrl-enter-send.enable = true;
-        #         };
-        #     };
-        # };
+        discord.phoenix = {
+            enable = true;
+            sunbird = {
+                enable = true;
+            };
+        };
 
         # Client
         extraConfig = {

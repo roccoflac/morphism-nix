@@ -23,7 +23,7 @@
         };
     };
 
-    # Allow REAPER to read CPU latency.
+    # allows reaper to read cpu latency.
     services.udev.extraRules = ''
         KERNEL=="cpu_dma_latency", OWNER="root", GROUP="audio", MODE="0660"
     '';

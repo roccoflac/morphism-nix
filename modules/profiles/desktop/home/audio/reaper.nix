@@ -25,7 +25,7 @@ in
             nixLdLibraries
         ];
 
-        experimental.swell-wayland.enable = true;
+        experimental.swell-wayland.enable = false;
 
         extensions = {
             sws.enable = true;

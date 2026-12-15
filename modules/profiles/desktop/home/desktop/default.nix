@@ -1,9 +1,9 @@
 {
     imports = [
-        ./caelestia.nix
-        ./tools.nix
         ./apps.nix
+        ./caelestia.nix
         ./micro.nix
         ./nixcord.nix
+        ./tools.nix
     ];
 }

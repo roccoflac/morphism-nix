@@ -13,9 +13,9 @@
         ];
 
         policies = {
-            "BrowserSignin" = 0;
+            # "BrowserSignin" = 0;
+            # "SyncDisabled" = true;
             "PasswordManagerEnabled" = false;
-            "SyncDisabled" = true;
 
             "ManagedBookmarks" = [
                 {
@@ -95,7 +95,7 @@
         terminal = "foot";
     };
 
-    programs.localsend.enable = true;
+    # programs.localsend.enable = true;
 
     programs.appimage = {
         enable = true;

@@ -1,6 +1,5 @@
 { pkgs, ... }:
 
-# Graphics stack.
 {
     hardware.graphics = {
         enable = true;

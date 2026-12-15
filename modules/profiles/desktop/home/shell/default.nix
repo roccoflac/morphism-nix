@@ -1,7 +1,7 @@
 {
     imports = [
+        ./cli-tools.nix
         ./fish.nix
         ./foot.nix
-        ./cli-tools.nix
     ];
 }

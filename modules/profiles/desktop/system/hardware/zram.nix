@@ -1,4 +1,4 @@
-# zram swap as an OOM safety net.
+# zram swap is just used as a safety net.
 
 {
     zramSwap = {

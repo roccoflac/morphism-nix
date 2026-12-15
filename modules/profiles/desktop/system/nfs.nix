@@ -5,13 +5,6 @@
 # from hanging file browsers indefinitely.
 
 {
-    config,
-    lib,
-    pkgs,
-    ...
-}:
-
-{
     boot.supportedFilesystems = [ "nfs" ];
 
     fileSystems."/srv" = {

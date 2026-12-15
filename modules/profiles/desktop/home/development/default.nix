@@ -1,7 +1,7 @@
 {
     imports = [
         ./git.nix
-        ./zed-editor.nix
         ./opencode.nix
+        ./zed-editor.nix
     ];
 }
