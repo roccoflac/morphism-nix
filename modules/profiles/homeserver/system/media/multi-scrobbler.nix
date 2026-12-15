@@ -21,15 +21,23 @@ let
     # history fetch before scrobbling. Last.fm now rejects free API keys on
     # those history methods (error 33 / Pro Required), causing every
     # scrobble to fail. 0.21.7 detects free keys and disables those reads.
+    multiScrobblerSrc = pkgs.fetchFromGitHub {
+        owner = "FoxxMD";
+        repo = "multi-scrobbler";
+        tag = "0.21.7";
+        hash = "sha256-WeMfz5z6dCVLKeEyNEPFSGJyaPIMTQR1P5KhgchsenY=";
+    };
     multiScrobbler = pkgs.multi-scrobbler.overrideAttrs (finalAttrs: {
         version = "0.21.7";
-        src = pkgs.fetchFromGitHub {
-            owner = "FoxxMD";
-            repo = "multi-scrobbler";
-            tag = "0.21.7";
-            hash = "sha256-WeMfz5z6dCVLKeEyNEPFSGJyaPIMTQR1P5KhgchsenY=";
+        src = multiScrobblerSrc;
+        # buildNpmPackage preselects npmDeps from the original 0.19.2
+        # derivation, so overrideAttrs must also replace npmDeps itself.
+        npmDeps = pkgs.fetchNpmDeps {
+            name = "multi-scrobbler-0.21.7-npm-deps";
+            src = multiScrobblerSrc;
+            hash = "sha256-uXaYRPNrZYOFPaKHr7N8ynB9RAZwc4vtd7oaLiMyVx0=";
+            fetcherVersion = 2;
         };
-        npmDepsHash = "sha256-uXaYRPNrZYOFPaKHr7N8ynB9RAZwc4vtd7oaLiMyVx0=";
     });
 
     # multi-scrobbler 0.19.2 discards LASTFM_SESSION while initializing:
