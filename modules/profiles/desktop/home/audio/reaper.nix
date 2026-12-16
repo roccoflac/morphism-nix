@@ -29,7 +29,8 @@ in
 
         extensions = {
             sws.enable = true;
-
+            reaimgui.enable = true;
+            jsReaScriptAPI.enable = true;
             reapack = {
                 enable = true;
 

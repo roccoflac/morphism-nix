@@ -12,7 +12,6 @@ let
 in
 {
     home.packages = with pkgs; [
-
         chow-tape-model
         neural-amp-modeler-lv2
         lsp-plugins-clap

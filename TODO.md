@@ -2,7 +2,6 @@
 
 - Make caelestia scripts and templates declarative
 - Remove /modules and make profiles/ be at root level
-- remove stremio entirely, cleanly
 - when nuvio gets a nix service set it up on my homeserver
 - investigate weird things, like: 
     fish being in system/users instead of apps or something

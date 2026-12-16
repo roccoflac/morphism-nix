@@ -33,9 +33,6 @@ Update flake inputs with `nix-update` or:
 nix flake update --flake /etc/nixos
 ```
 
-Flakes only see Git-tracked files. Run `git add` on new files before building;
-staging is enough.
-
 ## Layout
 
 - `hosts/<host>/` — host glue and generated `hardware.nix`.
@@ -54,9 +51,8 @@ staging is enough.
 
 ### VPN namespace and qBittorrent
 
-qBittorrent and Stremio's streaming server run inside the `torrent` WireGuard
-namespace. Only those two use the VPN; the rest of the server keeps the normal
-network stack.
+qBittorrent runs inside the `torrent` WireGuard namespace. Only qBittorrent
+uses the VPN; the rest of the server keeps the normal network stack.
 
 Before deploying:
 
@@ -67,14 +63,14 @@ Before deploying:
   `192.168.1.0/24`.
 - Downloads land in `/srv/torrents`.
 
-qBittorrent's Web UI is port-mapped to the host's LAN address on 8080;
-Stremio's API is mapped on 11470. Neither port is opened in the host firewall.
+qBittorrent's Web UI is port-mapped to the host's LAN address on 8080; that
+port is not opened in the host firewall.
 
 As defense in depth, qBittorrent also binds libtorrent to `torrent0`, the
 namespace's WireGuard interface. This is redundant with the namespace kill
 switch but fails closed if routing is misconfigured.
 
-Open `http://<server-lan-ip>:8080` from the desktop. The credentials are
+Open `http://homeserver:8080` from the desktop. The credentials are
 `admin` plus the password whose PBKDF2 hash is set in
 `Preferences.WebUI.Password_PBKDF2` in `torrent/qbittorrent.nix`. To change it,
 generate a new hash with
@@ -132,7 +128,7 @@ The server has two network stacks:
 - `torrent` namespace: bridge `torrent-br` at `192.168.15.5/24`, namespace at
   `192.168.15.1/24`.
 
-The host DNATs TCP 8080/11470 from the LAN into the namespace, which is why
+The host DNATs TCP 8080 from the LAN into the namespace, which is why
 `http://<server-lan-ip>:8080` works from the desktop. That DNAT lives in
 PREROUTING, so host-originated traffic cannot use the LAN IP. Processes on the
 host must use `192.168.15.1:<port>` over the veth instead.
@@ -181,7 +177,7 @@ Then use `qbittorrent-ns` as Seanime's host.
 ### Seanime
 
 Seanime runs natively as the `seanime` system user, with data in
-`/var/lib/seanime`. Its Web UI is at `http://<server-lan-ip>:43211`; the
+`/var/lib/seanime`. Its Web UI is at `http://homeserver:43211`; the
 firewall accepts that port only from `192.168.1.0/24`. If the LAN subnet
 changes, update that CIDR, `allowedIngress` in `torrent/vpn.nix`, and the NFS
 export in `nfs.nix`.
@@ -241,45 +237,6 @@ incomplete downloads), or a qBittorrent category can save directly to
 `/srv/anime`. Both processes run with group `users`. Hardware transcoding is not
 enabled; the package provides `ffmpeg`/`ffprobe` for software transcoding.
 
-### Stremio
-
-Stremio's streaming server runs natively as the `stremio` system user inside the
-`torrent` namespace, because the torrent engine is part of that process. The
-desktop runs `stremio-linux-shell`, which serves the web UI from a local proxy
-on `127.0.0.1:11470` and points it at the homeserver's server.
-
-Open Stremio from the desktop launcher and confirm the one-time "Use streaming
-server at http://homeserver:11470" prompt. The choice is stored in the Stremio
-profile, so later launches skip it. If the profile is reset, relaunch from the
-same entry.
-
-The server has **no authentication**: anyone on the LAN can use its API. It is
-reachable only through the namespace port mapping, which is restricted to
-`192.168.1.0/24`; never forward 11470 at the router. Casting is disabled and
-unsupported.
-
-Caching and torrent limits live in `/var/lib/stremio-server/server-settings.json`
-(8 GiB cache under `/var/cache/stremio-server` on first start). The web UI can
-change the cache size; the `bt*` limits are only in the JSON file. Restart the
-service after editing it by hand.
-
-The unit is bound to the namespace (`BindsTo=torrent.service`), like
-qBittorrent: restarting `torrent` stops it, and it must be started again
-(`sudo systemctl start stremio-server`). `nix-switch` handles both.
-
-Checks:
-
-```bash
-systemctl status stremio-server
-journalctl -u stremio-server -f
-curl -s http://192.168.15.1:11470/settings   # on the server
-curl -s http://homeserver:11470/settings     # from the desktop
-```
-
-While something plays, `curl -s http://127.0.0.1:11470/stats.json` on the
-desktop should stay `{}`; that is the shell's local server, not the one doing
-the torrenting.
-
 ### Koito
 
 Koito is a ListenBrainz-compatible music scrobbler running natively as the
@@ -292,22 +249,6 @@ The Web UI and API are at `http://<server-lan-ip>:4110` and
 `192.168.1.0/24`. If the LAN subnet changes, update the CIDR in
 `system/media/koito.nix`, `torrent/vpn.nix`, and `nfs.nix`. Do not forward 4110
 at the router.
-
-#### First login
-
-Koito creates its admin user on first start:
-
-- Username: `admin`
-- Password: `changeme`
-
-**Change the password immediately** from the account settings. It is stored in
-Koito's SQLite database, not in this repo or the Nix store. No
-`KOITO_DEFAULT_PASSWORD` is set, so the default remains active until changed in
-the UI.
-
-`KOITO_LOGIN_GATE=true` is set, so listening statistics are not shown to
-anonymous visitors. This is a privacy setting, not a replacement for the
-password.
 
 #### Data and configuration
 

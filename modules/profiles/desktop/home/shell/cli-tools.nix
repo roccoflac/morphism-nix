@@ -26,4 +26,29 @@
     programs.bat = {
         enable = true;
     };
+
+    programs.bottom = {
+        enable = true;
+
+        settings = {
+            processes = {
+                columns = [
+                    "Name"
+                    "CPU%"
+                    "Mem%"
+                ];
+                default_grouped = true;
+                default_tree = false;
+                default_memory_value = true;
+                get_threads = false;
+                default_sort = "CPU%";
+                sort_order = "Descending";
+            };
+
+            flags = {
+                basic = true;
+                rate = "2s";
+            };
+        };
+    };
 }
