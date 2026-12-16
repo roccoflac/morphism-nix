@@ -1,12 +1,11 @@
 # To do
 
 - Make caelestia scripts and templates declarative
-- Remove /modules and make profiles/ be at root level
 - when nuvio gets a nix service set it up on my homeserver
 - investigate weird things, like: 
     fish being in system/users instead of apps or something
     nixcord flake imported as a nixos module instead of home manager module in desktop default.nix
-
+- Remove spicetify
 
 # When I can remove workarounds
 Not sure when I can remove the caelestia workaround.

@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 # User accounts. The shell configuration lives on the Home Manager side
-# (modules/profiles/desktop/home/shell/fish.nix); this enables the shell
+# (profiles/desktop/home/shell/fish.nix); this enables the shell
 # system-wide and assigns it.
 
 {

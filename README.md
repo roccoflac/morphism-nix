@@ -36,7 +36,7 @@ nix flake update --flake /etc/nixos
 ## Layout
 
 - `hosts/<host>/` — host glue and generated `hardware.nix`.
-- `modules/profiles/<host>/` — everything else for that host.
+- `profiles/<host>/` — everything else for that host.
   - `desktop/` has `home/` (Home Manager) and `system/` (NixOS).
   - `homeserver/` has its system modules.
 - Local import lists live in `default.nix`. Flake-provided modules (Sonora,
@@ -442,7 +442,7 @@ Leave Koito's optional ListenBrainz relay disabled when using this setup.
 
 #### How the pieces connect
 
-- Sonora (`modules/profiles/desktop/home/media/sonora.nix`) has a
+- Sonora (`profiles/desktop/home/media/sonora.nix`) has a
   `scrobbling.listenbrainz` account with `server = "http://homeserver:9078"`.
   Its `session` must equal `LZE_TOKEN` in the multi-scrobbler module (currently
   `sonora-multi-scrobbler`).
@@ -476,7 +476,7 @@ Data lives in `/var/lib/multi-scrobbler`; logs are in
 ## Shared `/srv` over NFS
 
 The server exports `/srv` to `192.168.1.0/24` with NFSv4; the desktop
-automounts it at `/srv` (`modules/profiles/desktop/system/nfs.nix`). NFS was
+automounts it at `/srv` (`profiles/desktop/system/nfs.nix`). NFS was
 chosen over SMB because both machines run NixOS.
 
 Permissions:
@@ -518,7 +518,7 @@ sudo nix flake update yabridge-src
 ```
 
 If `yabridgectl`'s `cargoHash` changed, set it temporarily to
-`prev.lib.fakeHash` in `modules/profiles/desktop/system/overlays/yabridge.nix`,
+`prev.lib.fakeHash` in `profiles/desktop/system/overlays/yabridge.nix`,
 run:
 
 ```bash

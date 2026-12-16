@@ -3,7 +3,7 @@
 {
     imports = [
         ./hardware.nix
-        ../../modules/profiles/desktop
+        ../../profiles/desktop
     ];
 
     nixpkgs.config.allowUnfree = true;

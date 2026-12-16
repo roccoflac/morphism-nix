@@ -1,6 +1,6 @@
 {
     # foot is the system-wide default terminal (see xdg.terminal-exec in
-    # modules/profiles/desktop/system/desktop/hyprland.nix).
+    # profiles/desktop/system/desktop/hyprland.nix).
     programs.foot = {
         enable = true;
 

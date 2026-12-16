@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 # Desktop applications (user-mode).
 
@@ -13,8 +13,6 @@
         bottles
 
         photocraft
-
-        # inputs.yapfast.packages.${pkgs.stdenv.hostPlatform.system}.yapfast
 
         pandora-launcher
     ];

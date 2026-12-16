@@ -9,20 +9,19 @@
         enable = true;
 
         settings = {
-            # Playback & Library
             playback = {
-                normalisation = false;
                 gapless = true;
+                normalisation = false;
+                skip_ai_music = true;
                 stream_quality = "hi-res";
             };
 
             library = {
-                keep_tracks = true;
                 cache_gb = 2;
+                keep_tracks = true;
                 offline = false;
             };
 
-            # System & App Behavior
             general = {
                 adaptive_menu = false;
                 close_to_tray = false;
@@ -37,14 +36,12 @@
                 check = false;
             };
 
-            # Spotify Connect Settings
             spotify = {
                 connect = true;
                 connect_name = "both";
                 connect_custom_name = "";
             };
 
-            # Discord Rich Presence Settings
             discord = {
                 presence = true;
                 name = "artist";
@@ -57,7 +54,6 @@
                 local_artwork = true;
             };
 
-            # Metadata & Lyrics Integration
             lyrics = {
                 local_files = true;
                 karaoke = true;
@@ -99,12 +95,6 @@
                 };
             };
 
-            # Scrobbling
-            #
-            # Last.fm is handled by multi-scrobbler on the homeserver.
-            # Keep direct submission off to avoid duplicate scrobbles.
-            #
-            # ListenBrainz points at multi-scrobbler's endpoint.
             scrobbling = {
                 listenbrainz = {
                     session = "sonora-multi-scrobbler";
@@ -114,7 +104,6 @@
                 };
             };
 
-            # Interface & Visual Elements
             appearance = {
                 theme = "caelestia";
                 adaptive_theme = false;

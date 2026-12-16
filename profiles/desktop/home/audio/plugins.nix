@@ -2,7 +2,7 @@
 
 # DAW + music production plugins. Home-manager-installed; real-time audio
 # permissions (the @audio PAM limits) are set system-side in
-# modules/profiles/desktop/system/desktop/audio.nix.
+# profiles/desktop/system/desktop/audio.nix.
 
 let
     lsp-plugins-clap = pkgs.runCommand "lsp-plugins-clap" { } ''

@@ -5,7 +5,7 @@
 {
     imports = [
         ./hardware.nix
-        ../../modules/profiles/homeserver
+        ../../profiles/homeserver
     ];
 
     nixpkgs.config.allowUnfree = true;
