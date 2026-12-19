@@ -126,6 +126,10 @@
                 transparent = true;
             };
 
+            panels = {
+                player-end = [ "fullscreen" ];
+            };
+
             window = {
                 blur = false;
                 transparent = false;

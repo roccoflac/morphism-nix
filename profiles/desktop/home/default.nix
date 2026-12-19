@@ -33,8 +33,8 @@
         ./theming
 
         # NOTE: home-manager modules from flakes are imported by the module that
-        # uses them (e.g. sonora in ./media/sonora.nix, caelestia-shell in
-        # ./desktop/caelestia.nix, spicetify-nix in ./media/spicetify.nix).
+        # uses them (e.g. sonora in ./media/sonora.nix and caelestia-shell in
+        # ./desktop/caelestia.nix).
     ];
 
     programs.home-manager.enable = true;

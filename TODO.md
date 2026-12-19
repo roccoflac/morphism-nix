@@ -2,10 +2,9 @@
 
 - Make caelestia scripts and templates declarative
 - when nuvio gets a nix service set it up on my homeserver
+- Find a clean fix to helium using dejavu font emojis instead of Noto Color Emoji
 - investigate weird things, like: 
     fish being in system/users instead of apps or something
-    nixcord flake imported as a nixos module instead of home manager module in desktop default.nix
-- Remove spicetify
 
 # When I can remove workarounds
 Not sure when I can remove the caelestia workaround.

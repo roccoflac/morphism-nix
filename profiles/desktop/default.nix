@@ -9,13 +9,13 @@
         # Flake-provided NixOS modules used by this profile.
         inputs.home-manager.nixosModules.default
         inputs.helium.nixosModules.default
-        inputs.nixcord.nixosModules.default
 
         ./system
     ];
 
     home-manager.users.rocco.imports = [
         inputs.reaper-flake.homeModules.reaper
+        inputs.nixcord.homeModules.nixcord
         inputs.nix-flatpak.homeManagerModules.nix-flatpak
 
         ./home

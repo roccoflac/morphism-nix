@@ -13,9 +13,7 @@
 
         discord.phoenix = {
             enable = true;
-            sunbird = {
-                enable = true;
-            };
+            clientMod = "equicord";
         };
 
         # Client
