@@ -13,7 +13,7 @@
 
 let
     # Shared between the shell override and the standalone CLI.
-    caelestiaCli = pkgs.caelestia-cli;
+    caelestiaCli = inputs.caelestia-cli.packages.${pkgs.stdenv.hostPlatform.system}.default;
     caelestiaShell =
         inputs.caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.caelestia-shell.override
             {
@@ -26,16 +26,53 @@ in
         inputs.caelestia-shell.homeManagerModules.default
     ];
 
+    # New Caelestia CLI/lib reads config.json (not cli.json). The upstream Home
+    # Manager module still generates cli.json, so we manage config.json here.
+    xdg.configFile."caelestia/config.json" = {
+        force = true;
+        text = builtins.toJSON {
+            paths = {
+                screenshotsDir = "~/Pictures/Screenshots";
+                wallpapersDir = "~/Pictures/Wallpapers";
+                recordingsDir = "~/Videos/Recordings";
+            };
+
+            apps = {
+                terminal = [ "foot" ];
+                browser = [ "helium" ];
+                editor = [ "foot" "-e" "micro" ];
+                fileExplorer = [ "nautilus" ];
+                audioSettings = [ "pwvucontrol" ];
+                shell = [ "fish" ];
+            };
+
+            theme = {
+                iconTheme = "Papirus-Dark";
+
+                targets = {
+                    btop = false;
+                    nvtop = false;
+                    htop = false;
+                    cava = false;
+                    warp = false;
+                };
+
+                postHook = "$HOME/.config/caelestia/scripts/template-move.sh && $HOME/.config/caelestia/scripts/config-cleanup.sh";
+            };
+        };
+    };
+
     xdg.configFile."caelestia/shell.json".force = true;
 
     home.activation.makeCaelestiaConfigWritable = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        CONFIG_FILE="$HOME/.config/caelestia/shell.json"
-        if [ -L "$CONFIG_FILE" ]; then
-                        TARGET=$(readlink -f "$CONFIG_FILE")
-                        rm "$CONFIG_FILE"
-                        cp "$TARGET" "$CONFIG_FILE"
-                        chmod u+w "$CONFIG_FILE"
-        fi
+        for CONFIG_FILE in "$HOME/.config/caelestia/shell.json" "$HOME/.config/caelestia/config.json"; do
+            if [ -L "$CONFIG_FILE" ]; then
+                TARGET=$(readlink -f "$CONFIG_FILE")
+                rm "$CONFIG_FILE"
+                cp "$TARGET" "$CONFIG_FILE"
+                chmod u+w "$CONFIG_FILE"
+            fi
+        done
     '';
 
     programs.caelestia = {
@@ -50,19 +87,6 @@ in
         cli = {
             enable = true;
             package = caelestiaCli;
-
-            settings = {
-                theme = {
-                    iconTheme = "Papirus-Dark";
-                    enableBtop = false;
-                    enableNvtop = false;
-                    enableHtop = false;
-                    enableCava = false;
-                    enableWarp = false;
-
-                    postHook = "$HOME/.config/caelestia/scripts/template-move.sh && $HOME/.config/caelestia/scripts/config-cleanup.sh";
-                };
-            };
         };
 
         settings = {
@@ -74,6 +98,15 @@ in
 
             background = {
                 wallpaperEnabled = true;
+            };
+
+            general = {
+                apps = {
+                    terminal = [ "foot" ];
+                    audio = [ "pwvucontrol" ];
+                    playback = [ "mpv" ];
+                    explorer = [ "nautilus" ];
+                };
             };
 
             bar = {
@@ -159,9 +192,11 @@ in
                 };
 
                 vpn = {
+                    enabled = false;
                     selectedProvider = "custom";
                     provider = [
                         {
+                            id = "custom";
                             name = "custom";
                             displayName = "Proton VPN";
                             interface = "proton0";

@@ -15,23 +15,7 @@ On the desktop, the `nix-switch` alias rebuilds the current host:
 nix-switch
 ```
 
-It is equivalent to:
-
-```bash
-sudo nixos-rebuild switch --flake /etc/nixos#desktop
-```
-
-On the homeserver, pull before rebuilding:
-
-```bash
-git pull && sudo nixos-rebuild switch --flake /etc/nixos#homeserver
-```
-
 Update flake inputs with `nix-update` or:
-
-```bash
-nix flake update --flake /etc/nixos
-```
 
 ## Layout
 

@@ -16,6 +16,13 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        caelestia-cli = {
+            url = "github:caelestia-dots/cli";
+            inputs.nixpkgs.follows = "nixpkgs";
+            inputs.caelestia-shell.follows = "caelestia-shell";
+            inputs.caelestia-lib.follows = "caelestia-shell/caelestia-lib";
+        };
+
         vpn-confinement = {
             url = "github:Maroka-chan/VPN-Confinement";
         };

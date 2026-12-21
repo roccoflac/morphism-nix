@@ -7,7 +7,7 @@
         vital
         surge-xt
         wolf-shaper
-        # tone3000
+        tone3000
 
         # yabridge is built from git master via ~/Projects/yabridge-master-build/build.sh
         # and installed to ~/.local/share/yabridge (`yabridge_home`). Unlike

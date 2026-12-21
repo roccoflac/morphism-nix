@@ -33,24 +33,6 @@
         '';
     };
 
-    programs.swappy = {
-        enable = true;
-        settings = {
-            Default = {
-                auto_save = true;
-                early_exit = true;
-                save_dir = "$HOME/Pictures/Screenshots";
-                save_filename_format = "swappy-%Y%m%d-%H%M%S.png";
-
-                fill_shape = false;
-                line_size = 5;
-                text_size = 20;
-                text_font = "Figtree";
-                paint_mode = "brush";
-            };
-        };
-    };
-
     services.cliphist = {
         enable = true;
         allowImages = true;
