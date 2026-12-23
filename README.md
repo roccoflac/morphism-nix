@@ -228,9 +228,8 @@ Koito is a ListenBrainz-compatible music scrobbler running natively as the
 module; `system/media/koito.nix` only overrides the defaults needed for this
 host.
 
-The Web UI and API are at `http://<server-lan-ip>:4110` and
-`http://homeserver:4110`. The firewall accepts TCP 4110 only from
-`192.168.1.0/24`. If the LAN subnet changes, update the CIDR in
+The Web UI and API are at `http://homeserver:4110`. The firewall accepts TCP 4110 
+only from `192.168.1.0/24`. If the LAN subnet changes, update the CIDR in
 `system/media/koito.nix`, `torrent/vpn.nix`, and `nfs.nix`. Do not forward 4110
 at the router.
 

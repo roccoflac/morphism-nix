@@ -7,7 +7,6 @@
     fish being in system/users instead of apps or something
 
 # When I can remove workarounds
-Not sure when I can remove the caelestia workaround.
 Once yabridge releases a new package I can return to regular nixpkgs and not need to compile from source.
 Once seanime releases a package that cleanly builds on nix I can update it.
 
