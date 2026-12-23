@@ -252,81 +252,6 @@ For secrets such as a ListenBrainz relay token, use a root-readable runtime
 file and point `services.koito.environmentFile` at it. Do not put secrets in
 `services.koito.environment`, which is world-readable in the Nix store.
 
-#### Connecting a scrobbler
-
-1. Log in and open **Settings → API Keys**.
-2. Copy the generated API key.
-3. Point a ListenBrainz-compatible client at
-   `http://homeserver:4110/apis/listenbrainz/1` (some clients need the URL
-   without `/1`).
-4. Use the Koito API key as the ListenBrainz user token.
-
-For Navidrome:
-
-```bash
-ND_LISTENBRAINZ_ENABLED=true
-ND_LISTENBRAINZ_BASEURL=http://homeserver:4110/apis/listenbrainz/1
-```
-
-Then enable **Scrobble to ListenBrainz** in Navidrome's personal settings and
-paste the Koito API key.
-
-Sonora submits every listen to multi-scrobbler, which forwards them to Koito
-and ListenBrainz:
-
-```
-Sonora -> multi-scrobbler (ListenBrainz endpoint) -> Koito, ListenBrainz
-```
-
-See [Multi-scrobbler](#multi-scrobbler) for the service and matching settings.
-
-#### Optional ListenBrainz relay
-
-Koito can forward listens received on the ListenBrainz endpoints to another
-ListenBrainz-compatible server. Add to `system/media/koito.nix`:
-
-```nix
-services.koito.environment = {
-    KOITO_ENABLE_LBZ_RELAY = "true";
-    KOITO_LBZ_RELAY_URL = "https://api.listenbrainz.org/1";
-};
-
-# Token is read by systemd as root; keep this file out of the store.
-services.koito.environmentFile = "/etc/koito.env";
-```
-
-Put the token in `/etc/koito.env` (`root:root`, mode `0600`):
-
-```bash
-KOITO_LBZ_RELAY_TOKEN=<listenbrainz user token>
-```
-
-Relaying only applies to listens submitted through the ListenBrainz endpoints;
-imported history is not relayed.
-
-#### Importing history
-
-Koito imports files placed in `/var/lib/koito/import/` when the service starts.
-The file name must identify the source:
-
-- ListenBrainz export: `.zip` containing `listenbrainz`.
-- Spotify export: `.json` containing `Streaming_History_Audio`.
-- Last.fm export: `.json` containing `recenttracks`.
-- Maloja export: `.json` containing `maloja`.
-
-Copy the file with the right ownership, then restart:
-
-```bash
-sudo install -o koito -g koito -m 0644 \
-  ~/listenbrainz-export.zip /var/lib/koito/import/
-sudo systemctl restart koito
-journalctl -u koito -f
-```
-
-Imports are processed one file at a time. ListenBrainz/Last.fm imports can be
-slow because MusicBrainz requests are rate-limited to one per second. Processed
-files move to `import_complete/`.
-
 #### Backup and recovery
 
 Stop the service before archiving so SQLite's WAL is consistent:
@@ -448,8 +373,7 @@ Data lives in `/var/lib/multi-scrobbler`; logs are in
 ## Shared `/srv` over NFS
 
 The server exports `/srv` to `192.168.1.0/24` with NFSv4; the desktop
-automounts it at `/srv` (`profiles/desktop/system/nfs.nix`). NFS was
-chosen over SMB because both machines run NixOS.
+automounts it at `/srv` (`profiles/desktop/system/nfs.nix`).
 
 Permissions:
 
@@ -458,13 +382,6 @@ Permissions:
 - `/srv/anime` is `root:users`, mode `2775`.
 - qBittorrent runs with primary group `users` and umask `0002`.
 - GID 100 (`users`) is the same on both hosts.
-
-Do not keep the WireGuard private key in `/srv`; it is a network share. Install
-it at `/var/lib/wireguard/`, `root:root`, mode `0600`.
-
-The desktop mount is `homeserver:/srv`. If the router does not resolve
-`homeserver`, replace it with the server's static IP. The automount uses
-`nofail`, so the desktop still boots when the server is offline.
 
 ## Non-declarative state
 
