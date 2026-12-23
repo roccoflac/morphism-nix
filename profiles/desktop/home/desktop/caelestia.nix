@@ -5,8 +5,6 @@
     ...
 }:
 
-# The Caelestia quickshell shell + CLI.
-
 let
     # Shared between the shell override and the standalone CLI.
     caelestiaCli = inputs.caelestia-cli.packages.${pkgs.stdenv.hostPlatform.system}.default;

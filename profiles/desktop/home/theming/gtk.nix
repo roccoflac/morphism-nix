@@ -1,9 +1,5 @@
 { pkgs, config, ... }:
 
-# GTK/Cursor/D-Bus theming. App-specific theming lives with the app
-# (e.g. Caelestia icon theme in desktop/caelestia.nix, micro editor in
-# desktop/micro.nix).
-
 {
     gtk = {
         enable = true;

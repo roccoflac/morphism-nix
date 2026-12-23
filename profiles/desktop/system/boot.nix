@@ -1,8 +1,5 @@
 { pkgs, ... }:
 
-# Boot, bootloader, kernel and kernel tuning. Everything under the `boot.*`
-# tree lives here, including the sysctl block (one cohesive kernel-tuning unit).
-
 {
     boot.kernelPackages = pkgs.linuxPackages_zen;
 

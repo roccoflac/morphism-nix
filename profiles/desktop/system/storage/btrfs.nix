@@ -1,4 +1,4 @@
-# Not imported yet; still being evaluated.
+# not imported on purpose, still thinking about this.
 
 {
     services.btrfs.autoScrub = {

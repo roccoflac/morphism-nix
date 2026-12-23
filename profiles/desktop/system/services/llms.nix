@@ -10,7 +10,6 @@
         ];
         syncModels = true;
 
-        # Sensible defaults for a 32GB RAM system
         environmentVariables = {
             OLLAMA_CONTEXT_LENGTH = "8192";
             OLLAMA_KEEP_ALIVE = "10m";

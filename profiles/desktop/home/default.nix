@@ -4,7 +4,7 @@
     home.username = "rocco";
     home.homeDirectory = "/home/rocco";
 
-    # Do not change; this controls Home Manager state migrations.
+    # dont change
     home.stateVersion = "26.05";
 
     # nixpkgs' yabridge chainloader locates libyabridge-*.so at runtime by
@@ -31,10 +31,6 @@
         ./media
         ./shell
         ./theming
-
-        # NOTE: home-manager modules from flakes are imported by the module that
-        # uses them (e.g. sonora in ./media/sonora.nix and caelestia-shell in
-        # ./desktop/caelestia.nix).
     ];
 
     programs.home-manager.enable = true;

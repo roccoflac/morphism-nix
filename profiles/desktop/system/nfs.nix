@@ -8,8 +8,6 @@
     boot.supportedFilesystems = [ "nfs" ];
 
     fileSystems."/srv" = {
-        # Replace "homeserver" with a static IP or DNS name if your router does
-        # not resolve the server's hostname.
         device = "homeserver:/srv";
         fsType = "nfs";
 

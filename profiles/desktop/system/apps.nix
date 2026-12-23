@@ -1,7 +1,5 @@
 { pkgs, ... }:
 
-# System-scope applications and app integrations.
-
 {
     programs.firefox.enable = true;
 

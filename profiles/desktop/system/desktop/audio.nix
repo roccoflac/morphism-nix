@@ -1,7 +1,5 @@
 { pkgs, ... }:
 
-# Audio stack: PipeWire and the @audio real-time limits.
-
 {
     security.rtkit.enable = true;
     services.pulseaudio.enable = false;
