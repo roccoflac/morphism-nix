@@ -121,9 +121,8 @@
 
             cursor_shape = "bar";
             cursor_blink = false;
-            cursor_animation = {
-                enabled = true;
-            };
+            cursor_animation.enabled = true;
+
             hide_mouse = "on_typing";
             reduce_motion = "off";
             unnecessary_code_fade = 0.3;

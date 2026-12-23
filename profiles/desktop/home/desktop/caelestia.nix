@@ -6,10 +6,6 @@
 }:
 
 # The Caelestia quickshell shell + CLI.
-#
-# The theme postHook runs user-maintained scripts in
-# ~/.config/caelestia/scripts/ (template-move.sh, config-cleanup.sh). Those are
-# mutable, user-managed files intentionally not managed by Home Manager.
 
 let
     # Shared between the shell override and the standalone CLI.
@@ -40,7 +36,11 @@ in
             apps = {
                 terminal = [ "foot" ];
                 browser = [ "helium" ];
-                editor = [ "foot" "-e" "micro" ];
+                editor = [
+                    "foot"
+                    "-e"
+                    "micro"
+                ];
                 fileExplorer = [ "nautilus" ];
                 audioSettings = [ "pwvucontrol" ];
                 shell = [ "fish" ];

@@ -26,11 +26,13 @@ in
         ];
 
         experimental.swell-wayland.enable = false;
+        experimental.reaimgui-wayland.enable = true;
 
         extensions = {
             sws.enable = true;
             reaimgui.enable = true;
             jsReaScriptAPI.enable = true;
+
             reapack = {
                 enable = true;
 
@@ -71,33 +73,6 @@ in
         swell.colortheme = {
             enable = true;
             preset = inputs.reaper-flake.packages.${pkgs.stdenv.hostPlatform.system}.reapertips-theme;
-        };
-    };
-
-    xdg.desktopEntries.cockos-reaper = {
-        name = "REAPER";
-        genericName = "Digital Audio Workstation";
-        comment = "REAPER";
-        exec = "reaper %F";
-        icon = "cockos-reaper";
-        terminal = false;
-
-        categories = [
-            "Audio"
-            "Video"
-            "AudioVideo"
-            "AudioVideoEditing"
-            "Recorder"
-        ];
-
-        mimeType = [
-            "application/x-reaper-project"
-            "application/x-reaper-project-backup"
-            "application/x-reaper-theme"
-        ];
-
-        settings = {
-            StartupWMClass = "REAPER";
         };
     };
 }

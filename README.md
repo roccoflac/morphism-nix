@@ -249,10 +249,9 @@ The service is configured through environment variables in
 metadata from MusicBrainz and artwork from Deezer/Cover Art Archive, so the
 server needs outbound HTTPS.
 
-For secrets such as a Last.fm API key or ListenBrainz relay token, use a
-root-readable runtime file and point `services.koito.environmentFile` at it. Do
-not put secrets in `services.koito.environment`, which is world-readable in the
-Nix store.
+For secrets such as a ListenBrainz relay token, use a root-readable runtime
+file and point `services.koito.environmentFile` at it. Do not put secrets in
+`services.koito.environment`, which is world-readable in the Nix store.
 
 #### Connecting a scrobbler
 
@@ -273,10 +272,11 @@ ND_LISTENBRAINZ_BASEURL=http://homeserver:4110/apis/listenbrainz/1
 Then enable **Scrobble to ListenBrainz** in Navidrome's personal settings and
 paste the Koito API key.
 
-Sonora submits to multi-scrobbler instead of Last.fm directly:
+Sonora submits every listen to multi-scrobbler, which forwards them to Koito
+and ListenBrainz:
 
 ```
-Sonora -> multi-scrobbler (ListenBrainz endpoint) -> Koito, Last.fm, ListenBrainz
+Sonora -> multi-scrobbler (ListenBrainz endpoint) -> Koito, ListenBrainz
 ```
 
 See [Multi-scrobbler](#multi-scrobbler) for the service and matching settings.
@@ -376,9 +376,9 @@ nix eval --raw /etc/nixos#nixosConfigurations.homeserver.config.services.koito.p
 
 `system/media/multi-scrobbler.nix` runs multi-scrobbler as the
 `multi-scrobbler` system user. It emulates a ListenBrainz server, accepts
-Sonora's submissions, and forwards every listen to Koito, Last.fm, and
-ListenBrainz. The Web UI and endpoint are at `http://homeserver:9078`; the
-firewall accepts TCP 9078 only from `192.168.1.0/24`.
+Sonora's submissions, and forwards every listen to Koito and ListenBrainz. The
+Web UI and endpoint are at `http://homeserver:9078`; the firewall accepts TCP
+9078 only from `192.168.1.0/24`.
 
 #### Secrets
 
@@ -396,44 +396,37 @@ sudoedit /etc/multi-scrobbler.env
 KOITO_USER=admin
 KOITO_TOKEN=<koito api key>
 
-# Last.fm: the API key, secret and session Sonora was using.
-LASTFM_API_KEY=<last.fm api key>
-LASTFM_SECRET=<last.fm shared secret>
-LASTFM_SESSION=<last.fm session key>
-
 # ListenBrainz: profile -> User Token.
 LZ_USER=<listenbrainz username>
 LZ_TOKEN=<listenbrainz user token>
 ```
 
-multi-scrobbler ignores `LASTFM_SESSION` at startup: its Last.fm client
-overwrites the configured session with whatever its credentials file contains.
-Since 0.21.7 that file lives in the data directory, so the unit rewrites
-`/var/lib/multi-scrobbler/currentCreds-lastfm-Last.fm.json` from
-`LASTFM_SESSION` on every start. `/etc/multi-scrobbler.env` is the source of
-truth. If you authenticate through the Web UI, copy the resulting session key
-into `LASTFM_SESSION`, or it is replaced on the next restart.
+Legacy cleanup: older revisions configured a Last.fm client here. Remove any
+leftover `LASTFM_*` lines from `/etc/multi-scrobbler.env`, delete the stale
+Last.fm credentials file, and restart the service:
 
-`LASTFM_API_KEY`, `LASTFM_SECRET`, and `LASTFM_SESSION` must be a matching set.
-A mismatch shows as `Invalid session key - Please re-authenticate` in the Web
-UI. Copy the current values from `~/.config/sonora/settings.json` (`key`,
-`secret`, `session`). The unit only writes a session that is 32 hex characters,
-so an unreplaced placeholder is ignored instead of being seeded.
+```bash
+sudo sed -i '/^LASTFM_/d' /etc/multi-scrobbler.env
+sudo rm -f /var/lib/multi-scrobbler/currentCreds-lastfm-Last.fm.json
+sudo systemctl restart multi-scrobbler
+```
 
-Sonora's direct Last.fm submission is disabled, so multi-scrobbler is the
-only Last.fm client. Do not re-enable it, or listens will be scrobbled twice.
-Leave Koito's optional ListenBrainz relay disabled when using this setup.
+Do not publish old commits containing the former Last.fm credentials. Leave
+Koito's optional ListenBrainz relay disabled when using this setup.
 
 #### How the pieces connect
 
-- Sonora (`profiles/desktop/home/media/sonora.nix`) has a
-  `scrobbling.listenbrainz` account with `server = "http://homeserver:9078"`.
-  Its `session` must equal `LZE_TOKEN` in the multi-scrobbler module (currently
-  `sonora-multi-scrobbler`).
+- Sonora (`profiles/desktop/home/media/sonora.nix`) declares a ListenBrainz
+  account with `server = "http://homeserver:9078"`. Its session token must
+  equal `LZE_TOKEN` in the multi-scrobbler module (currently
+  `sonora-multi-scrobbler`). Since Sonora 0.55 this account lives in
+  `~/.local/share/sonora/accounts/scrobbling/listenbrainz/credentials.json`,
+  which Home Manager writes on activation. `scrobbling.off` keeps the unused
+  Last.fm client switched off.
 - multi-scrobbler's ListenBrainz endpoint source (`LZE_*` environment variables)
   accepts those requests.
-- Its Koito, Last.fm, and ListenBrainz clients (`KOITO_*`, `LASTFM_*`, `LZ_*`)
-  receive every listen. Client IDs are not restricted in the source.
+- Its Koito and ListenBrainz clients (`KOITO_*`, `LZ_*`) receive every listen.
+  Client IDs are not restricted in the source.
 
 Checks:
 
@@ -449,10 +442,6 @@ After editing `/etc/multi-scrobbler.env`:
 ```bash
 sudo systemctl restart multi-scrobbler
 ```
-
-If Last.fm rejects the stored session, open `http://homeserver:9078` and run the
-authentication flow. The callback is
-`http://homeserver:9078/lastfm/callback`.
 
 Data lives in `/var/lib/multi-scrobbler`; logs are in
 `/var/log/multi-scrobbler`. Back up both and `/etc/multi-scrobbler.env`.

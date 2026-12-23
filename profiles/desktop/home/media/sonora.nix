@@ -1,9 +1,28 @@
-{ inputs, ... }:
+{ lib, inputs, ... }:
 
+let
+    # Sonora 0.55 keeps linked scrobblers as account files rather than
+    # settings.toml entries. This token only has to match LZE_TOKEN in
+    # profiles/homeserver/system/media/multi-scrobbler.nix; it is not an
+    # upstream ListenBrainz credential.
+    listenbrainzAccount = builtins.toFile "sonora-listenbrainz-credentials.json" (
+        builtins.toJSON {
+            session = "sonora-multi-scrobbler";
+            server = "http://homeserver:9078";
+            name = "multi-scrobbler";
+        }
+    );
+in
 {
     imports = [
         inputs.sonora.homeManagerModules.default
     ];
+
+    home.activation.sonoraListenbrainzAccount = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        account_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/sonora/accounts/scrobbling/listenbrainz"
+        $DRY_RUN_CMD install -d -m 0700 "$account_dir"
+        $DRY_RUN_CMD install -m 0600 ${listenbrainzAccount} "$account_dir/credentials.json"
+    '';
 
     programs.sonora = {
         enable = true;
@@ -92,15 +111,6 @@
                     greek = false;
                     arabic = false;
                     other = false;
-                };
-            };
-
-            scrobbling = {
-                listenbrainz = {
-                    session = "sonora-multi-scrobbler";
-                    server = "http://homeserver:9078";
-                    name = "multi-scrobbler";
-                    enabled = true;
                 };
             };
 
