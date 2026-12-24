@@ -4,13 +4,6 @@
 # statd do not need to be exposed. The export is restricted to the LAN.
 
 {
-    config,
-    lib,
-    pkgs,
-    ...
-}:
-
-{
     services.nfs.server = {
         enable = true;
 

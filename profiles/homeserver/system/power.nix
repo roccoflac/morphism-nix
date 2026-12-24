@@ -1,5 +1,3 @@
-# Power and storage services.
-
 {
     powerManagement.enable = true;
     services.upower.enable = true;

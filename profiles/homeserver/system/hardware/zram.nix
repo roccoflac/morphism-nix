@@ -1,5 +1,3 @@
-# zram swap as an OOM safety net.
-
 {
     zramSwap = {
         enable = true;

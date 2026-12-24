@@ -5,6 +5,5 @@
         nix-clean = "sudo nix-collect-garbage -d";
 
         battery = "cat /sys/class/power_supply/BAT0/capacity";
-
     };
 }
