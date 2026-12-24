@@ -2,16 +2,9 @@
   "nodes": {
     "caelestia-cli": {
       "inputs": {
-        "caelestia-lib": [
-          "caelestia-shell",
-          "caelestia-lib"
-        ],
-        "caelestia-shell": [
-          "caelestia-shell"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "caelestia-lib": ["caelestia-shell", "caelestia-lib"],
+        "caelestia-shell": ["caelestia-shell"],
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1797798149,
@@ -29,17 +22,9 @@
     },
     "caelestia-cli_2": {
       "inputs": {
-        "caelestia-lib": [
-          "caelestia-shell",
-          "caelestia-lib"
-        ],
-        "caelestia-shell": [
-          "caelestia-shell"
-        ],
-        "nixpkgs": [
-          "caelestia-shell",
-          "nixpkgs"
-        ]
+        "caelestia-lib": ["caelestia-shell", "caelestia-lib"],
+        "caelestia-shell": ["caelestia-shell"],
+        "nixpkgs": ["caelestia-shell", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1797798149,
@@ -58,10 +43,7 @@
     "caelestia-lib": {
       "inputs": {
         "m3colours": "m3colours",
-        "nixpkgs": [
-          "caelestia-shell",
-          "nixpkgs"
-        ]
+        "nixpkgs": ["caelestia-shell", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1797780932,
@@ -82,9 +64,7 @@
         "caelestia-cli": "caelestia-cli_2",
         "caelestia-lib": "caelestia-lib",
         "m3shapes": "m3shapes",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": ["nixpkgs"],
         "quickshell": "quickshell"
       },
       "locked": {
@@ -118,10 +98,7 @@
     },
     "flake-parts": {
       "inputs": {
-        "nixpkgs-lib": [
-          "reaper-flake",
-          "nixpkgs"
-        ]
+        "nixpkgs-lib": ["reaper-flake", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1796169493,
@@ -139,9 +116,7 @@
     },
     "helium": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1797604894,
@@ -159,9 +134,7 @@
     },
     "home-manager": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixpkgs"]
       },
       "locked": {
         "lastModified": 1797947730,
@@ -179,10 +152,7 @@
     },
     "home-manager_2": {
       "inputs": {
-        "nixpkgs": [
-          "nixcord",
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixcord", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1796789813,
@@ -218,10 +188,7 @@
     },
     "m3shapes": {
       "inputs": {
-        "nixpkgs": [
-          "caelestia-shell",
-          "nixpkgs"
-        ]
+        "nixpkgs": ["caelestia-shell", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1787906858,
@@ -240,10 +207,7 @@
     },
     "nix-darwin": {
       "inputs": {
-        "nixpkgs": [
-          "nixcord",
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixcord", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1796951616,
@@ -279,9 +243,7 @@
       "inputs": {
         "home-manager": "home-manager_2",
         "nix-darwin": "nix-darwin",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": ["nixpkgs"],
         "nixpkgs-ci": "nixpkgs-ci",
         "nixpkgs-packages": "nixpkgs-packages",
         "treefmt-nix": "treefmt-nix"
@@ -360,10 +322,7 @@
     },
     "quickshell": {
       "inputs": {
-        "nixpkgs": [
-          "caelestia-shell",
-          "nixpkgs"
-        ]
+        "nixpkgs": ["caelestia-shell", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1792651682,
@@ -400,9 +359,7 @@
     "reaper-flake": {
       "inputs": {
         "flake-parts": "flake-parts",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": ["nixpkgs"],
         "reaimgui-wayland": "reaimgui-wayland",
         "wdl": "wdl"
       },
@@ -438,10 +395,7 @@
     },
     "rust-overlay": {
       "inputs": {
-        "nixpkgs": [
-          "sonora",
-          "nixpkgs"
-        ]
+        "nixpkgs": ["sonora", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1795689650,
@@ -460,9 +414,7 @@
     "sonora": {
       "inputs": {
         "crane": "crane",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": ["nixpkgs"],
         "rust-overlay": "rust-overlay"
       },
       "locked": {
@@ -482,10 +434,7 @@
     },
     "treefmt-nix": {
       "inputs": {
-        "nixpkgs": [
-          "nixcord",
-          "nixpkgs"
-        ]
+        "nixpkgs": ["nixcord", "nixpkgs"]
       },
       "locked": {
         "lastModified": 1796678579,

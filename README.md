@@ -7,15 +7,18 @@ Flake-based NixOS configuration for two machines:
 | `desktop` | Daily-use workstation |
 | `homeserver` | Media, torrenting, and scrobbling services |
 
-## Usage
+## Commands
 
-On the desktop, the `nix-switch` alias rebuilds the current host:
+The `nix-switch` alias rebuilds the current host:
 
 ```bash
-nix-switch
+nix-switch # Rebuilds the current host
+nix-update # Update all flake inputs
+nix flake update nixpkgs # Only update nixpkgs
 ```
 
-Update flake inputs with `nix-update` or:
+Update all flake inputs with `nix-update`
+Only update nixpkgs	with `nix flake update nixpkgs`
 
 ## Layout
 
@@ -387,7 +390,7 @@ Permissions:
 
 Back up these paths and settings; they are not managed by Nix:
 
-- REAPER configuration (the `reaper-flake` is only used for the basics).
+- REAPER configuration, `reaper-flake` is only used for the basics.
 - `~/.clap`, `~/.vst`, and other plugin directories not packaged in nixpkgs.
 - XDG user directories such as `~/Pictures` and `~/Videos`.
 - `/var/lib/seanime` (database, config, extensions, logs).
@@ -396,7 +399,6 @@ Back up these paths and settings; they are not managed by Nix:
 - `/var/lib/wireguard/wg-CH-860.conf`.
 - Hyprland configuration.
 - `~/.config/caelestia/scripts` and `~/.config/caelestia/templates`
-  (user-managed; may become declarative).
 
 ## Maintenance
 

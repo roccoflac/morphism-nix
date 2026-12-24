@@ -3,9 +3,6 @@
 # ListenBrainz-compatible scrobbler for the home LAN. nixpkgs supplies the
 # hardened systemd unit; a static user keeps the SQLite database and import
 # folder ownership stable for admin operations.
-#
-# The first-run credentials are Koito's defaults (`admin` / `changeme`).
-# Change the password in the Web UI immediately after the first login.
 
 { lib, ... }:
 
