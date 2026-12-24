@@ -4,11 +4,11 @@
 # in the VPN-confined qBittorrent instance; Seanime only talks to it over the
 # namespace address (see "Seanime" in the README).
 #
-# The in-app updater is deliberately not used: the binary lives in the Nix
-# store. Bump `version` and `hash` below instead.
+# The package comes from nixpkgs; its patch defaults disableUpdateCheck to
+# true, so the in-app updater stays off and updates follow the flake's nixpkgs
+# input.
 
 {
-    lib,
     pkgs,
     ...
 }:
@@ -16,46 +16,6 @@
 let
     port = 43211;
     dataDir = "/var/lib/seanime";
-
-    # Upstream ships a statically linked Linux binary. nixpkgs' seanime 3.10.2
-    # currently fails to build against Go 1.27 (the vendored x/net no longer
-    # exposes http2.GoAwayError), so pin the official release instead.
-    #
-    # To bump:
-    #   nix store prefetch-file --json \
-    #     https://github.com/5rahim/seanime/releases/download/vX.Y.Z/seanime-X.Y.Z_Linux_x86_64.tar.gz \
-    #     | jq -r .hash
-    seanime = pkgs.stdenvNoCC.mkDerivation rec {
-        pname = "seanime";
-        version = "3.10.4";
-
-        src = pkgs.fetchurl {
-            url = "https://github.com/5rahim/seanime/releases/download/v${version}/seanime-${version}_Linux_x86_64.tar.gz";
-            hash = "sha256-dQpBchstBU+c9Gpw7rc4yy4YNLEksVhu0nCYYS/9T1A=";
-        };
-
-        nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
-        sourceRoot = ".";
-        dontStrip = true;
-
-        installPhase = ''
-            install -Dm755 seanime $out/bin/seanime
-        '';
-
-        # Seanime shells out to ffmpeg/ffprobe for transcoding.
-        postFixup = ''
-            wrapProgram $out/bin/seanime \
-                --prefix PATH : ${lib.makeBinPath [ pkgs.ffmpeg ]}
-        '';
-
-        meta = with lib; {
-            description = "Open-source media server for anime and manga";
-            homepage = "https://seanime.app";
-            license = licenses.gpl3Only;
-            platforms = [ "x86_64-linux" ];
-            mainProgram = "seanime";
-        };
-    };
 in
 {
     users.users.seanime = {
@@ -95,7 +55,7 @@ in
                     exit 3
                 fi
             ''}";
-            ExecStart = "${seanime}/bin/seanime --datadir ${dataDir} --host 0.0.0.0 --port ${toString port}";
+            ExecStart = "${pkgs.seanime}/bin/seanime --datadir ${dataDir} --host 0.0.0.0 --port ${toString port}";
 
             Restart = "on-failure";
             RestartPreventExitStatus = [ 3 ];
