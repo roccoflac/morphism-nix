@@ -1,6 +1,6 @@
 # NixOS configuration
 
-My NixOS config, this is highly personalised for my specific use cases and system.
+My NixOS configuration, this is highly personalised for my specific use cases and system.
 
 ## Commands
 
@@ -9,7 +9,7 @@ nix-switch # Rebuilds the current host
 nix-update # Update all flake inputs
 nix flake update nixpkgs # Only update nixpkgs
 systemctl status qbittorrent-portforward seanime koito multi-scrobbler
-journalctl -u <service> -f
+journalctl -u <service> -f # Live logs
 ```
 
 ## Layout
@@ -154,10 +154,6 @@ firewall accepts that port only from `192.168.1.0/24`. If the LAN subnet
 changes, update that CIDR, `allowedIngress` in `torrent/vpn.nix`, and the NFS
 export in `nfs.nix`.
 
-```bash
-nix eval --raw /etc/nixos#nixosConfigurations.homeserver.pkgs.seanime.version
-```
-
 Set the server password before the UI is exposed. The service refuses to start
 until `config.toml` contains one:
 
@@ -182,16 +178,11 @@ journalctl -u seanime -f
 curl -I http://127.0.0.1:43211     # on the server
 ```
 
-qBittorrent integration in Seanime:
-
-- Settings → Torrent → qBittorrent.
+**qBittorrent integration in Seanime:**
+- Settings > Torrent > qBittorrent.
 - Host: `192.168.15.1` (the namespace address, not the server's LAN IP).
-- Port: `8080`, username `admin`, and the qBittorrent Web UI password.
-- Executable: leave **empty**. It is only used by the desktop app to launch a
-  local qBittorrent binary. The getting-started wizard may pre-fill
-  `/usr/bin/qbittorrent`; clear it.
-- Keep qBittorrent selected as the default torrent client. Seanime's built-in
-  client is disabled and would bypass the VPN.
+- Port: `8080`, and enter the correct username and password for the WebUI
+- Executable: leave **empty**.
 
 The anime library is `/srv/anime` (`root:users`, mode `2775`), exported over NFS
 with the rest of `/srv`. Add it under Seanime's library settings, and optionally
@@ -254,8 +245,6 @@ sudo systemctl stop koito
 sudo -u koito env KOITO_CONFIG_DIR=/var/lib/koito "$KOITO/bin/koito" reset-password
 sudo systemctl start koito
 ```
-
-The new password is printed to the terminal. Change it again from the UI.
 
 #### HTTP and updates
 
