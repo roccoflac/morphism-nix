@@ -1,8 +1,9 @@
 # To do
 
-- Make caelestia scripts and templates declarative
 - when nuvio gets a nix service set it up on my homeserver
 - Find a clean fix to helium using dejavu font emojis instead of Noto Color Emoji
+- Find a cleaner way to build yabridge and yabridgectl and have updating it easy, preferably pure nix and not needing ~/Projects/yabridge-master-build
+- Remove unnecessary caelestia posthook for copying config
 
 # When I can remove workarounds
 Once yabridge releases a new package I can return to regular nixpkgs and not need to compile from source.

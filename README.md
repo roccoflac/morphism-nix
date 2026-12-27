@@ -14,12 +14,12 @@ journalctl -u <service> -f # Live logs
 
 ## Local Services
 
-| Service | Address | Description |
-| :--- | :--- | :--- |
-| **qBittorrent** | http://homeserver:8080 | BitTorrent client web UI |
-| **Seanime** | http://homeserver:43211 | Media server and anime library |
-| **Koito** | http://homeserver:4110 | ListenBrainz-compatible scrobbler |
-| **Multi Scrobbler** | http://homeserver:9078 | Music scrobbling aggregator |
+| Service | Address |
+| :--- | :--- |
+| **qBittorrent** | http://homeserver:8080 |
+| **Seanime** | http://homeserver:43211 |
+| **Koito** | http://homeserver:4110 |
+| **Multi Scrobbler** | http://homeserver:9078 |
 
 ## Layout
 
@@ -50,7 +50,7 @@ Changing it with the Web UI doesn't work.
 
 The server has two network stacks:
 
-- Host/LAN: DHCP-assigned (currently 192.168.1.117).
+- Host/LAN: DHCP-assigned, currently 192.168.1.117.
 - Torrent namespace: 192.168.15.1/24 (namespace) and 192.168.15.5/24 (bridge).
 
 The host DNATs TCP 8080 from the LAN into the namespace, which is why
@@ -101,7 +101,7 @@ Then use `qbittorrent-ns` as Seanime's host.
 
 ### Seanime
 
-Seanime runs as the `seanime` user, The firewall is restricted to `192.168.1.0/24`. 
+Seanime runs as the `seanime` user.
 
 Set the password:
 
@@ -121,44 +121,17 @@ sudo systemctl restart seanime
 - Executable: leave **empty**.
 - Save path: `/srv/anime`
 
-### Multi-scrobbler
-
-multi-scrobbler runs as the `multi-scrobbler` user. 
-It emulates a ListenBrainz server, accepts Sonora's submissions, and forwards every listen to Koito and ListenBrainz. 
-The Web UI is accessible from `http://homeserver:9078`; the firewall is restricted to
-`192.168.1.0/24`.
-
-#### Secrets
-
-Credentials are read from `/etc/multi-scrobbler.env`. systemd loads the file as
-root before dropping to the service user, so keep it `root:root`, mode `0600`.
-
-```bash
-sudo install -m 0600 -o root -g root /dev/null /etc/multi-scrobbler.env
-sudoedit /etc/multi-scrobbler.env
-```
-
-```ini
-# Koito: Settings -> API Keys. KOITO_USER is the Koito login name.
-KOITO_USER=admin
-KOITO_TOKEN=<koito api key>
-
-# ListenBrainz: profile -> User Token.
-LZ_USER=<listenbrainz username>
-LZ_TOKEN=<listenbrainz user token>
-```
-
 ## Shared `/srv` over NFS
 
 The server exports `/srv` to `192.168.1.0/24` with NFSv4; the desktop
-automounts it at `/srv` (`profiles/desktop/system/nfs.nix`).
+automounts it at `/srv`
 
 Permissions:
 
 - `/srv` is `root:users`, mode `2775`.
 - `/srv/torrents` is `qbittorrent:users`, mode `2775`.
 - `/srv/anime` is `root:users`, mode `2775`.
-- `/srv/data` is `server:users` (UID 1000 / rocco via NFS), mode `2755`)
+- `/srv/data` is `server:users` (UID 1000 / rocco via NFS), mode `2755`.
 - qBittorrent runs with primary group `users` and umask `0002`.
 - GID 100 (`users`) is the same on both hosts.
 
@@ -174,7 +147,7 @@ Back up these:
 - `/var/lib/multi-scrobbler` and `/etc/multi-scrobbler.env`.
 - `/var/lib/wireguard/wg-CH-860.conf`.
 - `~/.config/hypr`.
-- `~/.config/caelestia/scripts` and `~/.config/caelestia/templates`
+- `~/.config/caelestia/scripts` and `~/.config/caelestia/themes`
 
 ## Maintenance
 

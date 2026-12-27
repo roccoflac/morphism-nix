@@ -4,7 +4,7 @@
     home.packages = with pkgs; [
         ffmpeg
         yt-dlp
-        eartag
+        # eartag
 
         obsidian
 

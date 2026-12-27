@@ -9,7 +9,7 @@
             "file://${config.home.homeDirectory}/Projects Projects"
             "file:///etc/nixos nixos"
             "file://${config.home.homeDirectory}/.local/share/bottles/bottles"
-            "file:///srv server"
+            # "file:///srv server"
             "file:/// /"
         ];
 
