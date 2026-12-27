@@ -1,5 +1,3 @@
-# Homeserver profile.
-
 {
     imports = [
         ./system

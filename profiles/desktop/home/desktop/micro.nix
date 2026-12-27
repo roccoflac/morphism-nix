@@ -11,6 +11,7 @@ let
                 '${pkgs.micro}/bin/micro $argv' "$@"
     '';
 in
+
 {
     programs.micro = {
         enable = true;

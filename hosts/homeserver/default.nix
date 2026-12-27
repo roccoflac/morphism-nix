@@ -1,5 +1,3 @@
-# Host glue and generated hardware config. Everything else lives in the profile.
-
 { ... }:
 
 {
@@ -12,5 +10,6 @@
 
     networking.hostName = "homeserver";
 
+    # don't change
     system.stateVersion = "26.05";
 }

@@ -1,7 +1,5 @@
 { pkgs, ... }:
 
-# Small CLI utilities that don't warrant their own file.
-
 {
     home.packages = with pkgs; [
         fastfetch

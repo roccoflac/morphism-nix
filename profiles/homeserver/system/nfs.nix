@@ -28,5 +28,6 @@
     # The setgid bit makes new entries inherit the `users` group.
     systemd.tmpfiles.rules = [
         "d /srv 2775 root users -"
+        "d /srv/data 2755 server users -"
     ];
 }

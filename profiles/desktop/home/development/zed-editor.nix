@@ -1,6 +1,6 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
 
-    # Install the necessary binaries globally for your user profile
+{
     home.packages = with pkgs; [
         # JSON
         vscode-json-languageserver

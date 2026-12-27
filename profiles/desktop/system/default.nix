@@ -9,6 +9,7 @@
         ./boot.nix
         ./fonts.nix
         ./locale.nix
+        ./nest.nix
         ./networking.nix
         ./nfs.nix
         ./nix.nix

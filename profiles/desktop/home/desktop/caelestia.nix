@@ -15,6 +15,7 @@ let
                 caelestia-cli = caelestiaCli;
             };
 in
+
 {
     imports = [
         inputs.caelestia-shell.homeManagerModules.default
