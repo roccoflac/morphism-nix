@@ -1,18 +1,17 @@
 {
     nix = {
         settings = {
+            max-jobs = 1;
+            cores = 2;
+
             experimental-features = [
                 "nix-command"
                 "flakes"
             ];
-            max-jobs = 1;
-            cores = 2;
-            substituters = [
-                "https://cache.nixos.org"
-            ];
-            trusted-public-keys = [
-                "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-            ];
+
+            substituters = [ "https://cache.nixos.org" ];
+
+            trusted-public-keys = [ "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=" ];
         };
 
         gc = {

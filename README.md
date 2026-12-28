@@ -148,6 +148,7 @@ Back up these:
 - `/var/lib/wireguard/wg-CH-860.conf`.
 - `~/.config/hypr`.
 - `~/.config/caelestia/scripts` and `~/.config/caelestia/themes`
+- Steam [Material theme](https://steambrew.app/theme/ipYjqODds05KMcvh7QJn?id=ipYjqODds05KMcvh7QJn)
 
 ## Maintenance
 

@@ -27,6 +27,15 @@
             defaultFonts = {
                 emoji = [ "Noto Color Emoji" ];
             };
+
+            # Chromium-based browsers (e.g. Helium) resolve CSS `system-ui`
+            # through fontconfig's guessed generic family. Pin it strongly to
+            # Noto Sans so emoji fall back to Noto Color Emoji instead of
+            # DejaVu Sans's monochrome glyphs.
+            aliases."system-ui" = {
+                binding = "strong";
+                prefer = [ "Noto Sans" ];
+            };
         };
     };
 }

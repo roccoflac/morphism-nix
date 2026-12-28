@@ -40,7 +40,7 @@ in
                     "-e"
                     "micro"
                 ];
-                fileExplorer = [ "nautilus" ];
+                fileExplorer = [ "nest" ];
                 audioSettings = [ "pwvucontrol" ];
                 shell = [ "fish" ];
             };
@@ -54,9 +54,8 @@ in
                     htop = false;
                     cava = false;
                     warp = false;
+                    discord = false;
                 };
-
-                postHook = "$HOME/.config/caelestia/scripts/template-move.sh && $HOME/.config/caelestia/scripts/config-cleanup.sh";
             };
         };
     };
@@ -104,7 +103,7 @@ in
                     terminal = [ "foot" ];
                     audio = [ "pwvucontrol" ];
                     playback = [ "mpv" ];
-                    explorer = [ "nautilus" ];
+                    explorer = [ "nest" ];
                 };
             };
 
