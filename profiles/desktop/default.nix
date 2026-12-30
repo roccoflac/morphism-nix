@@ -23,5 +23,6 @@
 
     nixpkgs.overlays = [
         (import ./system/overlays/yabridge.nix { inherit inputs; })
+        (import ./system/overlays/wine-juce8.nix { inherit inputs; })
     ];
 }

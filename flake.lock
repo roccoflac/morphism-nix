@@ -390,6 +390,7 @@
         "reaper-flake": "reaper-flake",
         "sonora": "sonora",
         "vpn-confinement": "vpn-confinement",
+        "wine-juce8-patches": "wine-juce8-patches",
         "yabridge-src": "yabridge-src"
       }
     },
@@ -479,6 +480,22 @@
         "owner": "justinfrankel",
         "ref": "pull/40/merge",
         "repo": "WDL",
+        "type": "github"
+      }
+    },
+    "wine-juce8-patches": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793490287,
+        "narHash": "sha256-a2Cardr8xbmUl4mxLE6IxXh3+eVm1+1MIRHgEGl9jlw=",
+        "owner": "Berny23",
+        "repo": "wine-juce8-plugin-fixes",
+        "rev": "3c9af791213880f8082a2b8ca919519b7e73c9bb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Berny23",
+        "repo": "wine-juce8-plugin-fixes",
         "type": "github"
       }
     },

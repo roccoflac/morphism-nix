@@ -34,74 +34,26 @@ journalctl -u <service> -f # Live logs
 
 ### VPN and qBittorrent
 
-`qbittorrent-portforward` renews the port lease every 45 seconds, make sure the 
-WireGuard config is a P2P server with NAT-PMP enabled. 
+`qbittorrent-portforward` renews the port lease every 45 seconds. Make sure the 
+WireGuard config is a P2P server with NAT-PMP enabled, located in 
+`/var/lib/wireguard/wg-CH-860.conf` and owned by `root:root`, mode `0600`.
 
-- The WireGuard config is at `/var/lib/wireguard/wg-CH-860.conf`, owned by 
-  `root:root`, mode `0600`.
-- Change `allowedIngress` in `torrent/vpn.nix` if the LAN is different.
-- Downloads save to `/srv/torrents/complete`.
+Change `allowedIngress` in `torrent/vpn.nix` if the LAN is different/changes.
 
 The username is `admin` and the password hash is set in `torrent/qbittorrent.nix`. 
 To change it, generate a new hash with [qbittorrent_password](https://codeberg.org/feathecutie/qbittorrent_password).
 Changing it with the Web UI doesn't work.
 
-#### Namespace addresses
+#### Network shi
 
 The server has two network stacks:
 
-- Host/LAN: DHCP-assigned, currently 192.168.1.117.
-- Torrent namespace: 192.168.15.1/24 (namespace) and 192.168.15.5/24 (bridge).
-
-The host DNATs TCP 8080 from the LAN into the namespace, which is why
-`http://homeserver:8080` works from the desktop. That DNAT lives in
-PREROUTING, so host-originated traffic cannot use the LAN IP. Processes on the
-host must use `192.168.15.1:<port>` over the veth instead.
-
-`192.168.15.1` and `.5` are static defaults of the vpn-confinement module. They
-only change if `namespaceAddress`/`bridgeAddress` are overridden in
-`torrent/vpn.nix`; `qbittorrent.nix` derives its listen address from
-`namespaceAddress`, so keep both in the same `/24`.
-
-Find the addresses from the desktop:
-
-```bash
-getent hosts homeserver
-curl -I http://homeserver:8080
-```
-
-On the server:
-
-```bash
-ip -brief addr
-ip -brief addr show torrent-br
-sudo ip netns exec torrent ip -brief addr
-sudo ip netns exec torrent ss -ltnp | grep 8080
-sudo iptables -t nat -S PREROUTING | grep 8080
-systemctl status torrent qbittorrent
-```
-
-Read the declarative values with:
-
-```bash
-nix eval --raw /etc/nixos#nixosConfigurations.homeserver.config.vpnNamespaces.torrent.namespaceAddress
-nix eval --raw /etc/nixos#nixosConfigurations.homeserver.config.vpnNamespaces.torrent.bridgeAddress
-```
-
-Give the homeserver a DHCP reservation so its LAN address stays put. Seanime's
-saved qBittorrent host is in its SQLite database, not in this repo. To avoid
-updating it by hand when the namespace address changes, add an alias:
-
-```nix
-networking.extraHosts =
-    "${config.vpnNamespaces.torrent.namespaceAddress} qbittorrent-ns";
-```
-
-Then use `qbittorrent-ns` as Seanime's host.
+The LAN is DHCP-assigned, find it with `getent hosts homeserver`.
+`homeserver:8080` DNATs into the `torrent` namespace.
+The torrent namespace is static, the namespace is `192.168.15.1/24` and the 
+bridge is `192.168.15.5/24`.
 
 ### Seanime
-
-Seanime runs as the `seanime` user.
 
 Set the password:
 
@@ -114,19 +66,19 @@ EOF
 sudo systemctl restart seanime
 ```
 
-**qBittorrent integration in Seanime:**
+**qBittorrent settings in Seanime:**
 - Host: `192.168.15.1` (VPN namespace address).
 - Port: `8080`
 - Credentials: qBittorrent username and password.
 - Executable: leave **empty**.
 - Save path: `/srv/anime`
 
-## Shared `/srv` over NFS
+## NFSv4
 
-The server exports `/srv` to `192.168.1.0/24` with NFSv4; the desktop
-automounts it at `/srv`
+The server exports `/srv` to `192.168.1.0/24`; the desktop
+automatically mounts it.
 
-Permissions:
+**Permissions:**
 
 - `/srv` is `root:users`, mode `2775`.
 - `/srv/torrents` is `qbittorrent:users`, mode `2775`.
@@ -135,20 +87,21 @@ Permissions:
 - qBittorrent runs with primary group `users` and umask `0002`.
 - GID 100 (`users`) is the same on both hosts.
 
-## Imperatively managed
+## Imperatively managed (Back up these)
 
-Back up these:
-
-- REAPER configuration, the reaper flake is only used for the basics.
+Desktop:
+- `~/.config/REAPER`, the reaper flake is only used for the basics.
 - `~/.clap`, `~/.vst`, and other plugin directories not packaged in nixpkgs.
-- XDG user directories such as `~/Pictures` and `~/Videos`.
-- `/var/lib/seanime` (database, config, extensions, logs).
-- `/var/lib/koito` (database, API keys, settings, image cache).
-- `/var/lib/multi-scrobbler` and `/etc/multi-scrobbler.env`.
-- `/var/lib/wireguard/wg-CH-860.conf`.
+- XDG user directories, such as `~/Pictures` and `~/Videos`.
 - `~/.config/hypr`.
 - `~/.config/caelestia/scripts` and `~/.config/caelestia/themes`
 - Steam [Material theme](https://steambrew.app/theme/ipYjqODds05KMcvh7QJn?id=ipYjqODds05KMcvh7QJn)
+
+Server:
+- `/var/lib/seanime`
+- `/var/lib/koito`
+- `/var/lib/multi-scrobbler` and `/etc/multi-scrobbler.env`.
+- `/var/lib/wireguard/wg-CH-860.conf`.
 
 ## Maintenance
 

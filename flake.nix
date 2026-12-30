@@ -42,14 +42,19 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        reaper-flake = {
+            url = "github:9Prestidigitator/reaper-flake";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         yabridge-src = {
             url = "github:robbert-vdh/yabridge";
             flake = false;
         };
 
-        reaper-flake = {
-            url = "github:9Prestidigitator/reaper-flake";
-            inputs.nixpkgs.follows = "nixpkgs";
+        wine-juce8-patches = {
+            url = "github:Berny23/wine-juce8-plugin-fixes";
+            flake = false;
         };
     };
 
