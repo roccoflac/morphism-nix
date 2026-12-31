@@ -12,6 +12,8 @@
         ./nfs.nix
         ./nix.nix
         ./power.nix
+        ./ssh.nix
         ./sudo-rs.nix
+        ./users.nix
     ];
 }

@@ -12,6 +12,21 @@
     ...
 }:
 
+let
+    # The namespace firewall starts with a DROP policy and is rebuilt from
+    # scratch every time torrent-up runs. Allow inbound peer traffic on the
+    # WireGuard interface after each rebuild.
+    allowInbound = pkgs.writeShellScript "torrent-allow-inbound" (
+        ''
+            ${pkgs.iproute2}/bin/ip netns exec torrent \
+                ${pkgs.iptables}/bin/iptables -A INPUT -i torrent0 -j ACCEPT
+        ''
+        + lib.optionalString config.networking.enableIPv6 ''
+            ${pkgs.iproute2}/bin/ip netns exec torrent \
+                ${pkgs.iptables}/bin/ip6tables -A INPUT -i torrent0 -j ACCEPT
+        ''
+    );
+in
 {
     imports = [
         inputs.vpn-confinement.nixosModules.default
@@ -49,17 +64,14 @@
     # traffic. ProtonVPN assigns the forwarded port dynamically, so a fixed
     # allow-list cannot cover it: accept new inbound connections on the
     # WireGuard interface instead. The namespace runs qBittorrent.
-    systemd.services.torrent.serviceConfig.ExecStartPost =
-        pkgs.writeShellScript "torrent-allow-inbound" (
-            ''
-                ${pkgs.iproute2}/bin/ip netns exec torrent \
-                    ${pkgs.iptables}/bin/iptables -A INPUT -i torrent0 -j ACCEPT
-            ''
-            + lib.optionalString config.networking.enableIPv6 ''
-                ${pkgs.iproute2}/bin/ip netns exec torrent \
-                    ${pkgs.iptables}/bin/ip6tables -A INPUT -i torrent0 -j ACCEPT
-            ''
-        );
+    #
+    # ExecStartPost only runs on start, but `systemctl reload torrent` (used
+    # by nixos-rebuild switch) runs torrent-up, which flushes the namespace
+    # firewall. Append the same rule to ExecReload so it survives reloads.
+    systemd.services.torrent.serviceConfig = {
+        ExecStartPost = allowInbound;
+        ExecReload = lib.mkAfter [ allowInbound ];
+    };
 
     # Create the secret directory if it doesn't exist yet.
     systemd.tmpfiles.rules = [

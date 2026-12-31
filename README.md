@@ -2,12 +2,14 @@
 
 My NixOS configuration, this is highly personalised for my specific use cases and system.
 
-## Commands
+## Useful Commands
 
 ```bash
 nix-switch # Rebuild the current host
 nix-update # Update all flake inputs
 nix flake update nixpkgs # Only update nixpkgs
+nix-clean # Garbage collect
+yabridge-reaper # Launch REAPER with yabridge debugging
 systemctl status qbittorrent-portforward seanime koito multi-scrobbler
 journalctl -u <service> -f # Live logs
 ```
